@@ -13,10 +13,11 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
   
-  <!-- Tailwind CSS & Icons -->
+  <!-- Tailwind CSS, Icons, html2canvas & SortableJS -->
   <script src="https://cdn.tailwindcss.com"></script>
   <script src="https://unpkg.com/lucide@latest"></script>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/sortablejs@1.15.2/Sortable.min.js"></script>
 
   <script>
     tailwind.config = {
@@ -51,6 +52,10 @@
     }
     .dark ::-webkit-scrollbar-thumb {
       background: #475569;
+    }
+    .sortable-ghost {
+      opacity: 0.4;
+      transform: scale(0.98);
     }
   </style>
 </head>
@@ -309,7 +314,7 @@
             <i data-lucide="user-plus" class="w-4 h-4 text-violet-600"></i>
             <span>১. সদস্যদের নাম যোগ করুন (কমা দিয়ে একসাথেও লেখা যাবে)</span>
           </h3>
-          <form onsubmit="addTourMember(event)" class="flex gap-2">
+          <form onsubmit="handleAddTourMemberSubmit(event)" class="flex gap-2">
             <input type="text" id="tourNewMemberInput" required placeholder="উদা: রাতুল, আসিফ, শামীম, আব্দুল্লাহ" class="flex-1 px-3 py-2 rounded-xl border border-slate-200 dark:border-slate-700 text-xs bg-slate-50 dark:bg-slate-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-violet-500">
             <button type="submit" class="px-4 py-2 bg-violet-600 hover:bg-violet-700 text-white text-xs font-semibold rounded-xl active:scale-95 transition-transform">যোগ করুন</button>
           </form>
@@ -326,7 +331,7 @@
             <button type="button" id="tourCancelEditBtn" onclick="cancelTourExpenseEdit()" class="hidden text-[11px] font-bold text-rose-600 hover:underline">এডিট বাতিল</button>
           </div>
 
-          <form onsubmit="saveTourExpenseForm(event)" class="space-y-3">
+          <form onsubmit="handleSaveTourExpenseSubmit(event)" class="space-y-3">
             <input type="hidden" id="editingTourExpenseId">
             <div class="grid grid-cols-12 gap-2">
               <input type="text" id="tourExpTitle" required placeholder="খরচের খাত (উদা: বাস ভাড়া)" class="col-span-7 px-3 py-2 rounded-xl border border-slate-200 dark:border-slate-700 text-xs bg-slate-50 dark:bg-slate-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-violet-500">
@@ -440,7 +445,7 @@
         </button>
       </div>
 
-      <!-- Ledger Tab Bottom Bar (Password Required on Save + Update Option) -->
+      <!-- Ledger Tab Bottom Bar -->
       <div id="bottomBar-ledger" class="bottom-bar hidden pointer-events-auto bg-white/95 dark:bg-slate-800/95 backdrop-blur-md border border-slate-200 dark:border-slate-700 shadow-xl rounded-2xl p-2 flex items-center space-x-2">
         <button onclick="requestPasswordAndExecute(() => saveLedgerToCloud(false))" class="flex-1 bg-gradient-to-r from-teal-600 to-emerald-600 text-white font-semibold py-3 px-3 rounded-xl flex items-center justify-center space-x-1.5 active:scale-95 transition-transform shadow-md text-xs sm:text-sm">
           <i data-lucide="bookmark-check" class="w-4 h-4"></i>
@@ -454,7 +459,7 @@
         </button>
       </div>
 
-      <!-- Tour Tab Bottom Bar (Password Required on Save + Update Option) -->
+      <!-- Tour Tab Bottom Bar -->
       <div id="bottomBar-tour" class="bottom-bar hidden pointer-events-auto bg-white/95 dark:bg-slate-800/95 backdrop-blur-md border border-slate-200 dark:border-slate-700 shadow-xl rounded-2xl p-2 flex items-center space-x-2">
         <button onclick="requestPasswordAndExecute(() => saveTourToCloud(false))" class="flex-1 bg-gradient-to-r from-violet-600 to-purple-700 text-white font-semibold py-3 px-3 rounded-xl flex items-center justify-center space-x-1.5 active:scale-95 transition-transform shadow-md text-xs sm:text-sm">
           <i data-lucide="cloud-upload" class="w-4 h-4"></i>
@@ -572,10 +577,10 @@
   </div>
 
   <!-- ========================================== -->
-  <!-- NOTES & BANK INFO VAULT MODAL              -->
+  <!-- NOTES & BANK INFO VAULT MODAL (CENTERED)   -->
   <!-- ========================================== -->
-  <div id="notesVaultModal" class="fixed inset-0 z-[65] bg-slate-900/60 backdrop-blur-xs hidden flex items-end sm:items-center justify-center p-0 sm:p-4">
-    <div class="bg-white dark:bg-slate-900 w-full max-w-xl h-[88vh] rounded-t-3xl sm:rounded-3xl p-4 sm:p-5 shadow-2xl flex flex-col border border-slate-200 dark:border-slate-800">
+  <div id="notesVaultModal" class="fixed inset-0 z-[65] bg-slate-900/65 backdrop-blur-xs hidden flex items-center justify-center p-2.5 sm:p-4">
+    <div class="bg-white dark:bg-slate-900 w-full max-w-xl h-[92vh] sm:h-[88vh] rounded-3xl p-4 sm:p-5 shadow-2xl flex flex-col border border-slate-200 dark:border-slate-800">
       <div class="flex items-center justify-between border-b pb-3 border-slate-100 dark:border-slate-800">
         <div class="flex items-center space-x-2">
           <div class="w-8 h-8 rounded-xl bg-amber-100 dark:bg-amber-950 text-amber-600 dark:text-amber-400 flex items-center justify-center">
@@ -583,7 +588,7 @@
           </div>
           <div>
             <h3 class="text-sm font-bold text-slate-900 dark:text-white">নোটস ও ব্যাংক ইনফো ভল্ট</h3>
-            <p class="text-[10px] text-slate-500 dark:text-slate-400">ব্যাংক অ্যাকাউন্ট বা জরুরি নোট সেভ ও কপি করুন</p>
+            <p class="text-[10px] text-slate-500 dark:text-slate-400">পিন করুন, ধরে ওপরে-নিচে সাজান ও এক ক্লিকে কপি করুন</p>
           </div>
         </div>
         <button onclick="closeNotesVaultModal()" class="w-8 h-8 rounded-full bg-slate-100 dark:bg-slate-800 text-slate-500 hover:bg-slate-200 flex items-center justify-center">
@@ -591,28 +596,35 @@
         </button>
       </div>
 
-      <!-- Mode Switcher & Search -->
-      <div class="space-y-2.5 pt-3">
+      <!-- Organization View Tabs + Add Button -->
+      <div class="space-y-2 pt-3">
         <div class="flex items-center justify-between gap-2">
-          <div class="grid grid-cols-2 gap-1 bg-slate-100 dark:bg-slate-800 p-1 rounded-xl flex-1">
-            <button type="button" id="noteModeBankBtn" onclick="setNoteFormMode('bank')" class="py-1.5 px-2 rounded-lg text-xs font-bold bg-white dark:bg-slate-900 text-indigo-600 dark:text-indigo-400 shadow-2xs flex items-center justify-center gap-1">
-              <i data-lucide="credit-card" class="w-3.5 h-3.5"></i>
-              <span>ব্যাংক ইনফো</span>
-            </button>
-            <button type="button" id="noteModeNormalBtn" onclick="setNoteFormMode('normal')" class="py-1.5 px-2 rounded-lg text-xs font-semibold text-slate-600 dark:text-slate-400 flex items-center justify-center gap-1">
-              <i data-lucide="file-text" class="w-3.5 h-3.5"></i>
-              <span>নরমাল নোট</span>
-            </button>
+          <div class="grid grid-cols-3 gap-1 bg-slate-100 dark:bg-slate-800 p-1 rounded-xl flex-1 text-[11px]">
+            <button type="button" id="vaultViewAllBtn" onclick="setVaultOrgMode('all')" class="py-1.5 px-1.5 rounded-lg font-bold bg-white dark:bg-slate-900 text-indigo-600 dark:text-indigo-400 shadow-2xs">সব কার্ড</button>
+            <button type="button" id="vaultViewPersonBtn" onclick="setVaultOrgMode('person')" class="py-1.5 px-1.5 rounded-lg font-semibold text-slate-600 dark:text-slate-400">ব্যক্তি অনুযায়ী</button>
+            <button type="button" id="vaultViewBankBtn" onclick="setVaultOrgMode('bank')" class="py-1.5 px-1.5 rounded-lg font-semibold text-slate-600 dark:text-slate-400">ব্যাংক অনুযায়ী</button>
           </div>
-          <button type="button" onclick="toggleNoteAddForm()" id="toggleNoteFormBtn" class="py-2 px-3 bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-bold rounded-xl flex items-center gap-1 shrink-0">
+          <button type="button" onclick="toggleNoteAddForm()" id="toggleNoteFormBtn" class="py-2 px-3 bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-bold rounded-xl flex items-center gap-1 shrink-0 active:scale-95 transition-transform">
             <i data-lucide="plus" class="w-3.5 h-3.5"></i>
             <span>নতুন যোগ</span>
           </button>
         </div>
 
         <!-- Collapsible Add/Edit Form -->
-        <form id="vaultEntryForm" onsubmit="saveVaultEntry(event)" class="hidden p-3.5 bg-slate-50 dark:bg-slate-800/90 rounded-2xl border border-slate-200 dark:border-slate-700 space-y-2.5">
+        <form id="vaultEntryForm" onsubmit="saveVaultEntry(event)" class="hidden p-3.5 bg-slate-50 dark:bg-slate-800/95 rounded-2xl border border-slate-200 dark:border-slate-700 space-y-2.5">
           <input type="hidden" id="editingVaultId">
+
+          <!-- Form Type Selector -->
+          <div class="grid grid-cols-2 gap-1 bg-slate-200/70 dark:bg-slate-900 p-1 rounded-xl">
+            <button type="button" id="noteModeBankBtn" onclick="setNoteFormMode('bank')" class="py-1 px-2 rounded-lg text-xs font-bold bg-white dark:bg-slate-800 text-indigo-600 dark:text-indigo-400 shadow-2xs flex items-center justify-center gap-1">
+              <i data-lucide="credit-card" class="w-3.5 h-3.5"></i>
+              <span>ব্যাংক ইনফো</span>
+            </button>
+            <button type="button" id="noteModeNormalBtn" onclick="setNoteFormMode('normal')" class="py-1 px-2 rounded-lg text-xs font-semibold text-slate-600 dark:text-slate-400 flex items-center justify-center gap-1">
+              <i data-lucide="file-text" class="w-3.5 h-3.5"></i>
+              <span>নরমাল নোট</span>
+            </button>
+          </div>
 
           <!-- Bank Info Fields -->
           <div id="bankFormFields" class="space-y-2">
@@ -631,6 +643,10 @@
           <div id="normalNoteFields" class="hidden space-y-2">
             <input type="text" id="normalNoteTitle" placeholder="নোটের শিরোনাম" class="w-full px-3 py-2 rounded-xl border border-slate-200 dark:border-slate-700 text-xs font-bold bg-white dark:bg-slate-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-indigo-500">
             <textarea id="normalNoteBody" rows="3" placeholder="বিস্তারিত নোট লিখুন..." class="w-full px-3 py-2 rounded-xl border border-slate-200 dark:border-slate-700 text-xs bg-white dark:bg-slate-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-indigo-500"></textarea>
+            <label class="inline-flex items-center space-x-2 text-xs text-slate-600 dark:text-slate-300 cursor-pointer">
+              <input type="checkbox" id="normalNoteSensitiveCb" class="accent-indigo-600 rounded">
+              <span>গোপন তথ্য (চোখের আইকনে ক্লিক না করা পর্যন্ত ঝাপসা থাকবে)</span>
+            </label>
           </div>
 
           <div class="flex justify-end gap-2 pt-1">
@@ -639,24 +655,30 @@
           </div>
         </form>
 
-        <!-- Search Box -->
-        <div class="relative">
-          <i data-lucide="search" class="w-3.5 h-3.5 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2"></i>
-          <input type="text" id="vaultSearchInput" oninput="renderVaultItems()" placeholder="ব্যাংক, নাম বা নোট খুঁজুন..." class="w-full pl-8 pr-3 py-2 rounded-xl border border-slate-200 dark:border-slate-700 text-xs bg-slate-50 dark:bg-slate-800 dark:text-white focus:outline-none focus:ring-2 focus:ring-indigo-500">
+        <!-- Search Box & Back Button for Group Grid -->
+        <div class="flex items-center gap-2">
+          <button type="button" id="clearVaultGroupFilterBtn" onclick="clearVaultGroupSelection()" class="hidden px-2.5 py-2 rounded-xl bg-indigo-50 dark:bg-indigo-950 text-indigo-700 dark:text-indigo-300 text-xs font-bold flex items-center gap-1 shrink-0">
+            <i data-lucide="arrow-left" class="w-3.5 h-3.5"></i>
+            <span>ফিরে যান</span>
+          </button>
+          <div class="relative flex-1">
+            <i data-lucide="search" class="w-3.5 h-3.5 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2"></i>
+            <input type="text" id="vaultSearchInput" oninput="renderVaultItems()" placeholder="ব্যাংক, নাম বা নোট খুঁজুন..." class="w-full pl-8 pr-3 py-2 rounded-xl border border-slate-200 dark:border-slate-700 text-xs bg-slate-50 dark:bg-slate-800 dark:text-white focus:outline-none focus:ring-2 focus:ring-indigo-500">
+          </div>
         </div>
       </div>
 
-      <!-- Saved Notes & Bank Cards List -->
+      <!-- Saved Notes & Bank Cards / Group Grid Container -->
       <div id="vaultItemsContainer" class="flex-1 overflow-y-auto py-3 space-y-3"></div>
     </div>
   </div>
 
   <!-- ========================================== -->
-  <!-- SMART CALCULATOR & NOTE COUNTER MODAL      -->
+  <!-- SMART CALCULATOR & NOTE COUNTER (CENTERED) -->
   <!-- ========================================== -->
-  <div id="smartCalcModal" class="fixed inset-0 z-[70] bg-slate-900/60 backdrop-blur-xs hidden flex items-end sm:items-center justify-center p-0 sm:p-4">
-    <div class="bg-white dark:bg-slate-900 w-full max-w-md rounded-t-3xl sm:rounded-3xl p-4 sm:p-5 shadow-2xl space-y-3 max-h-[94vh] overflow-y-auto border border-slate-200 dark:border-slate-800">
-      <div class="flex items-center justify-between border-b pb-2.5 border-slate-100 dark:border-slate-800">
+  <div id="smartCalcModal" class="fixed inset-0 z-[70] bg-slate-900/65 backdrop-blur-xs hidden flex items-center justify-center p-2.5 sm:p-4">
+    <div class="bg-white dark:bg-slate-900 w-full max-w-md rounded-3xl p-4 sm:p-5 shadow-2xl space-y-2.5 max-h-[94vh] overflow-y-auto border border-slate-200 dark:border-slate-800">
+      <div class="flex items-center justify-between border-b pb-2 border-slate-100 dark:border-slate-800">
         <div class="flex items-center space-x-2">
           <div class="w-8 h-8 rounded-xl bg-indigo-100 dark:bg-indigo-950 text-indigo-600 dark:text-indigo-400 flex items-center justify-center">
             <i data-lucide="calculator" class="w-4 h-4"></i>
@@ -672,7 +694,7 @@
       </div>
 
       <!-- Calculator Screen -->
-      <div class="bg-slate-900 dark:bg-slate-950 text-white p-3.5 rounded-2xl space-y-1 border border-slate-800">
+      <div class="bg-slate-900 dark:bg-slate-950 text-white p-3 rounded-2xl space-y-0.5 border border-slate-800">
         <input type="text" id="calcDisplay" readonly placeholder="0" class="w-full bg-transparent text-right text-xl font-mono font-bold focus:outline-none text-white tracking-wider">
         <div class="flex justify-between items-center text-xs">
           <span class="text-slate-400">লাইভ ফলাফল:</span>
@@ -692,87 +714,90 @@
         </button>
       </div>
 
-      <!-- Cash Note Counter (All 8 Bangladeshi Notes) -->
-      <div class="bg-indigo-50/70 dark:bg-slate-800/80 border border-indigo-100 dark:border-slate-700 rounded-2xl p-3 space-y-2">
-        <div class="flex items-center justify-between">
+      <!-- Collapsible Cash Note Counter (All 8 Bangladeshi Notes) -->
+      <div class="bg-indigo-50/70 dark:bg-slate-800/80 border border-indigo-100 dark:border-slate-700 rounded-2xl p-2.5 space-y-2">
+        <div class="flex items-center justify-between cursor-pointer" onclick="toggleNoteCounterCollapse()">
           <span class="text-xs font-bold text-indigo-900 dark:text-indigo-300 flex items-center gap-1">
             <i data-lucide="banknote" class="w-4 h-4 text-indigo-600 dark:text-indigo-400"></i>
             <span>টাকার নোট কাউন্টার</span>
+            <i id="noteCollapseChevron" data-lucide="chevron-up" class="w-3.5 h-3.5 text-indigo-500"></i>
           </span>
           <span class="text-xs font-extrabold font-mono text-indigo-700 dark:text-indigo-300">মোট: ৳ <span id="noteCounterTotal">০</span></span>
         </div>
 
-        <div class="grid grid-cols-2 gap-1.5 text-xs">
-          <div class="flex items-center justify-between bg-white dark:bg-slate-900 px-2.5 py-1.5 rounded-xl border border-indigo-100 dark:border-slate-700">
-            <span class="font-bold font-mono text-slate-700 dark:text-slate-200">৳ ১০০০ ×</span>
-            <input type="number" min="0" data-note="1000" oninput="recalcNotes()" placeholder="0" class="note-input w-14 text-right font-mono font-bold text-indigo-700 dark:text-indigo-400 bg-slate-50 dark:bg-slate-800 rounded-lg px-1.5 py-0.5 focus:outline-none focus:ring-1 focus:ring-indigo-500">
+        <div id="noteCounterBody" class="space-y-2">
+          <div class="grid grid-cols-2 gap-1.5 text-xs">
+            <div class="flex items-center justify-between bg-white dark:bg-slate-900 px-2.5 py-1 rounded-xl border border-indigo-100 dark:border-slate-700">
+              <span class="font-bold font-mono text-slate-700 dark:text-slate-200">৳ ১০০০ ×</span>
+              <input type="number" min="0" data-note="1000" oninput="recalcNotes()" placeholder="0" class="note-input w-14 text-right font-mono font-bold text-indigo-700 dark:text-indigo-400 bg-slate-50 dark:bg-slate-800 rounded-lg px-1.5 py-0.5 focus:outline-none focus:ring-1 focus:ring-indigo-500">
+            </div>
+            <div class="flex items-center justify-between bg-white dark:bg-slate-900 px-2.5 py-1 rounded-xl border border-indigo-100 dark:border-slate-700">
+              <span class="font-bold font-mono text-slate-700 dark:text-slate-200">৳ ৫০০ ×</span>
+              <input type="number" min="0" data-note="500" oninput="recalcNotes()" placeholder="0" class="note-input w-14 text-right font-mono font-bold text-indigo-700 dark:text-indigo-400 bg-slate-50 dark:bg-slate-800 rounded-lg px-1.5 py-0.5 focus:outline-none focus:ring-1 focus:ring-indigo-500">
+            </div>
+            <div class="flex items-center justify-between bg-white dark:bg-slate-900 px-2.5 py-1 rounded-xl border border-indigo-100 dark:border-slate-700">
+              <span class="font-bold font-mono text-slate-700 dark:text-slate-200">৳ ২০০ ×</span>
+              <input type="number" min="0" data-note="200" oninput="recalcNotes()" placeholder="0" class="note-input w-14 text-right font-mono font-bold text-indigo-700 dark:text-indigo-400 bg-slate-50 dark:bg-slate-800 rounded-lg px-1.5 py-0.5 focus:outline-none focus:ring-1 focus:ring-indigo-500">
+            </div>
+            <div class="flex items-center justify-between bg-white dark:bg-slate-900 px-2.5 py-1 rounded-xl border border-indigo-100 dark:border-slate-700">
+              <span class="font-bold font-mono text-slate-700 dark:text-slate-200">৳ ১০০ ×</span>
+              <input type="number" min="0" data-note="100" oninput="recalcNotes()" placeholder="0" class="note-input w-14 text-right font-mono font-bold text-indigo-700 dark:text-indigo-400 bg-slate-50 dark:bg-slate-800 rounded-lg px-1.5 py-0.5 focus:outline-none focus:ring-1 focus:ring-indigo-500">
+            </div>
+            <div class="flex items-center justify-between bg-white dark:bg-slate-900 px-2.5 py-1 rounded-xl border border-indigo-100 dark:border-slate-700">
+              <span class="font-bold font-mono text-slate-700 dark:text-slate-200">৳ ৫০ ×</span>
+              <input type="number" min="0" data-note="50" oninput="recalcNotes()" placeholder="0" class="note-input w-14 text-right font-mono font-bold text-indigo-700 dark:text-indigo-400 bg-slate-50 dark:bg-slate-800 rounded-lg px-1.5 py-0.5 focus:outline-none focus:ring-1 focus:ring-indigo-500">
+            </div>
+            <div class="flex items-center justify-between bg-white dark:bg-slate-900 px-2.5 py-1 rounded-xl border border-indigo-100 dark:border-slate-700">
+              <span class="font-bold font-mono text-slate-700 dark:text-slate-200">৳ ২০ ×</span>
+              <input type="number" min="0" data-note="20" oninput="recalcNotes()" placeholder="0" class="note-input w-14 text-right font-mono font-bold text-indigo-700 dark:text-indigo-400 bg-slate-50 dark:bg-slate-800 rounded-lg px-1.5 py-0.5 focus:outline-none focus:ring-1 focus:ring-indigo-500">
+            </div>
+            <div class="flex items-center justify-between bg-white dark:bg-slate-900 px-2.5 py-1 rounded-xl border border-indigo-100 dark:border-slate-700">
+              <span class="font-bold font-mono text-slate-700 dark:text-slate-200">৳ ১০ ×</span>
+              <input type="number" min="0" data-note="10" oninput="recalcNotes()" placeholder="0" class="note-input w-14 text-right font-mono font-bold text-indigo-700 dark:text-indigo-400 bg-slate-50 dark:bg-slate-800 rounded-lg px-1.5 py-0.5 focus:outline-none focus:ring-1 focus:ring-indigo-500">
+            </div>
+            <div class="flex items-center justify-between bg-white dark:bg-slate-900 px-2.5 py-1 rounded-xl border border-indigo-100 dark:border-slate-700">
+              <span class="font-bold font-mono text-slate-700 dark:text-slate-200">৳ ৫ ×</span>
+              <input type="number" min="0" data-note="5" oninput="recalcNotes()" placeholder="0" class="note-input w-14 text-right font-mono font-bold text-indigo-700 dark:text-indigo-400 bg-slate-50 dark:bg-slate-800 rounded-lg px-1.5 py-0.5 focus:outline-none focus:ring-1 focus:ring-indigo-500">
+            </div>
           </div>
-          <div class="flex items-center justify-between bg-white dark:bg-slate-900 px-2.5 py-1.5 rounded-xl border border-indigo-100 dark:border-slate-700">
-            <span class="font-bold font-mono text-slate-700 dark:text-slate-200">৳ ৫০০ ×</span>
-            <input type="number" min="0" data-note="500" oninput="recalcNotes()" placeholder="0" class="note-input w-14 text-right font-mono font-bold text-indigo-700 dark:text-indigo-400 bg-slate-50 dark:bg-slate-800 rounded-lg px-1.5 py-0.5 focus:outline-none focus:ring-1 focus:ring-indigo-500">
-          </div>
-          <div class="flex items-center justify-between bg-white dark:bg-slate-900 px-2.5 py-1.5 rounded-xl border border-indigo-100 dark:border-slate-700">
-            <span class="font-bold font-mono text-slate-700 dark:text-slate-200">৳ ২০০ ×</span>
-            <input type="number" min="0" data-note="200" oninput="recalcNotes()" placeholder="0" class="note-input w-14 text-right font-mono font-bold text-indigo-700 dark:text-indigo-400 bg-slate-50 dark:bg-slate-800 rounded-lg px-1.5 py-0.5 focus:outline-none focus:ring-1 focus:ring-indigo-500">
-          </div>
-          <div class="flex items-center justify-between bg-white dark:bg-slate-900 px-2.5 py-1.5 rounded-xl border border-indigo-100 dark:border-slate-700">
-            <span class="font-bold font-mono text-slate-700 dark:text-slate-200">৳ ১০০ ×</span>
-            <input type="number" min="0" data-note="100" oninput="recalcNotes()" placeholder="0" class="note-input w-14 text-right font-mono font-bold text-indigo-700 dark:text-indigo-400 bg-slate-50 dark:bg-slate-800 rounded-lg px-1.5 py-0.5 focus:outline-none focus:ring-1 focus:ring-indigo-500">
-          </div>
-          <div class="flex items-center justify-between bg-white dark:bg-slate-900 px-2.5 py-1.5 rounded-xl border border-indigo-100 dark:border-slate-700">
-            <span class="font-bold font-mono text-slate-700 dark:text-slate-200">৳ ৫০ ×</span>
-            <input type="number" min="0" data-note="50" oninput="recalcNotes()" placeholder="0" class="note-input w-14 text-right font-mono font-bold text-indigo-700 dark:text-indigo-400 bg-slate-50 dark:bg-slate-800 rounded-lg px-1.5 py-0.5 focus:outline-none focus:ring-1 focus:ring-indigo-500">
-          </div>
-          <div class="flex items-center justify-between bg-white dark:bg-slate-900 px-2.5 py-1.5 rounded-xl border border-indigo-100 dark:border-slate-700">
-            <span class="font-bold font-mono text-slate-700 dark:text-slate-200">৳ ২০ ×</span>
-            <input type="number" min="0" data-note="20" oninput="recalcNotes()" placeholder="0" class="note-input w-14 text-right font-mono font-bold text-indigo-700 dark:text-indigo-400 bg-slate-50 dark:bg-slate-800 rounded-lg px-1.5 py-0.5 focus:outline-none focus:ring-1 focus:ring-indigo-500">
-          </div>
-          <div class="flex items-center justify-between bg-white dark:bg-slate-900 px-2.5 py-1.5 rounded-xl border border-indigo-100 dark:border-slate-700">
-            <span class="font-bold font-mono text-slate-700 dark:text-slate-200">৳ ১০ ×</span>
-            <input type="number" min="0" data-note="10" oninput="recalcNotes()" placeholder="0" class="note-input w-14 text-right font-mono font-bold text-indigo-700 dark:text-indigo-400 bg-slate-50 dark:bg-slate-800 rounded-lg px-1.5 py-0.5 focus:outline-none focus:ring-1 focus:ring-indigo-500">
-          </div>
-          <div class="flex items-center justify-between bg-white dark:bg-slate-900 px-2.5 py-1.5 rounded-xl border border-indigo-100 dark:border-slate-700">
-            <span class="font-bold font-mono text-slate-700 dark:text-slate-200">৳ ৫ ×</span>
-            <input type="number" min="0" data-note="5" oninput="recalcNotes()" placeholder="0" class="note-input w-14 text-right font-mono font-bold text-indigo-700 dark:text-indigo-400 bg-slate-50 dark:bg-slate-800 rounded-lg px-1.5 py-0.5 focus:outline-none focus:ring-1 focus:ring-indigo-500">
-          </div>
-        </div>
 
-        <div class="flex gap-2 pt-1">
-          <button type="button" onclick="resetNoteInputs()" class="px-3 py-1.5 bg-white dark:bg-slate-900 text-slate-600 dark:text-slate-300 border border-slate-200 dark:border-slate-700 rounded-xl text-[11px] font-semibold">রিসেট</button>
-          <button type="button" onclick="addNotesToCalculator()" class="flex-1 py-1.5 bg-indigo-600 hover:bg-indigo-700 text-white rounded-xl text-xs font-bold shadow-xs active:scale-95 transition-transform">
-            + ক্যালকুলেটরে যোগ করুন
-          </button>
+          <div class="flex gap-2">
+            <button type="button" onclick="resetNoteInputs()" class="px-3 py-1 bg-white dark:bg-slate-900 text-slate-600 dark:text-slate-300 border border-slate-200 dark:border-slate-700 rounded-xl text-[11px] font-semibold">রিসেট</button>
+            <button type="button" onclick="addNotesToCalculator()" class="flex-1 py-1 bg-indigo-600 hover:bg-indigo-700 text-white rounded-xl text-xs font-bold shadow-xs active:scale-95 transition-transform">
+              + ক্যালকুলেটরে যোগ করুন
+            </button>
+          </div>
         </div>
       </div>
 
       <!-- Calculator Keypad -->
-      <div class="grid grid-cols-4 gap-2 font-mono text-base font-bold">
-        <button onclick="calcClear()" class="py-2.5 rounded-xl bg-rose-100 dark:bg-rose-950 text-rose-700 dark:text-rose-300 hover:bg-rose-200">C</button>
-        <button onclick="calcAppend('(')" class="py-2.5 rounded-xl bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-200 hover:bg-slate-200">(</button>
-        <button onclick="calcAppend(')')" class="py-2.5 rounded-xl bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-200 hover:bg-slate-200">)</button>
-        <button onclick="calcBackspace()" class="py-2.5 rounded-xl bg-amber-100 dark:bg-amber-950 text-amber-800 dark:text-amber-300 hover:bg-amber-200 flex items-center justify-center">
+      <div class="grid grid-cols-4 gap-1.5 font-mono text-base font-bold">
+        <button onclick="calcClear()" class="py-2 rounded-xl bg-rose-100 dark:bg-rose-950 text-rose-700 dark:text-rose-300 hover:bg-rose-200">C</button>
+        <button onclick="calcAppend('(')" class="py-2 rounded-xl bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-200 hover:bg-slate-200">(</button>
+        <button onclick="calcAppend(')')" class="py-2 rounded-xl bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-200 hover:bg-slate-200">)</button>
+        <button onclick="calcBackspace()" class="py-2 rounded-xl bg-amber-100 dark:bg-amber-950 text-amber-800 dark:text-amber-300 hover:bg-amber-200 flex items-center justify-center">
           <i data-lucide="delete" class="w-4 h-4"></i>
         </button>
 
-        <button onclick="calcAppend('7')" class="py-2.5 rounded-xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200 dark:border-slate-700 text-slate-800 dark:text-white hover:bg-slate-100">7</button>
-        <button onclick="calcAppend('8')" class="py-2.5 rounded-xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200 dark:border-slate-700 text-slate-800 dark:text-white hover:bg-slate-100">8</button>
-        <button onclick="calcAppend('9')" class="py-2.5 rounded-xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200 dark:border-slate-700 text-slate-800 dark:text-white hover:bg-slate-100">9</button>
-        <button onclick="calcAppend('/')" class="py-2.5 rounded-xl bg-indigo-100 dark:bg-indigo-950 text-indigo-700 dark:text-indigo-300 hover:bg-indigo-200">÷</button>
+        <button onclick="calcAppend('7')" class="py-2 rounded-xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200 dark:border-slate-700 text-slate-800 dark:text-white hover:bg-slate-100">7</button>
+        <button onclick="calcAppend('8')" class="py-2 rounded-xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200 dark:border-slate-700 text-slate-800 dark:text-white hover:bg-slate-100">8</button>
+        <button onclick="calcAppend('9')" class="py-2 rounded-xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200 dark:border-slate-700 text-slate-800 dark:text-white hover:bg-slate-100">9</button>
+        <button onclick="calcAppend('/')" class="py-2 rounded-xl bg-indigo-100 dark:bg-indigo-950 text-indigo-700 dark:text-indigo-300 hover:bg-indigo-200">÷</button>
 
-        <button onclick="calcAppend('4')" class="py-2.5 rounded-xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200 dark:border-slate-700 text-slate-800 dark:text-white hover:bg-slate-100">4</button>
-        <button onclick="calcAppend('5')" class="py-2.5 rounded-xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200 dark:border-slate-700 text-slate-800 dark:text-white hover:bg-slate-100">5</button>
-        <button onclick="calcAppend('6')" class="py-2.5 rounded-xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200 dark:border-slate-700 text-slate-800 dark:text-white hover:bg-slate-100">6</button>
-        <button onclick="calcAppend('*')" class="py-2.5 rounded-xl bg-indigo-100 dark:bg-indigo-950 text-indigo-700 dark:text-indigo-300 hover:bg-indigo-200">×</button>
+        <button onclick="calcAppend('4')" class="py-2 rounded-xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200 dark:border-slate-700 text-slate-800 dark:text-white hover:bg-slate-100">4</button>
+        <button onclick="calcAppend('5')" class="py-2 rounded-xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200 dark:border-slate-700 text-slate-800 dark:text-white hover:bg-slate-100">5</button>
+        <button onclick="calcAppend('6')" class="py-2 rounded-xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200 dark:border-slate-700 text-slate-800 dark:text-white hover:bg-slate-100">6</button>
+        <button onclick="calcAppend('*')" class="py-2 rounded-xl bg-indigo-100 dark:bg-indigo-950 text-indigo-700 dark:text-indigo-300 hover:bg-indigo-200">×</button>
 
-        <button onclick="calcAppend('1')" class="py-2.5 rounded-xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200 dark:border-slate-700 text-slate-800 dark:text-white hover:bg-slate-100">1</button>
-        <button onclick="calcAppend('2')" class="py-2.5 rounded-xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200 dark:border-slate-700 text-slate-800 dark:text-white hover:bg-slate-100">2</button>
-        <button onclick="calcAppend('3')" class="py-2.5 rounded-xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200 dark:border-slate-700 text-slate-800 dark:text-white hover:bg-slate-100">3</button>
-        <button onclick="calcAppend('-')" class="py-2.5 rounded-xl bg-indigo-100 dark:bg-indigo-950 text-indigo-700 dark:text-indigo-300 hover:bg-indigo-200">−</button>
+        <button onclick="calcAppend('1')" class="py-2 rounded-xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200 dark:border-slate-700 text-slate-800 dark:text-white hover:bg-slate-100">1</button>
+        <button onclick="calcAppend('2')" class="py-2 rounded-xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200 dark:border-slate-700 text-slate-800 dark:text-white hover:bg-slate-100">2</button>
+        <button onclick="calcAppend('3')" class="py-2 rounded-xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200 dark:border-slate-700 text-slate-800 dark:text-white hover:bg-slate-100">3</button>
+        <button onclick="calcAppend('-')" class="py-2 rounded-xl bg-indigo-100 dark:bg-indigo-950 text-indigo-700 dark:text-indigo-300 hover:bg-indigo-200">−</button>
 
-        <button onclick="calcAppend('0')" class="py-2.5 rounded-xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200 dark:border-slate-700 text-slate-800 dark:text-white hover:bg-slate-100">0</button>
-        <button onclick="calcAppend('.')" class="py-2.5 rounded-xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200 dark:border-slate-700 text-slate-800 dark:text-white hover:bg-slate-100">.</button>
-        <button onclick="calcEvaluate()" class="py-2.5 rounded-xl bg-indigo-600 text-white hover:bg-indigo-700 shadow-md">=</button>
-        <button onclick="calcAppend('+')" class="py-2.5 rounded-xl bg-indigo-100 dark:bg-indigo-950 text-indigo-700 dark:text-indigo-300 hover:bg-indigo-200">+</button>
+        <button onclick="calcAppend('0')" class="py-2 rounded-xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200 dark:border-slate-700 text-slate-800 dark:text-white hover:bg-slate-100">0</button>
+        <button onclick="calcAppend('.')" class="py-2 rounded-xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200 dark:border-slate-700 text-slate-800 dark:text-white hover:bg-slate-100">.</button>
+        <button onclick="calcEvaluate()" class="py-2 rounded-xl bg-indigo-600 text-white hover:bg-indigo-700 shadow-md">=</button>
+        <button onclick="calcAppend('+')" class="py-2 rounded-xl bg-indigo-100 dark:bg-indigo-950 text-indigo-700 dark:text-indigo-300 hover:bg-indigo-200">+</button>
       </div>
     </div>
   </div>
@@ -809,8 +834,8 @@
   <!-- ========================================== -->
   <!-- ADD / EDIT MODAL (PERSONAL ITEMS)          -->
   <!-- ========================================== -->
-  <div id="itemModal" class="fixed inset-0 z-50 bg-slate-900/50 backdrop-blur-xs hidden flex items-end sm:items-center justify-center p-0 sm:p-4">
-    <div class="bg-white dark:bg-slate-900 w-full max-w-xl rounded-t-3xl sm:rounded-3xl p-5 shadow-2xl space-y-4 border border-slate-200 dark:border-slate-800">
+  <div id="itemModal" class="fixed inset-0 z-50 bg-slate-900/50 backdrop-blur-xs hidden flex items-center justify-center p-3 sm:p-4">
+    <div class="bg-white dark:bg-slate-900 w-full max-w-xl rounded-3xl p-5 shadow-2xl space-y-4 border border-slate-200 dark:border-slate-800">
       <div class="flex items-center justify-between border-b pb-3 border-slate-100 dark:border-slate-800">
         <h3 id="modalTitle" class="text-base font-bold text-slate-900 dark:text-white">হিসাব যোগ করুন</h3>
         <button onclick="closeItemModal()" class="w-8 h-8 rounded-full bg-slate-100 dark:bg-slate-800 text-slate-500 hover:bg-slate-200 flex items-center justify-center">
@@ -862,10 +887,10 @@
   </div>
 
   <!-- ========================================== -->
-  <!-- SAVED HISTORY MODAL (WITH 3 CATEGORY TABS) -->
+  <!-- SAVED HISTORY MODAL (CENTERED + 3 TABS)    -->
   <!-- ========================================== -->
-  <div id="historyModal" class="fixed inset-0 z-50 bg-slate-900/50 backdrop-blur-xs hidden flex items-end sm:items-center justify-center p-0 sm:p-4">
-    <div class="bg-white dark:bg-slate-900 w-full max-w-xl h-[84vh] rounded-t-3xl sm:rounded-3xl p-5 shadow-2xl flex flex-col border border-slate-200 dark:border-slate-800">
+  <div id="historyModal" class="fixed inset-0 z-50 bg-slate-900/50 backdrop-blur-xs hidden flex items-center justify-center p-2.5 sm:p-4">
+    <div class="bg-white dark:bg-slate-900 w-full max-w-xl h-[90vh] sm:h-[85vh] rounded-3xl p-5 shadow-2xl flex flex-col border border-slate-200 dark:border-slate-800">
       <div class="flex items-center justify-between border-b pb-3 border-slate-100 dark:border-slate-800">
         <div class="flex items-center space-x-2">
           <i data-lucide="archive" class="w-5 h-5 text-indigo-600 dark:text-indigo-400"></i>
@@ -880,7 +905,7 @@
       <div class="grid grid-cols-3 gap-1.5 bg-slate-100 dark:bg-slate-800 p-1 rounded-xl mt-3">
         <button onclick="switchHistoryFilter('personal')" id="histTab-personal" class="hist-tab-btn py-1.5 rounded-lg text-xs font-bold bg-white dark:bg-slate-900 text-indigo-600 dark:text-indigo-400 shadow-2xs">আমার হিসাব</button>
         <button onclick="switchHistoryFilter('ledger')" id="histTab-ledger" class="hist-tab-btn py-1.5 rounded-lg text-xs font-semibold text-slate-600 dark:text-slate-400">রাফ খাতা</button>
-        <button onclick="switchHistoryFilter('tour')" id="histTab-tour" class="hist-tab-btn py-1.5 rounded-lg text-xs font-semibold text-slate-600 dark:text-slate-400">ট্যুর ও বিল</button>
+        <button onclick="switchHistoryFilter('tour')" id="histTab-tour" class="hist-tab-btn py-1.5 rounded-lg text-xs font-semibold text-slate-600 dark:text-slate-400">গ্রুপ হিসাব</button>
       </div>
 
       <div id="historyListContainer" class="flex-1 overflow-y-auto py-3 space-y-2.5"></div>
@@ -895,8 +920,8 @@
   <!-- ========================================== -->
   <!-- HISTORY DETAIL MODAL                       -->
   <!-- ========================================== -->
-  <div id="snapshotDetailModal" class="fixed inset-0 z-[60] bg-slate-900/50 backdrop-blur-xs hidden flex items-end sm:items-center justify-center p-0 sm:p-4">
-    <div class="bg-white dark:bg-slate-900 w-full max-w-xl max-h-[85vh] rounded-t-3xl sm:rounded-3xl p-5 shadow-2xl flex flex-col border border-slate-200 dark:border-slate-800">
+  <div id="snapshotDetailModal" class="fixed inset-0 z-[60] bg-slate-900/50 backdrop-blur-xs hidden flex items-center justify-center p-2.5 sm:p-4">
+    <div class="bg-white dark:bg-slate-900 w-full max-w-xl max-h-[88vh] rounded-3xl p-5 shadow-2xl flex flex-col border border-slate-200 dark:border-slate-800">
       <div class="flex items-center justify-between border-b pb-3 border-slate-100 dark:border-slate-800">
         <div>
           <span class="text-xs text-indigo-600 dark:text-indigo-400 font-semibold" id="detailModalDate">তারিখ</span>
@@ -970,8 +995,12 @@
     let historyRecords = [];
     let ledgerHistory = [];
     let tourHistory = [];
-    let vaultItems = []; // Notes & Bank Info Vault
+    let vaultItems = [];
     let vaultFormMode = 'bank';
+    let vaultOrgMode = 'all';
+    let selectedVaultGroup = null;
+    let revealedSensitiveIds = new Set();
+    let vaultSortableInstance = null;
 
     let pendingCallback = null;
     let adjustOperator = '+';
@@ -1078,18 +1107,46 @@
       cancelVaultForm();
     };
 
+    window.setVaultOrgMode = function(mode) {
+      vaultOrgMode = mode;
+      selectedVaultGroup = null;
+      document.getElementById('clearVaultGroupFilterBtn').classList.add('hidden');
+
+      ['all', 'person', 'bank'].forEach(m => {
+        const btn = document.getElementById(`vaultView${m.charAt(0).toUpperCase() + m.slice(1)}Btn`);
+        if (m === mode) {
+          btn.className = 'py-1.5 px-1.5 rounded-lg font-bold bg-white dark:bg-slate-900 text-indigo-600 dark:text-indigo-400 shadow-2xs';
+        } else {
+          btn.className = 'py-1.5 px-1.5 rounded-lg font-semibold text-slate-600 dark:text-slate-400';
+        }
+      });
+      renderVaultItems();
+    };
+
+    window.selectVaultGroup = function(groupName) {
+      selectedVaultGroup = groupName;
+      document.getElementById('clearVaultGroupFilterBtn').classList.remove('hidden');
+      renderVaultItems();
+    };
+
+    window.clearVaultGroupSelection = function() {
+      selectedVaultGroup = null;
+      document.getElementById('clearVaultGroupFilterBtn').classList.add('hidden');
+      renderVaultItems();
+    };
+
     window.setNoteFormMode = function(mode) {
       vaultFormMode = mode;
       const bankBtn = document.getElementById('noteModeBankBtn');
       const normBtn = document.getElementById('noteModeNormalBtn');
       if (mode === 'bank') {
-        bankBtn.className = 'py-1.5 px-2 rounded-lg text-xs font-bold bg-white dark:bg-slate-900 text-indigo-600 dark:text-indigo-400 shadow-2xs flex items-center justify-center gap-1';
-        normBtn.className = 'py-1.5 px-2 rounded-lg text-xs font-semibold text-slate-600 dark:text-slate-400 flex items-center justify-center gap-1';
+        bankBtn.className = 'py-1 px-2 rounded-lg text-xs font-bold bg-white dark:bg-slate-800 text-indigo-600 dark:text-indigo-400 shadow-2xs flex items-center justify-center gap-1';
+        normBtn.className = 'py-1 px-2 rounded-lg text-xs font-semibold text-slate-600 dark:text-slate-400 flex items-center justify-center gap-1';
         document.getElementById('bankFormFields').classList.remove('hidden');
         document.getElementById('normalNoteFields').classList.add('hidden');
       } else {
-        normBtn.className = 'py-1.5 px-2 rounded-lg text-xs font-bold bg-white dark:bg-slate-900 text-indigo-600 dark:text-indigo-400 shadow-2xs flex items-center justify-center gap-1';
-        bankBtn.className = 'py-1.5 px-2 rounded-lg text-xs font-semibold text-slate-600 dark:text-slate-400 flex items-center justify-center gap-1';
+        normBtn.className = 'py-1 px-2 rounded-lg text-xs font-bold bg-white dark:bg-slate-800 text-indigo-600 dark:text-indigo-400 shadow-2xs flex items-center justify-center gap-1';
+        bankBtn.className = 'py-1 px-2 rounded-lg text-xs font-semibold text-slate-600 dark:text-slate-400 flex items-center justify-center gap-1';
         document.getElementById('normalNoteFields').classList.remove('hidden');
         document.getElementById('bankFormFields').classList.add('hidden');
       }
@@ -1115,11 +1172,13 @@
       document.getElementById('bankBranchIdInput').value = '';
       document.getElementById('normalNoteTitle').value = '';
       document.getElementById('normalNoteBody').value = '';
+      document.getElementById('normalNoteSensitiveCb').checked = false;
     };
 
     window.saveVaultEntry = function(e) {
       e.preventDefault();
       const editId = document.getElementById('editingVaultId').value;
+      const existing = editId ? vaultItems.find(x => x.id === editId) : null;
 
       let entryObj = null;
       if (vaultFormMode === 'bank') {
@@ -1136,6 +1195,7 @@
         entryObj = {
           id: editId || 'vault_' + Date.now(),
           type: 'bank',
+          pinned: existing ? !!existing.pinned : false,
           bankName,
           holderName,
           accNo,
@@ -1145,6 +1205,7 @@
       } else {
         const title = document.getElementById('normalNoteTitle').value.trim();
         const body = document.getElementById('normalNoteBody').value.trim();
+        const sensitive = document.getElementById('normalNoteSensitiveCb').checked;
         if (!title && !body) {
           window.showToast('নোটের শিরোনাম বা বিবরণ লিখুন');
           return;
@@ -1152,6 +1213,8 @@
         entryObj = {
           id: editId || 'vault_' + Date.now(),
           type: 'normal',
+          pinned: existing ? !!existing.pinned : false,
+          sensitive,
           title: title || 'সাধারণ নোট',
           body
         };
@@ -1168,6 +1231,21 @@
 
       syncCloud();
       cancelVaultForm();
+      renderVaultItems();
+    };
+
+    window.toggleVaultPin = function(id) {
+      const idx = vaultItems.findIndex(x => x.id === id);
+      if (idx === -1) return;
+      vaultItems[idx].pinned = !vaultItems[idx].pinned;
+      syncCloud();
+      renderVaultItems();
+      window.showToast(vaultItems[idx].pinned ? 'ওপরে পিন করা হয়েছে!' : 'আনপিন করা হয়েছে');
+    };
+
+    window.toggleSensitiveReveal = function(id) {
+      if (revealedSensitiveIds.has(id)) revealedSensitiveIds.delete(id);
+      else revealedSensitiveIds.add(id);
       renderVaultItems();
     };
 
@@ -1188,6 +1266,7 @@
       } else {
         document.getElementById('normalNoteTitle').value = target.title || '';
         document.getElementById('normalNoteBody').value = target.body || '';
+        document.getElementById('normalNoteSensitiveCb').checked = !!target.sensitive;
       }
     };
 
@@ -1195,7 +1274,7 @@
       vaultItems = vaultItems.filter(x => x.id !== id);
       syncCloud();
       renderVaultItems();
-      window.showToast('মুছে ফেলা হয়েছে');
+      window.showToast('সুরক্ষিতভাবে মুছে ফেলা হয়েছে');
     };
 
     window.copyDirectText = function(text, msg) {
@@ -1214,6 +1293,139 @@
       navigator.clipboard.writeText(lines.join('\n'));
       window.showToast('সম্পূর্ণ ব্যাংক তথ্য কপি হয়েছে!');
     };
+
+    function renderVaultCardHTML(item) {
+      const isPinned = !!item.pinned;
+      if (item.type === 'bank') {
+        return `
+          <div data-id="${item.id}" class="vault-card rounded-3xl p-4 bg-gradient-to-br from-slate-800 via-indigo-950 to-slate-900 text-white shadow-lg border ${isPinned ? 'border-amber-400/70 ring-1 ring-amber-400/40' : 'border-indigo-500/30'} relative overflow-hidden space-y-3">
+            <div class="flex items-start justify-between">
+              <div class="flex items-center space-x-2 min-w-0">
+                <span class="drag-handle cursor-grab active:cursor-grabbing p-1 text-slate-400 hover:text-white shrink-0" title="ধরে ওপরে-নিচে নিন">
+                  <i data-lucide="grip-vertical" class="w-4 h-4"></i>
+                </span>
+                <div class="w-8 h-8 rounded-xl bg-white/10 backdrop-blur-xs flex items-center justify-center text-amber-300 shrink-0">
+                  <i data-lucide="landmark" class="w-4 h-4"></i>
+                </div>
+                <div class="min-w-0">
+                  <h4 class="text-sm font-extrabold tracking-wide text-white truncate">${escapeHtml(item.bankName)}</h4>
+                  ${item.holderName ? `<p class="text-[11px] text-indigo-200 font-medium truncate">${escapeHtml(item.holderName)}</p>` : ''}
+                </div>
+              </div>
+              <div class="flex items-center space-x-1 shrink-0">
+                <button onclick="toggleVaultPin('${item.id}')" class="p-1.5 rounded-lg ${isPinned ? 'bg-amber-400 text-slate-900' : 'bg-white/10 hover:bg-white/20 text-slate-200'}" title="${isPinned ? 'আনপিন' : 'ওপরে পিন করুন'}">
+                  <i data-lucide="pin" class="w-3.5 h-3.5"></i>
+                </button>
+                <button onclick="editVaultItem('${item.id}')" class="p-1.5 rounded-lg bg-white/10 hover:bg-white/20 text-slate-200" title="এডিট">
+                  <i data-lucide="pencil" class="w-3.5 h-3.5"></i>
+                </button>
+                <!-- Password Required on Delete -->
+                <button onclick="window.requestPasswordAndExecute(() => window.deleteVaultItem('${item.id}'))" class="p-1.5 rounded-lg bg-white/10 hover:bg-rose-500/80 text-slate-200" title="ডিলিট">
+                  <i data-lucide="trash-2" class="w-3.5 h-3.5"></i>
+                </button>
+              </div>
+            </div>
+
+            <!-- Account Number Box -->
+            <div class="bg-white/10 rounded-2xl px-3 py-2 flex items-center justify-between border border-white/10">
+              <div class="min-w-0 pr-2">
+                <span class="text-[9px] uppercase tracking-wider text-indigo-300 block">Account Number</span>
+                <span class="text-sm font-mono font-extrabold tracking-wider text-white select-all truncate block">${escapeHtml(item.accNo)}</span>
+              </div>
+              <button onclick="copyDirectText('${escapeHtml(item.accNo)}', 'অ্যাকাউন্ট নম্বর কপি হয়েছে!')" class="px-2.5 py-1.5 rounded-xl bg-indigo-500 hover:bg-indigo-400 text-white text-[11px] font-bold flex items-center gap-1 active:scale-95 transition-transform shrink-0">
+                <i data-lucide="copy" class="w-3 h-3"></i>
+                <span>নম্বর কপি</span>
+              </button>
+            </div>
+
+            <!-- Branch & Branch ID + Copy Full Card -->
+            <div class="flex items-center justify-between text-[11px] text-slate-300 pt-0.5">
+              <div class="space-x-2 truncate pr-2">
+                ${item.branchName ? `<span>ব্রাঞ্চ: <strong class="text-white">${escapeHtml(item.branchName)}</strong></span>` : ''}
+                ${item.branchId ? `<span>• ID: <strong class="font-mono text-amber-300">${escapeHtml(item.branchId)}</strong></span>` : ''}
+              </div>
+              <button onclick="copyFullBankCard('${item.id}')" class="px-2.5 py-1 rounded-lg bg-white/15 hover:bg-white/25 text-white text-[10px] font-bold shrink-0">
+                সব কপি করুন
+              </button>
+            </div>
+          </div>
+        `;
+      } else {
+        const isHiddenSensitive = item.sensitive && !revealedSensitiveIds.has(item.id);
+        return `
+          <div data-id="${item.id}" class="vault-card p-3.5 rounded-2xl bg-amber-50/70 dark:bg-slate-800/90 border ${isPinned ? 'border-amber-400 ring-1 ring-amber-400/50' : 'border-amber-200/70 dark:border-slate-700'} space-y-2">
+            <div class="flex items-center justify-between">
+              <div class="flex items-center space-x-1.5 min-w-0">
+                <span class="drag-handle cursor-grab active:cursor-grabbing p-0.5 text-slate-400 hover:text-slate-700 shrink-0">
+                  <i data-lucide="grip-vertical" class="w-3.5 h-3.5"></i>
+                </span>
+                <h4 class="text-xs font-extrabold text-slate-900 dark:text-white flex items-center gap-1.5 truncate">
+                  <i data-lucide="file-text" class="w-3.5 h-3.5 text-amber-600 shrink-0"></i>
+                  <span class="truncate">${escapeHtml(item.title)}</span>
+                </h4>
+              </div>
+              <div class="flex items-center space-x-1 shrink-0">
+                ${item.sensitive ? `
+                  <button onclick="toggleSensitiveReveal('${item.id}')" class="p-1 text-slate-500 hover:text-indigo-600" title="দেখুন / লুকান">
+                    <i data-lucide="${isHiddenSensitive ? 'eye' : 'eye-off'}" class="w-3.5 h-3.5"></i>
+                  </button>
+                ` : ''}
+                <button onclick="toggleVaultPin('${item.id}')" class="p-1 rounded-lg ${isPinned ? 'bg-amber-400 text-slate-900' : 'text-slate-400 hover:text-amber-600'}" title="${isPinned ? 'আনপিন' : 'পিন করুন'}">
+                  <i data-lucide="pin" class="w-3.5 h-3.5"></i>
+                </button>
+                <button onclick="copyDirectText(\`${escapeHtml(item.title)}\\n${escapeHtml(item.body)}\`, 'নোট কপি হয়েছে!')" class="px-2 py-1 rounded-lg bg-amber-100 dark:bg-amber-950 text-amber-800 dark:text-amber-300 text-[10px] font-bold flex items-center gap-1">
+                  <i data-lucide="copy" class="w-3 h-3"></i>
+                  <span>কপি</span>
+                </button>
+                <button onclick="editVaultItem('${item.id}')" class="p-1 text-slate-400 hover:text-indigo-600">
+                  <i data-lucide="pencil" class="w-3.5 h-3.5"></i>
+                </button>
+                <!-- Password Required on Delete -->
+                <button onclick="window.requestPasswordAndExecute(() => window.deleteVaultItem('${item.id}'))" class="p-1 text-slate-400 hover:text-rose-600">
+                  <i data-lucide="trash-2" class="w-3.5 h-3.5"></i>
+                </button>
+              </div>
+            </div>
+            ${item.body ? `
+              <p class="text-xs text-slate-700 dark:text-slate-300 whitespace-pre-line leading-relaxed select-all ${isHiddenSensitive ? 'blur-xs select-none' : ''}">
+                ${isHiddenSensitive ? '•••••••••••• (দেখতে চোখের আইকনে চাপুন)' : escapeHtml(item.body)}
+              </p>
+            ` : ''}
+          </div>
+        `;
+      }
+    }
+
+    function initVaultSortable() {
+      const el = document.getElementById('vaultItemsContainer');
+      if (vaultSortableInstance) {
+        vaultSortableInstance.destroy();
+        vaultSortableInstance = null;
+      }
+      if (!el || vaultOrgMode !== 'all' || (document.getElementById('vaultSearchInput').value || '').trim()) return;
+
+      vaultSortableInstance = new Sortable(el, {
+        animation: 180,
+        handle: '.drag-handle',
+        draggable: '.vault-card',
+        ghostClass: 'sortable-ghost',
+        onEnd: function() {
+          const orderedIds = Array.from(el.querySelectorAll('.vault-card')).map(card => card.dataset.id);
+          const itemMap = new Map(vaultItems.map(i => [i.id, i]));
+          const reordered = [];
+          orderedIds.forEach(id => {
+            if (itemMap.has(id)) {
+              reordered.push(itemMap.get(id));
+              itemMap.delete(id);
+            }
+          });
+          itemMap.forEach(leftover => reordered.push(leftover));
+          vaultItems = reordered;
+          syncCloud();
+          window.showToast('নতুন সিরিয়াল সেভ হয়েছে');
+        }
+      });
+    }
 
     window.renderVaultItems = function() {
       const container = document.getElementById('vaultItemsContainer');
@@ -1237,88 +1449,79 @@
         return;
       }
 
-      container.innerHTML = filtered.map(item => {
-        if (item.type === 'bank') {
-          return `
-            <div class="rounded-3xl p-4 bg-gradient-to-br from-slate-800 via-indigo-950 to-slate-900 text-white shadow-lg border border-indigo-500/30 relative overflow-hidden space-y-3">
-              <div class="flex items-start justify-between">
-                <div class="flex items-center space-x-2">
-                  <div class="w-8 h-8 rounded-xl bg-white/10 backdrop-blur-xs flex items-center justify-center text-amber-300">
-                    <i data-lucide="landmark" class="w-4 h-4"></i>
-                  </div>
-                  <div>
-                    <h4 class="text-sm font-extrabold tracking-wide text-white">${escapeHtml(item.bankName)}</h4>
-                    ${item.holderName ? `<p class="text-[11px] text-indigo-200 font-medium">${escapeHtml(item.holderName)}</p>` : ''}
-                  </div>
-                </div>
-                <div class="flex items-center space-x-1">
-                  <button onclick="editVaultItem('${item.id}')" class="p-1.5 rounded-lg bg-white/10 hover:bg-white/20 text-slate-200" title="এডিট">
-                    <i data-lucide="pencil" class="w-3.5 h-3.5"></i>
-                  </button>
-                  <button onclick="deleteVaultItem('${item.id}')" class="p-1.5 rounded-lg bg-white/10 hover:bg-rose-500/80 text-slate-200" title="ডিলিট">
-                    <i data-lucide="trash-2" class="w-3.5 h-3.5"></i>
-                  </button>
-                </div>
-              </div>
-
-              <!-- Account Number Box with Instant Copy -->
-              <div class="bg-white/10 rounded-2xl px-3 py-2 flex items-center justify-between border border-white/10">
-                <div>
-                  <span class="text-[9px] uppercase tracking-wider text-indigo-300 block">Account Number</span>
-                  <span class="text-sm font-mono font-extrabold tracking-wider text-white select-all">${escapeHtml(item.accNo)}</span>
-                </div>
-                <button onclick="copyDirectText('${escapeHtml(item.accNo)}', 'অ্যাকাউন্ট নম্বর কপি হয়েছে!')" class="px-2.5 py-1.5 rounded-xl bg-indigo-500 hover:bg-indigo-400 text-white text-[11px] font-bold flex items-center gap-1 active:scale-95 transition-transform">
-                  <i data-lucide="copy" class="w-3 h-3"></i>
-                  <span>নম্বর কপি</span>
-                </button>
-              </div>
-
-              <!-- Branch & Branch ID + Copy Full Card -->
-              <div class="flex items-center justify-between text-[11px] text-slate-300 pt-0.5">
-                <div class="space-x-2 truncate pr-2">
-                  ${item.branchName ? `<span>ব্রাঞ্চ: <strong class="text-white">${escapeHtml(item.branchName)}</strong></span>` : ''}
-                  ${item.branchId ? `<span>• ID: <strong class="font-mono text-amber-300">${escapeHtml(item.branchId)}</strong></span>` : ''}
-                </div>
-                <button onclick="copyFullBankCard('${item.id}')" class="px-2.5 py-1 rounded-lg bg-white/15 hover:bg-white/25 text-white text-[10px] font-bold shrink-0">
-                  সব কপি করুন
-                </button>
-              </div>
-            </div>
-          `;
-        } else {
-          return `
-            <div class="p-3.5 rounded-2xl bg-amber-50/70 dark:bg-slate-800/90 border border-amber-200/70 dark:border-slate-700 space-y-2">
-              <div class="flex items-center justify-between">
-                <h4 class="text-xs font-extrabold text-slate-900 dark:text-white flex items-center gap-1.5">
-                  <i data-lucide="file-text" class="w-3.5 h-3.5 text-amber-600"></i>
-                  <span>${escapeHtml(item.title)}</span>
-                </h4>
-                <div class="flex items-center space-x-1">
-                  <button onclick="copyDirectText(\`${escapeHtml(item.title)}\\n${escapeHtml(item.body)}\`, 'নোট কপি হয়েছে!')" class="px-2 py-1 rounded-lg bg-amber-100 dark:bg-amber-950 text-amber-800 dark:text-amber-300 text-[10px] font-bold flex items-center gap-1">
-                    <i data-lucide="copy" class="w-3 h-3"></i>
-                    <span>কপি</span>
-                  </button>
-                  <button onclick="editVaultItem('${item.id}')" class="p-1 text-slate-400 hover:text-indigo-600">
-                    <i data-lucide="pencil" class="w-3.5 h-3.5"></i>
-                  </button>
-                  <button onclick="deleteVaultItem('${item.id}')" class="p-1 text-slate-400 hover:text-rose-600">
-                    <i data-lucide="trash-2" class="w-3.5 h-3.5"></i>
-                  </button>
-                </div>
-              </div>
-              ${item.body ? `<p class="text-xs text-slate-700 dark:text-slate-300 whitespace-pre-line leading-relaxed select-all">${escapeHtml(item.body)}</p>` : ''}
-            </div>
-          `;
+      if ((vaultOrgMode === 'person' || vaultOrgMode === 'bank') && !selectedVaultGroup && !q) {
+        const bankOnly = filtered.filter(x => x.type === 'bank');
+        if (bankOnly.length === 0) {
+          container.innerHTML = `<div class="py-12 text-center text-slate-400 text-xs">গ্রিড দেখার জন্য অন্তত একটি ব্যাংক অ্যাকাউন্ট যোগ করুন।</div>`;
+          return;
         }
-      }).join('');
+        const groups = {};
+        bankOnly.forEach(item => {
+          const key = vaultOrgMode === 'person'
+            ? (item.holderName || 'নামবিহীন হোল্ডার')
+            : (item.bankName || 'অন্যান্য ব্যাংক');
+          if (!groups[key]) groups[key] = [];
+          groups[key].push(item);
+        });
 
+        container.innerHTML = `
+          <div class="grid grid-cols-2 gap-2.5">
+            ${Object.entries(groups).map(([grpName, list]) => `
+              <button type="button" onclick="selectVaultGroup('${escapeHtml(grpName)}')" class="p-4 rounded-2xl bg-slate-50 dark:bg-slate-800/90 hover:bg-indigo-50 dark:hover:bg-indigo-950/60 border border-slate-200/80 dark:border-slate-700 text-left transition-all active:scale-95 flex flex-col justify-between space-y-2 shadow-2xs">
+                <div class="w-9 h-9 rounded-xl bg-indigo-100 dark:bg-indigo-950 text-indigo-600 dark:text-indigo-400 flex items-center justify-center">
+                  <i data-lucide="${vaultOrgMode === 'person' ? 'user-check' : 'building-2'}" class="w-4 h-4"></i>
+                </div>
+                <div>
+                  <h4 class="text-xs font-extrabold text-slate-900 dark:text-white line-clamp-1">${escapeHtml(grpName)}</h4>
+                  <span class="text-[11px] font-semibold text-indigo-600 dark:text-indigo-400">${list.length} টি অ্যাকাউন্ট</span>
+                </div>
+              </button>
+            `).join('')}
+          </div>
+        `;
+        if (window.lucide) lucide.createIcons();
+        return;
+      }
+
+      let displayList = filtered;
+      if (selectedVaultGroup) {
+        displayList = filtered.filter(item => {
+          if (item.type !== 'bank') return false;
+          const key = vaultOrgMode === 'person'
+            ? (item.holderName || 'নামবিহীন হোল্ডার')
+            : (item.bankName || 'অন্যান্য ব্যাংক');
+          return key === selectedVaultGroup;
+        });
+      }
+
+      const pinnedList = displayList.filter(x => x.pinned);
+      const unpinnedList = displayList.filter(x => !x.pinned);
+
+      let html = '';
+      if (selectedVaultGroup) {
+        html += `<div class="text-xs font-bold text-indigo-600 dark:text-indigo-400 px-1">ফোল্ডার: ${escapeHtml(selectedVaultGroup)} (${displayList.length}টি)</div>`;
+      }
+      if (pinnedList.length > 0) {
+        html += `<div class="text-[11px] font-bold text-amber-600 dark:text-amber-400 flex items-center gap-1 px-1"><i data-lucide="pin" class="w-3 h-3"></i><span>পিন করা (${pinnedList.length})</span></div>`;
+        html += pinnedList.map(renderVaultCardHTML).join('');
+      }
+      if (unpinnedList.length > 0) {
+        if (pinnedList.length > 0) {
+          html += `<div class="text-[11px] font-semibold text-slate-400 px-1 pt-1">অন্যান্য তালিকা</div>`;
+        }
+        html += unpinnedList.map(renderVaultCardHTML).join('');
+      }
+
+      container.innerHTML = html;
       if (window.lucide) lucide.createIcons();
+      initVaultSortable();
     };
 
     // ==========================================
     // SMART CALCULATOR & PHYSICAL KEYBOARD SUPPORT
     // ==========================================
     let calcExpression = '';
+    let isNoteCounterCollapsed = false;
 
     window.openSmartCalculator = function() {
       document.getElementById('smartCalcModal').classList.remove('hidden');
@@ -1328,6 +1531,20 @@
 
     window.closeSmartCalculator = function() {
       document.getElementById('smartCalcModal').classList.add('hidden');
+    };
+
+    window.toggleNoteCounterCollapse = function() {
+      isNoteCounterCollapsed = !isNoteCounterCollapsed;
+      const body = document.getElementById('noteCounterBody');
+      const chev = document.getElementById('noteCollapseChevron');
+      if (isNoteCounterCollapsed) {
+        body.classList.add('hidden');
+        chev.setAttribute('data-lucide', 'chevron-down');
+      } else {
+        body.classList.remove('hidden');
+        chev.setAttribute('data-lucide', 'chevron-up');
+      }
+      if (window.lucide) lucide.createIcons();
     };
 
     window.addEventListener('keydown', (e) => {
@@ -1717,7 +1934,7 @@
     };
 
     // ==========================================
-    // TAB 2: QUICK LEDGER (EDITABLE ITEMS + UPDATE HISTORY)
+    // TAB 2: QUICK LEDGER (PASSWORD REQUIRED ON DELETE)
     // ==========================================
     window.setLedgerEntryType = function(type) {
       ledgerEntryType = type;
@@ -1747,7 +1964,6 @@
       const container = document.getElementById('ledgerEntriesList');
       const { income, expense, net } = getLedgerTotals();
 
-      // Update loaded history badge & button
       if (loadedLedgerRecordId) {
         document.getElementById('ledgerEditingBadge').classList.remove('hidden');
         document.getElementById('updateExistingLedgerBtn').classList.remove('hidden');
@@ -1772,7 +1988,8 @@
                 <button onclick="editLedgerEntry('${item.id}')" class="text-slate-400 hover:text-indigo-600 p-1" title="এডিট করুন">
                   <i data-lucide="pencil" class="w-3.5 h-3.5"></i>
                 </button>
-                <button onclick="removeLedgerEntry('${item.id}')" class="text-slate-400 hover:text-rose-600 p-1" title="মুছুন">
+                <!-- Password Required to Remove Ledger Entry -->
+                <button onclick="window.requestPasswordAndExecute(() => window.removeLedgerEntry('${item.id}'))" class="text-slate-400 hover:text-rose-600 p-1" title="মুছুন">
                   <i data-lucide="trash-2" class="w-3.5 h-3.5"></i>
                 </button>
               </div>
@@ -1838,6 +2055,7 @@
       if (document.getElementById('editingLedgerEntryId').value === id) cancelLedgerEntryEdit();
       ledgerEntries = ledgerEntries.filter(i => i.id !== id);
       renderLedger();
+      window.showToast('এন্ট্রি মুছে ফেলা হয়েছে');
     };
 
     window.clearCurrentLedger = function() {
@@ -1939,7 +2157,7 @@
     };
 
     // ==========================================
-    // TAB 3: TOUR & GROUP SPLIT BILL (EDITABLE + MEMBER SYNC)
+    // TAB 3: TOUR & GROUP SPLIT BILL (PASSWORD ON ENTRY & DELETE + SEND TO RECEIVABLE)
     // ==========================================
     window.setTourPayerMode = function(mode) {
       tourPayerMode = mode;
@@ -2097,12 +2315,12 @@
         document.getElementById('updateExistingTourBtn').classList.add('hidden');
       }
 
-      // Render Member Chips
+      // Render Member Chips (Password Required to Remove)
       const chipsEl = document.getElementById('tourMembersChips');
       chipsEl.innerHTML = tourData.members.map(m => `
         <span class="inline-flex items-center space-x-1 px-2.5 py-1 rounded-full bg-violet-50 dark:bg-violet-950/70 border border-violet-200 dark:border-violet-800 text-violet-800 dark:text-violet-300 text-xs font-semibold">
           <span>${escapeHtml(m)}</span>
-          <button type="button" onclick="removeTourMember('${escapeHtml(m)}')" class="text-violet-400 hover:text-rose-600 ml-1">×</button>
+          <button type="button" onclick="window.requestPasswordAndExecute(() => window.removeTourMember('${escapeHtml(m)}'))" class="text-violet-400 hover:text-rose-600 ml-1">×</button>
         </span>
       `).join('');
 
@@ -2134,7 +2352,7 @@
         </div>
       `).join('');
 
-      // Render Expense List WITH EDIT BUTTON
+      // Render Expense List (Password Required to Delete)
       const expListEl = document.getElementById('tourExpenseList');
       if (tourData.expenses.length === 0) {
         expListEl.innerHTML = `<div class="py-3 text-center text-slate-400 text-xs">কোনো খরচ যোগ করা হয়নি।</div>`;
@@ -2154,7 +2372,7 @@
                 <button onclick="editTourExpense('${exp.id}')" class="text-slate-400 hover:text-indigo-600 p-1" title="খরচ এডিট করুন">
                   <i data-lucide="pencil" class="w-3.5 h-3.5"></i>
                 </button>
-                <button onclick="removeTourExpense('${exp.id}')" class="text-slate-400 hover:text-rose-600 p-1" title="মুছুন">
+                <button onclick="window.requestPasswordAndExecute(() => window.removeTourExpense('${exp.id}'))" class="text-slate-400 hover:text-rose-600 p-1" title="মুছুন">
                   <i data-lucide="trash-2" class="w-3.5 h-3.5"></i>
                 </button>
               </div>
@@ -2191,15 +2409,20 @@
         }).join('');
       }
 
-      // Render Transactions Guide
+      // Render Transactions Guide + Send to Receivable Button
       const txListEl = document.getElementById('tourTransactionsList');
       if (transactions.length === 0) {
         txListEl.innerHTML = `<span class="text-slate-400 italic">কোনো লেনদেন বাকি নেই।</span>`;
       } else {
         txListEl.innerHTML = transactions.map(t => `
-          <div class="flex items-center justify-between py-1 border-b border-slate-200/50 dark:border-slate-700/50 last:border-0">
-            <span><strong class="text-rose-600 dark:text-rose-400">${escapeHtml(t.from)}</strong> → <strong class="text-emerald-700 dark:text-emerald-400">${escapeHtml(t.to)}</strong>-কে দিবে</span>
-            <span class="font-mono font-bold text-slate-900 dark:text-white">৳ ${formatMoney(t.amount)}</span>
+          <div class="flex items-center justify-between py-1.5 border-b border-slate-200/50 dark:border-slate-700/50 last:border-0 gap-2">
+            <span class="truncate"><strong class="text-rose-600 dark:text-rose-400">${escapeHtml(t.from)}</strong> → <strong class="text-emerald-700 dark:text-emerald-400">${escapeHtml(t.to)}</strong>-কে দিবে</span>
+            <div class="flex items-center space-x-1.5 shrink-0">
+              <span class="font-mono font-bold text-slate-900 dark:text-white">৳${formatMoney(t.amount)}</span>
+              <button type="button" onclick="sendTourTxToReceivable('${escapeHtml(t.from)}', ${t.amount})" title="পাওনা টাকায় পাঠান" class="px-2 py-0.5 rounded-lg bg-amber-100 dark:bg-amber-950 text-amber-800 dark:text-amber-300 text-[10px] font-bold hover:bg-amber-200">
+                পাওনায় পাঠান
+              </button>
+            </div>
           </div>
         `).join('');
       }
@@ -2207,17 +2430,33 @@
       if (window.lucide) lucide.createIcons();
     }
 
-    window.addTourMember = function(e) {
+    window.sendTourTxToReceivable = function(personName, amount) {
+      const eventName = document.getElementById('tourEventName').value.trim() || 'গ্রুপ হিসাব';
+      appData.receivables.push({
+        id: 'item_' + Date.now(),
+        title: personName,
+        amount: amount,
+        note: `${eventName} বাবদ পাওনা`
+      });
+      render();
+      window.showToast(`${personName}-এর ৳${formatMoney(amount)} পাওনা টাকায় যোগ হয়েছে!`);
+    };
+
+    // Password Protected Add Member
+    window.handleAddTourMemberSubmit = function(e) {
       e.preventDefault();
       const raw = document.getElementById('tourNewMemberInput').value.trim();
       if (!raw) return;
-      raw.split(',').map(s => s.trim()).filter(Boolean).forEach(name => {
-        if (!tourData.members.includes(name)) {
-          tourData.members.push(name);
-        }
+      window.requestPasswordAndExecute(() => {
+        raw.split(',').map(s => s.trim()).filter(Boolean).forEach(name => {
+          if (!tourData.members.includes(name)) {
+            tourData.members.push(name);
+          }
+        });
+        document.getElementById('tourNewMemberInput').value = '';
+        renderTour();
+        window.showToast('সদস্য যোগ হয়েছে');
       });
-      document.getElementById('tourNewMemberInput').value = '';
-      renderTour();
     };
 
     window.removeTourMember = function(name) {
@@ -2226,7 +2465,8 @@
       window.showToast(`${name}-কে বাদ দিয়ে হিসাব রিক্যালকুলেট করা হয়েছে`);
     };
 
-    window.saveTourExpenseForm = function(e) {
+    // Password Protected Add/Edit Tour Expense
+    window.handleSaveTourExpenseSubmit = function(e) {
       e.preventDefault();
       if (tourData.members.length === 0) {
         window.showToast('আগে সদস্যদের নাম যোগ করুন');
@@ -2288,28 +2528,29 @@
         }
       }
 
-      const expObj = {
-        id: editId || 'texp_' + Date.now(),
-        title,
-        amount,
-        payers,
-        shares,
-        splitType: tourSplitMode
-      };
+      window.requestPasswordAndExecute(() => {
+        const expObj = {
+          id: editId || 'texp_' + Date.now(),
+          title,
+          amount,
+          payers,
+          shares,
+          splitType: tourSplitMode
+        };
 
-      if (editId) {
-        const idx = tourData.expenses.findIndex(x => x.id === editId);
-        if (idx !== -1) tourData.expenses[idx] = expObj;
-        cancelTourExpenseEdit();
-        window.showToast('খরচের তথ্য আপডেট হয়েছে');
-      } else {
-        tourData.expenses.push(expObj);
-        document.getElementById('tourExpTitle').value = '';
-        document.getElementById('tourExpAmount').value = '';
-        window.showToast('খরচ যোগ হয়েছে');
-      }
-
-      renderTour();
+        if (editId) {
+          const idx = tourData.expenses.findIndex(x => x.id === editId);
+          if (idx !== -1) tourData.expenses[idx] = expObj;
+          cancelTourExpenseEdit();
+          window.showToast('খরচের তথ্য আপডেট হয়েছে');
+        } else {
+          tourData.expenses.push(expObj);
+          document.getElementById('tourExpTitle').value = '';
+          document.getElementById('tourExpAmount').value = '';
+          window.showToast('খরচ যোগ হয়েছে');
+        }
+        renderTour();
+      });
     };
 
     window.editTourExpense = function(id) {
@@ -2320,7 +2561,6 @@
       document.getElementById('tourExpTitle').value = exp.title;
       document.getElementById('tourExpAmount').value = exp.amount;
 
-      // Populate Payer Mode
       const payerEntries = exp.payers ? Object.entries(exp.payers).filter(([, v]) => v > 0) : (exp.paidBy ? [[exp.paidBy, exp.amount]] : []);
       if (payerEntries.length <= 1) {
         setTourPayerMode('single');
@@ -2332,7 +2572,6 @@
         });
       }
 
-      // Populate Split Mode
       const isCustom = exp.splitType === 'custom';
       if (isCustom && exp.shares) {
         setTourSplitMode('custom');
@@ -2369,6 +2608,7 @@
       if (document.getElementById('editingTourExpenseId').value === id) cancelTourExpenseEdit();
       tourData.expenses = tourData.expenses.filter(x => x.id !== id);
       renderTour();
+      window.showToast('খরচ মুছে ফেলা হয়েছে');
     };
 
     window.resetCurrentTour = function() {
