@@ -1,9 +1,9 @@
 <!DOCTYPE html>
-<html lang="bn" class="h-full bg-slate-100">
+<html lang="bn" class="h-full">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-  <title>হিসাব রক্ষক</title>
+  <title>হিসাব রক্ষক প্রো</title>
   
   <!-- Favicon / Logo -->
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><defs><linearGradient id='g' x1='0%' y1='0%' x2='100%' y2='100%'><stop offset='0%' stop-color='%236366f1'/><stop offset='100%' stop-color='%234338ca'/></linearGradient></defs><rect width='100' height='100' rx='28' fill='url(%23g)'/><text x='50%' y='67%' font-family='sans-serif' font-weight='900' font-size='56' fill='%23ffffff' text-anchor='middle'>৳</text></svg>">
@@ -20,6 +20,7 @@
 
   <script>
     tailwind.config = {
+      darkMode: 'class',
       theme: {
         extend: {
           fontFamily: {
@@ -37,7 +38,7 @@
       user-select: none;
       font-family: 'Hind Siliguri', 'Inter', sans-serif;
     }
-    input, textarea {
+    input, textarea, select {
       user-select: text;
     }
     ::-webkit-scrollbar {
@@ -48,35 +49,70 @@
       background: #cbd5e1;
       border-radius: 9999px;
     }
+    .dark ::-webkit-scrollbar-thumb {
+      background: #475569;
+    }
   </style>
 </head>
-<body class="h-full font-sans text-slate-800 flex flex-col antialiased bg-slate-100">
+<body class="h-full font-sans text-slate-800 dark:text-slate-100 flex flex-col antialiased bg-slate-100 dark:bg-slate-950 transition-colors duration-200">
 
   <!-- Responsive Mobile App Container -->
-  <div class="w-full max-w-xl mx-auto min-h-screen flex flex-col bg-slate-50 relative pb-28 shadow-sm">
+  <div class="w-full max-w-xl mx-auto min-h-screen flex flex-col bg-slate-50 dark:bg-slate-900 relative pb-28 shadow-sm transition-colors duration-200">
 
     <!-- Header -->
-    <header class="sticky top-0 z-30 bg-white/90 backdrop-blur-md border-b border-slate-200/80 px-4 py-3.5 flex items-center justify-between">
-      <div class="flex items-center space-x-2.5">
-        <div class="w-10 h-10 rounded-2xl bg-gradient-to-tr from-indigo-600 to-violet-500 flex items-center justify-center text-white shadow-md shadow-indigo-200">
-          <i data-lucide="wallet-cards" class="w-5 h-5"></i>
+    <header class="sticky top-0 z-30 bg-white/95 dark:bg-slate-900/95 backdrop-blur-md border-b border-slate-200/80 dark:border-slate-800 px-4 py-3">
+      <div class="flex items-center justify-between">
+        <div class="flex items-center space-x-2.5">
+          <div class="w-10 h-10 rounded-2xl bg-gradient-to-tr from-indigo-600 to-violet-500 flex items-center justify-center text-white shadow-md shadow-indigo-200 dark:shadow-none">
+            <i data-lucide="wallet-cards" class="w-5 h-5"></i>
+          </div>
+          <div>
+            <h1 class="text-base font-bold text-slate-900 dark:text-white leading-tight">হিসাব রক্ষক</h1>
+            <p class="text-xs text-slate-500 dark:text-slate-400 flex items-center gap-1.5">
+              <span class="w-2 h-2 rounded-full bg-emerald-500 inline-block animate-pulse"></span>
+              <span id="headerDate">আজকের হিসাব</span>
+            </p>
+          </div>
         </div>
-        <div>
-          <h1 class="text-base font-bold text-slate-900 leading-tight">হিসাব রক্ষক</h1>
-          <p class="text-xs text-slate-500 flex items-center gap-1.5">
-            <span class="w-2 h-2 rounded-full bg-emerald-500 inline-block animate-pulse"></span>
-            <span id="headerDate">আজকের হিসাব</span>
-          </p>
+        
+        <div class="flex items-center space-x-1">
+          <!-- Smart Notes & Bank Vault Button -->
+          <button onclick="openNotesVaultModal()" title="নোটস ও ব্যাংক ইনফো ভল্ট" class="p-2 rounded-xl text-amber-600 dark:text-amber-400 bg-amber-50 dark:bg-amber-950/60 hover:bg-amber-100 dark:hover:bg-amber-900/60 active:scale-95 transition-all relative">
+            <i data-lucide="sticky-note" class="w-5 h-5"></i>
+          </button>
+          <!-- Dark Mode Toggle -->
+          <button onclick="toggleDarkMode()" title="ডার্ক / লাইট মোড" class="p-2 rounded-xl text-slate-600 dark:text-amber-400 hover:bg-slate-100 dark:hover:bg-slate-800 active:scale-95 transition-all">
+            <i id="darkModeIcon" data-lucide="moon" class="w-5 h-5"></i>
+          </button>
+          <!-- Smart Calculator Button -->
+          <button onclick="openSmartCalculator()" title="স্মার্ট ক্যালকুলেটর ও নোট কাউন্টার" class="p-2 rounded-xl text-indigo-600 dark:text-indigo-400 bg-indigo-50 dark:bg-indigo-950/60 hover:bg-indigo-100 dark:hover:bg-indigo-900/60 active:scale-95 transition-all">
+            <i data-lucide="calculator" class="w-5 h-5"></i>
+          </button>
+          <!-- Download Full Dashboard Button -->
+          <button onclick="exportFullDashboardPNG()" title="সম্পূর্ণ স্ক্রিন ছবি ডাউনলোড" class="p-2 rounded-xl text-slate-600 dark:text-slate-300 hover:text-indigo-600 hover:bg-indigo-50 dark:hover:bg-slate-800 active:scale-95 transition-all">
+            <i data-lucide="download" class="w-5 h-5"></i>
+          </button>
+          <!-- History Button -->
+          <button onclick="openHistoryModal()" title="সংরক্ষিত হিস্ট্রি দেখুন" class="p-2 rounded-xl text-slate-600 dark:text-slate-300 hover:text-indigo-600 hover:bg-indigo-50 dark:hover:bg-slate-800 active:scale-95 transition-all relative">
+            <i data-lucide="history" class="w-5 h-5"></i>
+            <span id="historyBadge" class="hidden absolute top-1 right-1 w-2.5 h-2.5 bg-rose-500 rounded-full ring-2 ring-white dark:ring-slate-900"></span>
+          </button>
         </div>
       </div>
-      
-      <div class="flex items-center space-x-1.5">
-        <button onclick="exportFullDashboardPNG()" title="সম্পূর্ণ স্ক্রিন ছবি ডাউনলোড" class="p-2 rounded-xl text-slate-600 hover:text-indigo-600 hover:bg-indigo-50 active:scale-95 transition-all">
-          <i data-lucide="download" class="w-5 h-5"></i>
+
+      <!-- 3-Mode Category Switcher -->
+      <div class="grid grid-cols-3 gap-1.5 bg-slate-100 dark:bg-slate-800 p-1 rounded-2xl mt-3 border border-slate-200/60 dark:border-slate-700/60">
+        <button id="tabBtn-personal" onclick="switchTab('personal')" class="tab-btn py-2 px-2 rounded-xl text-xs font-bold transition-all flex items-center justify-center space-x-1.5 bg-white dark:bg-slate-900 text-indigo-600 dark:text-indigo-400 shadow-xs">
+          <i data-lucide="landmark" class="w-3.5 h-3.5"></i>
+          <span>আমার হিসাব</span>
         </button>
-        <button onclick="openHistoryModal()" title="সংরক্ষিত হিস্ট্রি দেখুন" class="p-2 rounded-xl text-slate-600 hover:text-indigo-600 hover:bg-indigo-50 active:scale-95 transition-all relative">
-          <i data-lucide="history" class="w-5 h-5"></i>
-          <span id="historyBadge" class="hidden absolute top-1 right-1 w-2.5 h-2.5 bg-rose-500 rounded-full ring-2 ring-white"></span>
+        <button id="tabBtn-ledger" onclick="switchTab('ledger')" class="tab-btn py-2 px-2 rounded-xl text-xs font-semibold transition-all flex items-center justify-center space-x-1.5 text-slate-600 dark:text-slate-400 hover:text-slate-900">
+          <i data-lucide="notebook-pen" class="w-3.5 h-3.5"></i>
+          <span>রাফ খাতা</span>
+        </button>
+        <button id="tabBtn-tour" onclick="switchTab('tour')" class="tab-btn py-2 px-2 rounded-xl text-xs font-semibold transition-all flex items-center justify-center space-x-1.5 text-slate-600 dark:text-slate-400 hover:text-slate-900">
+          <i data-lucide="users" class="w-3.5 h-3.5"></i>
+          <span>ট্যুর ও বিল</span>
         </button>
       </div>
     </header>
@@ -84,97 +120,350 @@
     <!-- Main Content -->
     <main class="flex-1 p-3.5 sm:p-5 space-y-4 overflow-y-auto w-full">
 
-      <div id="exportableArea" class="space-y-4 bg-slate-50 rounded-2xl p-1 w-full">
+      <!-- ========================================== -->
+      <!-- TAB 1: PERSONAL NET WORTH                  -->
+      <!-- ========================================== -->
+      <div id="view-personal" class="tab-view space-y-4">
+        <div id="exportableArea" class="space-y-4 bg-slate-50 dark:bg-slate-900 rounded-2xl p-1 w-full">
 
-        <!-- Top Live Summary Card -->
-        <div class="bg-gradient-to-br from-indigo-600 via-indigo-700 to-purple-800 rounded-3xl p-5 text-white shadow-xl shadow-indigo-500/20 relative">
-          <div class="flex items-center justify-between opacity-85 mb-1.5">
-            <span class="text-xs font-semibold tracking-wide uppercase">সর্বমোট আর্থিক সম্পদ (Net Worth)</span>
-            <i data-lucide="sparkles" class="w-4 h-4 text-amber-300"></i>
-          </div>
-          <div class="text-3xl font-extrabold tracking-tight font-mono mb-4 flex items-baseline">
-            <span class="text-xl font-sans mr-1">৳</span>
-            <span id="grandTotal">০</span>
-          </div>
-
-          <div class="grid grid-cols-2 gap-2.5 pt-3 border-t border-white/15">
-            <div class="bg-white/10 rounded-2xl p-2.5 backdrop-blur-sm border border-white/10">
-              <div class="flex items-center space-x-1.5 text-emerald-300 text-xs font-medium mb-1">
-                <i data-lucide="arrow-down-left" class="w-3.5 h-3.5"></i>
-                <span>বর্তমান জমা</span>
-              </div>
-              <div class="text-base font-bold font-mono">
-                ৳ <span id="currentBalanceTotal">০</span>
-              </div>
+          <!-- Top Live Summary Card -->
+          <div class="bg-gradient-to-br from-indigo-600 via-indigo-700 to-purple-800 rounded-3xl p-5 text-white shadow-xl shadow-indigo-500/20 dark:shadow-none relative">
+            <div class="flex items-center justify-between opacity-85 mb-1.5">
+              <span class="text-xs font-semibold tracking-wide uppercase">সর্বমোট আর্থিক সম্পদ (Net Worth)</span>
+              <i data-lucide="sparkles" class="w-4 h-4 text-amber-300"></i>
+            </div>
+            <div class="text-3xl font-extrabold tracking-tight font-mono mb-4 flex items-baseline">
+              <span class="text-xl font-sans mr-1">৳</span>
+              <span id="grandTotal">০</span>
             </div>
 
-            <div class="bg-white/10 rounded-2xl p-2.5 backdrop-blur-sm border border-white/10">
-              <div class="flex items-center space-x-1.5 text-amber-300 text-xs font-medium mb-1">
-                <i data-lucide="clock" class="w-3.5 h-3.5"></i>
-                <span>মোট পাওনা টাকা</span>
+            <div class="grid grid-cols-2 gap-2.5 pt-3 border-t border-white/15">
+              <div class="bg-white/10 rounded-2xl p-2.5 backdrop-blur-sm border border-white/10">
+                <div class="flex items-center space-x-1.5 text-emerald-300 text-xs font-medium mb-1">
+                  <i data-lucide="arrow-down-left" class="w-3.5 h-3.5"></i>
+                  <span>বর্তমান জমা</span>
+                </div>
+                <div class="text-base font-bold font-mono">
+                  ৳ <span id="currentBalanceTotal">০</span>
+                </div>
               </div>
-              <div class="text-base font-bold font-mono">
-                ৳ <span id="receivableTotal">০</span>
+
+              <div class="bg-white/10 rounded-2xl p-2.5 backdrop-blur-sm border border-white/10">
+                <div class="flex items-center space-x-1.5 text-amber-300 text-xs font-medium mb-1">
+                  <i data-lucide="clock" class="w-3.5 h-3.5"></i>
+                  <span>মোট পাওনা টাকা</span>
+                </div>
+                <div class="text-base font-bold font-mono">
+                  ৳ <span id="receivableTotal">০</span>
+                </div>
               </div>
+            </div>
+          </div>
+
+          <!-- Section 1: Current Balances -->
+          <div class="bg-white dark:bg-slate-800/90 rounded-3xl p-4 sm:p-5 shadow-sm border border-slate-200/80 dark:border-slate-700/70">
+            <div class="flex items-center justify-between pb-3 mb-2 border-b border-slate-100 dark:border-slate-700">
+              <div class="flex items-center space-x-2">
+                <div class="w-7 h-7 rounded-lg bg-emerald-100 dark:bg-emerald-950 text-emerald-600 dark:text-emerald-400 flex items-center justify-center">
+                  <i data-lucide="vault" class="w-4 h-4"></i>
+                </div>
+                <h2 class="text-sm font-bold text-slate-800 dark:text-slate-100">আমার বর্তমান টাকা / তহবিল</h2>
+              </div>
+              <button onclick="openAddItemModal('balance')" class="action-btn-exclude inline-flex items-center space-x-1 text-xs font-semibold text-emerald-700 dark:text-emerald-300 bg-emerald-50 dark:bg-emerald-950/80 hover:bg-emerald-100 px-2.5 py-1.5 rounded-xl transition-colors active:scale-95">
+                <i data-lucide="plus" class="w-3.5 h-3.5"></i>
+                <span>যোগ করুন</span>
+              </button>
+            </div>
+
+            <div id="balanceList" class="space-y-2"></div>
+          </div>
+
+          <!-- Section 2: Receivables -->
+          <div class="bg-white dark:bg-slate-800/90 rounded-3xl p-4 sm:p-5 shadow-sm border border-slate-200/80 dark:border-slate-700/70">
+            <div class="flex items-center justify-between pb-3 mb-2 border-b border-slate-100 dark:border-slate-700">
+              <div class="flex items-center space-x-2">
+                <div class="w-7 h-7 rounded-lg bg-amber-100 dark:bg-amber-950 text-amber-600 dark:text-amber-400 flex items-center justify-center">
+                  <i data-lucide="hand-coins" class="w-4 h-4"></i>
+                </div>
+                <h2 class="text-sm font-bold text-slate-800 dark:text-slate-100">পাওনা টাকা (কার কাছে পাবো)</h2>
+              </div>
+              <button onclick="openAddItemModal('receivable')" class="action-btn-exclude inline-flex items-center space-x-1 text-xs font-semibold text-amber-800 dark:text-amber-300 bg-amber-50 dark:bg-amber-950/80 hover:bg-amber-100 px-2.5 py-1.5 rounded-xl transition-colors active:scale-95">
+                <i data-lucide="plus" class="w-3.5 h-3.5"></i>
+                <span>যোগ করুন</span>
+              </button>
+            </div>
+
+            <div id="receivableList" class="space-y-2"></div>
+          </div>
+
+          <div id="exportTimestamp" class="text-center text-[11px] text-slate-400 py-2 hidden">
+            হিসাব সংরক্ষণের সময়: <span id="snapshotDateTime"></span>
+          </div>
+
+        </div>
+      </div>
+
+      <!-- ========================================== -->
+      <!-- TAB 2: QUICK LEDGER (রাফ খাতা - আয়/ব্যয়)    -->
+      <!-- ========================================== -->
+      <div id="view-ledger" class="tab-view hidden space-y-4">
+        <div class="bg-gradient-to-br from-teal-600 to-emerald-700 rounded-3xl p-5 text-white shadow-lg">
+          <div class="flex items-center justify-between mb-2">
+            <div class="flex items-center gap-1.5">
+              <span class="text-xs font-semibold uppercase tracking-wide opacity-85">ডিজিটাল খাতা / আয়-ব্যয়</span>
+              <span id="ledgerEditingBadge" class="hidden text-[10px] bg-amber-400 text-slate-900 font-bold px-2 py-0.5 rounded-full">হিস্ট্রি থেকে লোডকৃত</span>
+            </div>
+            <div class="flex items-center space-x-1.5">
+              <button onclick="copyLedgerSummaryText()" title="টেক্সট কপি করুন" class="text-[11px] bg-white/15 hover:bg-white/25 px-2.5 py-1 rounded-lg transition-colors flex items-center gap-1">
+                <i data-lucide="copy" class="w-3 h-3"></i>
+                <span>কপি</span>
+              </button>
+              <button onclick="clearCurrentLedger()" class="text-[11px] bg-white/15 hover:bg-white/25 px-2.5 py-1 rounded-lg transition-colors">নতুন খাতা</button>
+            </div>
+          </div>
+          <input type="text" id="ledgerTitleInput" placeholder="খাতার শিরোনাম লিখুন (উদা: বাজারের হিসাব)" class="w-full bg-white/15 border border-white/20 rounded-xl px-3 py-2 text-sm font-bold text-white placeholder-white/60 focus:outline-none focus:ring-2 focus:ring-white/50 mb-3">
+          
+          <div class="grid grid-cols-3 gap-2 pt-2.5 border-t border-white/15 text-center">
+            <div class="bg-white/10 rounded-xl p-1.5">
+              <span class="text-[10px] opacity-80 block">মোট জমা (+)</span>
+              <span class="text-xs font-bold font-mono text-emerald-200">৳<span id="ledgerIncomeTotal">০</span></span>
+            </div>
+            <div class="bg-white/10 rounded-xl p-1.5">
+              <span class="text-[10px] opacity-80 block">মোট খরচ (−)</span>
+              <span class="text-xs font-bold font-mono text-rose-200">৳<span id="ledgerExpenseTotal">০</span></span>
+            </div>
+            <div class="bg-white/15 rounded-xl p-1.5">
+              <span class="text-[10px] opacity-90 block font-semibold">নিট হিসাব</span>
+              <span class="text-sm font-extrabold font-mono">৳<span id="ledgerTotalDisplay">০</span></span>
             </div>
           </div>
         </div>
 
-        <!-- Section 1: Current Balances -->
-        <div class="bg-white rounded-3xl p-4 sm:p-5 shadow-sm border border-slate-200/80">
-          <div class="flex items-center justify-between pb-3 mb-2 border-b border-slate-100">
-            <div class="flex items-center space-x-2">
-              <div class="w-7 h-7 rounded-lg bg-emerald-100 text-emerald-600 flex items-center justify-center">
-                <i data-lucide="vault" class="w-4 h-4"></i>
-              </div>
-              <h2 class="text-sm font-bold text-slate-800">আমার বর্তমান টাকা / তহবিল</h2>
+        <!-- Add / Edit Ledger Item Form -->
+        <div class="bg-white dark:bg-slate-800/90 rounded-3xl p-4 shadow-sm border border-slate-200/80 dark:border-slate-700/70 space-y-3">
+          <div class="flex items-center justify-between">
+            <h3 id="ledgerFormHeading" class="text-xs font-bold text-slate-700 dark:text-slate-200 flex items-center gap-1.5">
+              <i data-lucide="plus-circle" class="w-4 h-4 text-teal-600"></i>
+              <span>নতুন এন্ট্রি লিখুন</span>
+            </h3>
+            <!-- Income vs Expense Toggle -->
+            <div class="flex rounded-xl overflow-hidden border border-slate-200 dark:border-slate-700 text-[11px] font-bold">
+              <button type="button" id="ledTypePlus" onclick="setLedgerEntryType('plus')" class="px-2.5 py-1 bg-teal-600 text-white">+ জমা / যোগ</button>
+              <button type="button" id="ledTypeMinus" onclick="setLedgerEntryType('minus')" class="px-2.5 py-1 bg-slate-50 dark:bg-slate-800 text-slate-600 dark:text-slate-300">− খরচ / বাদ</button>
             </div>
-            <!-- Direct open, no password -->
-            <button onclick="openAddItemModal('balance')" class="action-btn-exclude inline-flex items-center space-x-1 text-xs font-semibold text-emerald-700 bg-emerald-50 hover:bg-emerald-100 px-2.5 py-1.5 rounded-xl transition-colors active:scale-95">
-              <i data-lucide="plus" class="w-3.5 h-3.5"></i>
-              <span>যোগ করুন</span>
+          </div>
+
+          <form onsubmit="saveLedgerEntryForm(event)" class="grid grid-cols-12 gap-2">
+            <input type="hidden" id="editingLedgerEntryId">
+            <input type="text" id="ledgerItemDesc" required placeholder="বিবরণ (উদা: চাল ৫ কেজি)" class="col-span-6 px-3 py-2 rounded-xl border border-slate-200 dark:border-slate-700 text-xs bg-slate-50 dark:bg-slate-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-teal-500">
+            <input type="number" id="ledgerItemAmt" step="any" min="0.01" required placeholder="টাকা" class="col-span-4 px-3 py-2 rounded-xl border border-slate-200 dark:border-slate-700 text-xs font-mono bg-slate-50 dark:bg-slate-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-teal-500">
+            <button type="submit" id="ledgerEntrySubmitBtn" class="col-span-2 bg-teal-600 hover:bg-teal-700 text-white rounded-xl flex items-center justify-center active:scale-95 transition-transform">
+              <i data-lucide="plus" class="w-4 h-4"></i>
+            </button>
+          </form>
+
+          <div id="ledgerCancelEditRow" class="hidden text-right">
+            <button type="button" onclick="cancelLedgerEntryEdit()" class="text-[11px] text-rose-600 font-semibold hover:underline">এডিট বাতিল করুন</button>
+          </div>
+
+          <div id="ledgerEntriesList" class="space-y-1.5 pt-2 max-h-80 overflow-y-auto"></div>
+        </div>
+      </div>
+
+      <!-- ========================================== -->
+      <!-- TAB 3: TOUR & GROUP SPLIT BILL             -->
+      <!-- ========================================== -->
+      <div id="view-tour" class="tab-view hidden space-y-4">
+        <!-- Tour Header Card -->
+        <div class="bg-gradient-to-br from-violet-600 via-purple-700 to-indigo-800 rounded-3xl p-5 text-white shadow-lg">
+          <div class="flex items-center justify-between mb-2">
+            <div class="flex items-center gap-1.5">
+              <span class="text-xs font-semibold uppercase tracking-wide opacity-85">ট্যুর ও গ্রুপ বিল</span>
+              <span id="tourEditingBadge" class="hidden text-[10px] bg-amber-400 text-slate-900 font-bold px-2 py-0.5 rounded-full">হিস্ট্রি থেকে লোডকৃত</span>
+            </div>
+            <div class="flex items-center space-x-1.5">
+              <button onclick="copyTourSummaryText()" title="টেক্সট কপি করুন" class="text-[11px] bg-white/15 hover:bg-white/25 px-2.5 py-1 rounded-lg transition-colors flex items-center gap-1">
+                <i data-lucide="copy" class="w-3 h-3"></i>
+                <span>কপি</span>
+              </button>
+              <button onclick="resetCurrentTour()" class="text-[11px] bg-white/15 hover:bg-white/25 px-2.5 py-1 rounded-lg transition-colors">নতুন ট্যুর</button>
+            </div>
+          </div>
+          <input type="text" id="tourEventName" placeholder="ট্যুর বা ইভেন্টের নাম (উদা: সাজেক ট্যুর)" class="w-full bg-white/15 border border-white/20 rounded-xl px-3 py-2 text-sm font-bold text-white placeholder-white/60 focus:outline-none focus:ring-2 focus:ring-white/50 mb-3">
+          
+          <div class="grid grid-cols-2 gap-2.5 pt-2 border-t border-white/15">
+            <div>
+              <span class="text-[11px] opacity-80 block">সর্বমোট গ্রুপ খরচ</span>
+              <span class="text-xl font-extrabold font-mono">৳ <span id="tourTotalExpense">০</span></span>
+            </div>
+            <div class="text-right">
+              <span class="text-[11px] opacity-80 block">মোট সদস্য</span>
+              <span class="text-xl font-extrabold font-mono"><span id="tourMemberCount">০</span> জন</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Step 1: Members Management -->
+        <div class="bg-white dark:bg-slate-800/90 rounded-3xl p-4 shadow-sm border border-slate-200/80 dark:border-slate-700/70 space-y-3">
+          <h3 class="text-xs font-bold text-slate-800 dark:text-slate-100 flex items-center gap-1.5">
+            <i data-lucide="user-plus" class="w-4 h-4 text-violet-600"></i>
+            <span>১. সদস্যদের নাম যোগ করুন (কমা দিয়ে একসাথেও লেখা যাবে)</span>
+          </h3>
+          <form onsubmit="addTourMember(event)" class="flex gap-2">
+            <input type="text" id="tourNewMemberInput" required placeholder="উদা: রাতুল, আসিফ, শামীম, আব্দুল্লাহ" class="flex-1 px-3 py-2 rounded-xl border border-slate-200 dark:border-slate-700 text-xs bg-slate-50 dark:bg-slate-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-violet-500">
+            <button type="submit" class="px-4 py-2 bg-violet-600 hover:bg-violet-700 text-white text-xs font-semibold rounded-xl active:scale-95 transition-transform">যোগ করুন</button>
+          </form>
+          <div id="tourMembersChips" class="flex flex-wrap gap-1.5"></div>
+        </div>
+
+        <!-- Step 2: Add / Edit Tour Expense -->
+        <div id="tourExpenseFormCard" class="bg-white dark:bg-slate-800/90 rounded-3xl p-4 shadow-sm border border-slate-200/80 dark:border-slate-700/70 space-y-3">
+          <div class="flex items-center justify-between">
+            <h3 id="tourExpFormHeading" class="text-xs font-bold text-slate-800 dark:text-slate-100 flex items-center gap-1.5">
+              <i data-lucide="receipt" class="w-4 h-4 text-violet-600"></i>
+              <span>২. খরচের খাত, কে দিছে ও ভাগ নির্ধারণ</span>
+            </h3>
+            <button type="button" id="tourCancelEditBtn" onclick="cancelTourExpenseEdit()" class="hidden text-[11px] font-bold text-rose-600 hover:underline">এডিট বাতিল</button>
+          </div>
+
+          <form onsubmit="saveTourExpenseForm(event)" class="space-y-3">
+            <input type="hidden" id="editingTourExpenseId">
+            <div class="grid grid-cols-12 gap-2">
+              <input type="text" id="tourExpTitle" required placeholder="খরচের খাত (উদা: বাস ভাড়া)" class="col-span-7 px-3 py-2 rounded-xl border border-slate-200 dark:border-slate-700 text-xs bg-slate-50 dark:bg-slate-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-violet-500">
+              <input type="number" id="tourExpAmount" step="any" min="1" required oninput="updateTourFormLiveIndicators()" placeholder="মোট টাকা (৳)" class="col-span-5 px-3 py-2 rounded-xl border border-slate-200 dark:border-slate-700 text-xs font-mono font-bold bg-slate-50 dark:bg-slate-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-violet-500">
+            </div>
+
+            <!-- Payer Mode Switcher -->
+            <div class="p-3 rounded-2xl bg-slate-50 dark:bg-slate-900/80 border border-slate-200/70 dark:border-slate-700 space-y-2">
+              <div class="flex items-center justify-between">
+                <span class="text-xs font-bold text-slate-700 dark:text-slate-200">কে পেমেন্ট করেছে?</span>
+                <div class="flex rounded-lg overflow-hidden border border-slate-200 dark:border-slate-700 text-[11px] font-bold">
+                  <button type="button" id="payerModeSingleBtn" onclick="setTourPayerMode('single')" class="px-2.5 py-1 bg-violet-600 text-white">একজন দিছে</button>
+                  <button type="button" id="payerModeMultiBtn" onclick="setTourPayerMode('multiple')" class="px-2.5 py-1 bg-white dark:bg-slate-800 text-slate-600 dark:text-slate-300">একাধিক জন দিছে</button>
+                </div>
+              </div>
+
+              <div id="singlePayerContainer">
+                <select id="tourExpPaidBy" class="w-full px-3 py-2 rounded-xl border border-slate-200 dark:border-slate-700 text-xs bg-white dark:bg-slate-800 font-semibold text-slate-800 dark:text-white focus:outline-none focus:ring-2 focus:ring-violet-500">
+                  <option value="">সদস্য নির্বাচন করুন</option>
+                </select>
+              </div>
+
+              <div id="multiPayerContainer" class="hidden space-y-1.5">
+                <div id="multiPayerInputsList" class="grid grid-cols-2 gap-2"></div>
+                <div class="flex justify-between text-[11px] pt-1 border-t border-slate-200 dark:border-slate-700">
+                  <span class="text-slate-500">জমা দেওয়া যোগফল:</span>
+                  <span id="multiPayerSumStatus" class="font-mono font-bold text-violet-600">৳ ০</span>
+                </div>
+              </div>
+            </div>
+
+            <!-- Split Mode Switcher -->
+            <div class="p-3 rounded-2xl bg-slate-50 dark:bg-slate-900/80 border border-slate-200/70 dark:border-slate-700 space-y-2">
+              <div class="flex items-center justify-between">
+                <span class="text-xs font-bold text-slate-700 dark:text-slate-200">কাদের মাঝে ও কীভাবে ভাগ হবে?</span>
+                <div class="flex rounded-lg overflow-hidden border border-slate-200 dark:border-slate-700 text-[11px] font-bold">
+                  <button type="button" id="splitModeEqualBtn" onclick="setTourSplitMode('equal')" class="px-2.5 py-1 bg-violet-600 text-white">সমান ভাগ</button>
+                  <button type="button" id="splitModeCustomBtn" onclick="setTourSplitMode('custom')" class="px-2.5 py-1 bg-white dark:bg-slate-800 text-slate-600 dark:text-slate-300">কাস্টম টাকা</button>
+                </div>
+              </div>
+
+              <div id="equalSplitContainer">
+                <div id="tourSplitCheckboxes" class="flex flex-wrap gap-1.5"></div>
+              </div>
+
+              <div id="customSplitContainer" class="hidden space-y-1.5">
+                <div id="customSplitInputsList" class="grid grid-cols-2 gap-2"></div>
+                <div class="flex justify-between text-[11px] pt-1 border-t border-slate-200 dark:border-slate-700">
+                  <span class="text-slate-500">ভাগের যোগফল:</span>
+                  <span id="customSplitSumStatus" class="font-mono font-bold text-violet-600">৳ ০</span>
+                </div>
+              </div>
+            </div>
+
+            <button type="submit" id="tourExpSubmitBtn" class="w-full py-2.5 bg-violet-600 hover:bg-violet-700 text-white text-xs font-bold rounded-xl shadow-sm active:scale-95 transition-transform">
+              খরচ তালিকাভুক্ত করুন
+            </button>
+          </form>
+
+          <!-- Expense List -->
+          <div id="tourExpenseList" class="space-y-2 pt-2 border-t border-slate-100 dark:border-slate-700"></div>
+        </div>
+
+        <!-- Step 3: Auto Settlement Summary -->
+        <div class="bg-white dark:bg-slate-800/90 rounded-3xl p-4 shadow-sm border border-slate-200/80 dark:border-slate-700/70 space-y-3">
+          <div class="flex items-center justify-between">
+            <h3 class="text-xs font-bold text-slate-800 dark:text-slate-100 flex items-center gap-1.5">
+              <i data-lucide="scale" class="w-4 h-4 text-emerald-600"></i>
+              <span>৩. চূড়ান্ত হিসাব ও খাতভিত্তিক ভাগ</span>
+            </h3>
+            <button onclick="exportTourVoucherPNG()" class="inline-flex items-center space-x-1 text-[11px] font-bold bg-indigo-50 dark:bg-indigo-950 text-indigo-700 dark:text-indigo-300 hover:bg-indigo-100 px-2.5 py-1.5 rounded-xl transition-colors">
+              <i data-lucide="image-down" class="w-3.5 h-3.5"></i>
+              <span>ট্যুর রসিদ ডাউনলোড</span>
             </button>
           </div>
 
-          <div id="balanceList" class="space-y-2"></div>
-        </div>
-
-        <!-- Section 2: Receivables -->
-        <div class="bg-white rounded-3xl p-4 sm:p-5 shadow-sm border border-slate-200/80">
-          <div class="flex items-center justify-between pb-3 mb-2 border-b border-slate-100">
-            <div class="flex items-center space-x-2">
-              <div class="w-7 h-7 rounded-lg bg-amber-100 text-amber-600 flex items-center justify-center">
-                <i data-lucide="hand-coins" class="w-4 h-4"></i>
-              </div>
-              <h2 class="text-sm font-bold text-slate-800">পাওনা টাকা (কার কাছে পাবো)</h2>
-            </div>
-            <!-- Direct open, no password -->
-            <button onclick="openAddItemModal('receivable')" class="action-btn-exclude inline-flex items-center space-x-1 text-xs font-semibold text-amber-800 bg-amber-50 hover:bg-amber-100 px-2.5 py-1.5 rounded-xl transition-colors active:scale-95">
-              <i data-lucide="plus" class="w-3.5 h-3.5"></i>
-              <span>যোগ করুন</span>
-            </button>
+          <div class="overflow-x-auto">
+            <table class="w-full text-left border-collapse text-xs">
+              <thead>
+                <tr class="border-b border-slate-200 dark:border-slate-700 text-slate-500 dark:text-slate-400 text-[11px]">
+                  <th class="py-2 font-semibold">নাম ও খাতভিত্তিক ভাগ</th>
+                  <th class="py-2 font-semibold text-right">মোট ভাগ</th>
+                  <th class="py-2 font-semibold text-right">দিছে</th>
+                  <th class="py-2 font-semibold text-right">ফলাফল</th>
+                </tr>
+              </thead>
+              <tbody id="tourSettlementTableBody" class="divide-y divide-slate-100 dark:divide-slate-700/70"></tbody>
+            </table>
           </div>
 
-          <div id="receivableList" class="space-y-2"></div>
+          <!-- Who pays whom -->
+          <div id="tourTransactionsGuide" class="p-3 bg-slate-50 dark:bg-slate-900/80 rounded-2xl border border-slate-200/70 dark:border-slate-700 space-y-1.5">
+            <span class="text-[11px] font-bold text-slate-600 dark:text-slate-300 block">সহজ লেনদেন সমাধান (কে কাকে দিবে):</span>
+            <div id="tourTransactionsList" class="text-xs space-y-1 text-slate-700 dark:text-slate-200"></div>
+          </div>
         </div>
-
-        <div id="exportTimestamp" class="text-center text-[11px] text-slate-400 py-2 hidden">
-          হিসাব সংরক্ষণের সময়: <span id="snapshotDateTime"></span>
-        </div>
-
       </div>
 
     </main>
 
-    <!-- Bottom Action Controls -->
-    <div class="fixed bottom-0 left-0 right-0 w-full max-w-xl mx-auto p-3.5 sm:p-4 bg-gradient-to-t from-slate-50 via-slate-50/95 to-transparent z-20 pointer-events-none">
-      <div class="pointer-events-auto bg-white/95 backdrop-blur-md border border-slate-200 shadow-xl rounded-2xl p-2 flex items-center space-x-2">
-        <!-- Password required only here -->
-        <button onclick="requestPasswordAndExecute(saveSnapshotToHistory)" class="flex-1 bg-gradient-to-r from-indigo-600 to-indigo-700 hover:from-indigo-700 hover:to-indigo-800 text-white font-semibold py-3 px-4 rounded-xl flex items-center justify-center space-x-2 active:scale-95 transition-transform shadow-md shadow-indigo-300">
+    <!-- Bottom Action Controls (All Saves Protected by Password) -->
+    <div class="fixed bottom-0 left-0 right-0 w-full max-w-xl mx-auto p-3.5 sm:p-4 bg-gradient-to-t from-slate-50 dark:from-slate-900 via-slate-50/95 dark:via-slate-900/95 to-transparent z-20 pointer-events-none">
+      <!-- Personal Tab Bottom Bar -->
+      <div id="bottomBar-personal" class="bottom-bar pointer-events-auto bg-white/95 dark:bg-slate-800/95 backdrop-blur-md border border-slate-200 dark:border-slate-700 shadow-xl rounded-2xl p-2 flex items-center space-x-2">
+        <button onclick="requestPasswordAndExecute(saveSnapshotToHistory)" class="flex-1 bg-gradient-to-r from-indigo-600 to-indigo-700 hover:from-indigo-700 hover:to-indigo-800 text-white font-semibold py-3 px-4 rounded-xl flex items-center justify-center space-x-2 active:scale-95 transition-transform shadow-md shadow-indigo-300 dark:shadow-none">
           <i data-lucide="cloud-upload" class="w-5 h-5"></i>
           <span>তারিখসহ হিস্ট্রি সেভ করুন</span>
         </button>
-        <button onclick="exportSlipVoucherPNG()" title="রসিদ স্লিপ ছবি ডাউনলোড" class="w-12 h-12 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 flex items-center justify-center active:scale-95 transition-all">
+        <button onclick="exportSlipVoucherPNG()" title="রসিদ স্লিপ ছবি ডাউনলোড" class="w-12 h-12 rounded-xl bg-slate-100 dark:bg-slate-700 hover:bg-slate-200 text-slate-700 dark:text-slate-200 flex items-center justify-center active:scale-95 transition-all">
+          <i data-lucide="image-down" class="w-5 h-5"></i>
+        </button>
+      </div>
+
+      <!-- Ledger Tab Bottom Bar (Password Required on Save + Update Option) -->
+      <div id="bottomBar-ledger" class="bottom-bar hidden pointer-events-auto bg-white/95 dark:bg-slate-800/95 backdrop-blur-md border border-slate-200 dark:border-slate-700 shadow-xl rounded-2xl p-2 flex items-center space-x-2">
+        <button onclick="requestPasswordAndExecute(() => saveLedgerToCloud(false))" class="flex-1 bg-gradient-to-r from-teal-600 to-emerald-600 text-white font-semibold py-3 px-3 rounded-xl flex items-center justify-center space-x-1.5 active:scale-95 transition-transform shadow-md text-xs sm:text-sm">
+          <i data-lucide="bookmark-check" class="w-4 h-4"></i>
+          <span>খাতার হিসাব সেভ করুন</span>
+        </button>
+        <button id="updateExistingLedgerBtn" onclick="requestPasswordAndExecute(() => saveLedgerToCloud(true))" class="hidden py-3 px-3 bg-amber-500 hover:bg-amber-600 text-white font-bold rounded-xl text-xs active:scale-95 transition-transform">
+          আপডেট করুন
+        </button>
+        <button onclick="exportLedgerVoucherPNG()" title="রাফ খাতার ছবি ডাউনলোড" class="w-12 h-12 rounded-xl bg-slate-100 dark:bg-slate-700 hover:bg-slate-200 text-slate-700 dark:text-slate-200 flex items-center justify-center active:scale-95 transition-all">
+          <i data-lucide="image-down" class="w-5 h-5"></i>
+        </button>
+      </div>
+
+      <!-- Tour Tab Bottom Bar (Password Required on Save + Update Option) -->
+      <div id="bottomBar-tour" class="bottom-bar hidden pointer-events-auto bg-white/95 dark:bg-slate-800/95 backdrop-blur-md border border-slate-200 dark:border-slate-700 shadow-xl rounded-2xl p-2 flex items-center space-x-2">
+        <button onclick="requestPasswordAndExecute(() => saveTourToCloud(false))" class="flex-1 bg-gradient-to-r from-violet-600 to-purple-700 text-white font-semibold py-3 px-3 rounded-xl flex items-center justify-center space-x-1.5 active:scale-95 transition-transform shadow-md text-xs sm:text-sm">
+          <i data-lucide="cloud-upload" class="w-4 h-4"></i>
+          <span>ট্যুরের হিসাব সেভ করুন</span>
+        </button>
+        <button id="updateExistingTourBtn" onclick="requestPasswordAndExecute(() => saveTourToCloud(true))" class="hidden py-3 px-3 bg-amber-500 hover:bg-amber-600 text-white font-bold rounded-xl text-xs active:scale-95 transition-transform">
+          আপডেট করুন
+        </button>
+        <button onclick="exportTourVoucherPNG()" title="ট্যুর রসিদ ছবি ডাউনলোড" class="w-12 h-12 rounded-xl bg-slate-100 dark:bg-slate-700 hover:bg-slate-200 text-slate-700 dark:text-slate-200 flex items-center justify-center active:scale-95 transition-all">
           <i data-lucide="image-down" class="w-5 h-5"></i>
         </button>
       </div>
@@ -182,21 +471,21 @@
 
   </div>
 
-  <!-- HIDDEN SLIP VOUCHER -->
+  <!-- ========================================== -->
+  <!-- HIDDEN SLIP VOUCHER (PERSONAL)             -->
+  <!-- ========================================== -->
   <div id="hiddenSlipWrapper" style="position: fixed; left: -9999px; top: -9999px; width: 440px;">
-    <div id="cleanSlipVoucher" class="bg-white p-5 rounded-3xl border border-slate-200 space-y-3 font-sans">
+    <div id="cleanSlipVoucher" class="bg-white p-5 rounded-3xl border border-slate-200 space-y-3 font-sans text-slate-800">
       <div class="border-b border-slate-100 pb-2">
         <span class="text-xs text-indigo-600 font-semibold block" id="voucherDateTime">--</span>
         <h3 class="text-lg font-bold text-slate-900 mt-0.5 tracking-tight" id="voucherGrandTotal">মোট সম্পদ: ৳ ০</h3>
       </div>
       
-      <!-- Balances Slip Box -->
       <div class="p-3 bg-emerald-50 rounded-2xl border border-emerald-100">
         <h4 class="text-xs font-bold text-emerald-800 mb-1.5" id="voucherBalanceHeader">বর্তমান তহবিল (মোট: ৳ ০)</h4>
         <div id="voucherBalanceItems" class="space-y-1 text-xs text-slate-700"></div>
       </div>
 
-      <!-- Receivables Slip Box -->
       <div class="p-3 bg-amber-50 rounded-2xl border border-amber-100">
         <h4 class="text-xs font-bold text-amber-900 mb-1.5" id="voucherReceivableHeader">পাওনা টাকা (মোট: ৳ ০)</h4>
         <div id="voucherReceivableItems" class="space-y-1 text-xs text-slate-700"></div>
@@ -204,39 +493,327 @@
     </div>
   </div>
 
-  <!-- PASSWORD MODAL -->
-  <div id="passwordModal" class="fixed inset-0 z-50 bg-slate-900/60 backdrop-blur-xs hidden flex items-center justify-center p-4">
-    <div class="bg-white w-full max-w-xs rounded-3xl p-5 shadow-2xl space-y-3.5 border border-slate-100">
+  <!-- ========================================== -->
+  <!-- HIDDEN LEDGER VOUCHER (রাফ খাতা PNG)        -->
+  <!-- ========================================== -->
+  <div id="hiddenLedgerVoucherWrapper" style="position: fixed; left: -9999px; top: -9999px; width: 440px;">
+    <div id="cleanLedgerVoucher" class="bg-white p-5 rounded-3xl border border-slate-200 space-y-3.5 font-sans text-slate-800">
+      <div class="border-b border-slate-100 pb-2.5 flex justify-between items-start">
+        <div>
+          <span class="text-[11px] text-teal-600 font-bold uppercase block" id="ledgerVoucherDate">--</span>
+          <h3 class="text-lg font-extrabold text-slate-900 mt-0.5" id="ledgerVoucherTitle">রাফ খাতার হিসাব</h3>
+        </div>
+        <div class="text-right">
+          <span class="text-[10px] text-slate-400 block">নিট যোগফল</span>
+          <span class="text-base font-extrabold font-mono text-teal-700" id="ledgerVoucherNet">৳ ০</span>
+        </div>
+      </div>
+
+      <div class="p-3 bg-slate-50 rounded-2xl border border-slate-200/80 space-y-1.5" id="ledgerVoucherItems"></div>
+
+      <div class="grid grid-cols-3 gap-2 pt-2 border-t border-slate-100 text-center text-xs">
+        <div class="p-2 bg-emerald-50 rounded-xl">
+          <span class="text-[10px] text-emerald-700 block">মোট জমা (+)</span>
+          <span class="font-mono font-bold text-emerald-800" id="ledgerVoucherInc">৳ ০</span>
+        </div>
+        <div class="p-2 bg-rose-50 rounded-xl">
+          <span class="text-[10px] text-rose-700 block">মোট খরচ (−)</span>
+          <span class="font-mono font-bold text-rose-800" id="ledgerVoucherExp">৳ ০</span>
+        </div>
+        <div class="p-2 bg-teal-50 rounded-xl">
+          <span class="text-[10px] text-teal-700 block">অবশিষ্ট / নিট</span>
+          <span class="font-mono font-extrabold text-teal-900" id="ledgerVoucherFinal">৳ ০</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ========================================== -->
+  <!-- HIDDEN TOUR VOUCHER (GROUP BILL PNG)       -->
+  <!-- ========================================== -->
+  <div id="hiddenTourVoucherWrapper" style="position: fixed; left: -9999px; top: -9999px; width: 480px;">
+    <div id="cleanTourVoucher" class="bg-white p-5 rounded-3xl border border-slate-200 space-y-3.5 font-sans text-slate-800">
+      <div class="border-b border-slate-100 pb-2.5 flex justify-between items-start">
+        <div>
+          <span class="text-[11px] text-violet-600 font-bold uppercase tracking-wider block" id="tourVoucherDate">--</span>
+          <h3 class="text-lg font-extrabold text-slate-900 mt-0.5" id="tourVoucherTitle">ট্যুরের হিসাব</h3>
+        </div>
+        <div class="text-right">
+          <span class="text-[10px] text-slate-400 block">মোট খরচ</span>
+          <span class="text-base font-extrabold font-mono text-violet-700" id="tourVoucherTotal">৳ ০</span>
+        </div>
+      </div>
+
+      <div class="p-3 bg-slate-50 rounded-2xl border border-slate-200/80">
+        <h4 class="text-xs font-bold text-slate-800 mb-1.5">খাতভিত্তিক খরচের বিবরণ ও কে দিয়েছে</h4>
+        <div id="tourVoucherExpenses" class="space-y-1 text-xs text-slate-700"></div>
+      </div>
+
+      <div class="p-3 bg-violet-50/70 rounded-2xl border border-violet-100">
+        <h4 class="text-xs font-bold text-violet-900 mb-1.5">সদস্যদের খাতভিত্তিক ভাগ ও দেনা-পাওনা</h4>
+        <table class="w-full text-xs text-left">
+          <thead>
+            <tr class="border-b border-violet-200 text-violet-800 text-[11px]">
+              <th class="py-1">সদস্য ও খাতসমূহ</th>
+              <th class="py-1 text-right">মোট ভাগ</th>
+              <th class="py-1 text-right">দিছে</th>
+              <th class="py-1 text-right">পাবে / দিবে</th>
+            </tr>
+          </thead>
+          <tbody id="tourVoucherSettlementBody" class="divide-y divide-violet-100"></tbody>
+        </table>
+      </div>
+
+      <div class="p-3 bg-emerald-50 rounded-2xl border border-emerald-100">
+        <h4 class="text-xs font-bold text-emerald-900 mb-1">কে কাকে কত টাকা দিবে</h4>
+        <div id="tourVoucherTransactions" class="space-y-1 text-xs text-slate-800 font-medium"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ========================================== -->
+  <!-- NOTES & BANK INFO VAULT MODAL              -->
+  <!-- ========================================== -->
+  <div id="notesVaultModal" class="fixed inset-0 z-[65] bg-slate-900/60 backdrop-blur-xs hidden flex items-end sm:items-center justify-center p-0 sm:p-4">
+    <div class="bg-white dark:bg-slate-900 w-full max-w-xl h-[88vh] rounded-t-3xl sm:rounded-3xl p-4 sm:p-5 shadow-2xl flex flex-col border border-slate-200 dark:border-slate-800">
+      <div class="flex items-center justify-between border-b pb-3 border-slate-100 dark:border-slate-800">
+        <div class="flex items-center space-x-2">
+          <div class="w-8 h-8 rounded-xl bg-amber-100 dark:bg-amber-950 text-amber-600 dark:text-amber-400 flex items-center justify-center">
+            <i data-lucide="shield-check" class="w-4 h-4"></i>
+          </div>
+          <div>
+            <h3 class="text-sm font-bold text-slate-900 dark:text-white">নোটস ও ব্যাংক ইনফো ভল্ট</h3>
+            <p class="text-[10px] text-slate-500 dark:text-slate-400">ব্যাংক অ্যাকাউন্ট বা জরুরি নোট সেভ ও কপি করুন</p>
+          </div>
+        </div>
+        <button onclick="closeNotesVaultModal()" class="w-8 h-8 rounded-full bg-slate-100 dark:bg-slate-800 text-slate-500 hover:bg-slate-200 flex items-center justify-center">
+          <i data-lucide="x" class="w-4 h-4"></i>
+        </button>
+      </div>
+
+      <!-- Mode Switcher & Search -->
+      <div class="space-y-2.5 pt-3">
+        <div class="flex items-center justify-between gap-2">
+          <div class="grid grid-cols-2 gap-1 bg-slate-100 dark:bg-slate-800 p-1 rounded-xl flex-1">
+            <button type="button" id="noteModeBankBtn" onclick="setNoteFormMode('bank')" class="py-1.5 px-2 rounded-lg text-xs font-bold bg-white dark:bg-slate-900 text-indigo-600 dark:text-indigo-400 shadow-2xs flex items-center justify-center gap-1">
+              <i data-lucide="credit-card" class="w-3.5 h-3.5"></i>
+              <span>ব্যাংক ইনফো</span>
+            </button>
+            <button type="button" id="noteModeNormalBtn" onclick="setNoteFormMode('normal')" class="py-1.5 px-2 rounded-lg text-xs font-semibold text-slate-600 dark:text-slate-400 flex items-center justify-center gap-1">
+              <i data-lucide="file-text" class="w-3.5 h-3.5"></i>
+              <span>নরমাল নোট</span>
+            </button>
+          </div>
+          <button type="button" onclick="toggleNoteAddForm()" id="toggleNoteFormBtn" class="py-2 px-3 bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-bold rounded-xl flex items-center gap-1 shrink-0">
+            <i data-lucide="plus" class="w-3.5 h-3.5"></i>
+            <span>নতুন যোগ</span>
+          </button>
+        </div>
+
+        <!-- Collapsible Add/Edit Form -->
+        <form id="vaultEntryForm" onsubmit="saveVaultEntry(event)" class="hidden p-3.5 bg-slate-50 dark:bg-slate-800/90 rounded-2xl border border-slate-200 dark:border-slate-700 space-y-2.5">
+          <input type="hidden" id="editingVaultId">
+
+          <!-- Bank Info Fields -->
+          <div id="bankFormFields" class="space-y-2">
+            <div class="grid grid-cols-2 gap-2">
+              <input type="text" id="bankNameInput" placeholder="ব্যাংকের নাম (উদা: Eastern Bank)" class="px-3 py-2 rounded-xl border border-slate-200 dark:border-slate-700 text-xs bg-white dark:bg-slate-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-indigo-500">
+              <input type="text" id="bankHolderInput" placeholder="অ্যাকাউন্ট হোল্ডার নেম" class="px-3 py-2 rounded-xl border border-slate-200 dark:border-slate-700 text-xs bg-white dark:bg-slate-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-indigo-500">
+            </div>
+            <input type="text" id="bankAccNoInput" placeholder="অ্যাকাউন্ট নম্বর (Account Number)" class="w-full px-3 py-2 rounded-xl border border-slate-200 dark:border-slate-700 text-xs font-mono font-bold bg-white dark:bg-slate-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-indigo-500">
+            <div class="grid grid-cols-2 gap-2">
+              <input type="text" id="bankBranchInput" placeholder="ব্রাঞ্চের নাম (Branch Name)" class="px-3 py-2 rounded-xl border border-slate-200 dark:border-slate-700 text-xs bg-white dark:bg-slate-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-indigo-500">
+              <input type="text" id="bankBranchIdInput" placeholder="ব্রাঞ্চ আইডি / রাউটিং নং" class="px-3 py-2 rounded-xl border border-slate-200 dark:border-slate-700 text-xs font-mono bg-white dark:bg-slate-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-indigo-500">
+            </div>
+          </div>
+
+          <!-- Normal Note Fields -->
+          <div id="normalNoteFields" class="hidden space-y-2">
+            <input type="text" id="normalNoteTitle" placeholder="নোটের শিরোনাম" class="w-full px-3 py-2 rounded-xl border border-slate-200 dark:border-slate-700 text-xs font-bold bg-white dark:bg-slate-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-indigo-500">
+            <textarea id="normalNoteBody" rows="3" placeholder="বিস্তারিত নোট লিখুন..." class="w-full px-3 py-2 rounded-xl border border-slate-200 dark:border-slate-700 text-xs bg-white dark:bg-slate-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-indigo-500"></textarea>
+          </div>
+
+          <div class="flex justify-end gap-2 pt-1">
+            <button type="button" onclick="cancelVaultForm()" class="px-3 py-1.5 text-xs font-semibold text-slate-600 dark:text-slate-300 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 rounded-xl">বাতিল</button>
+            <button type="submit" class="px-4 py-1.5 text-xs font-bold bg-indigo-600 hover:bg-indigo-700 text-white rounded-xl">সংরক্ষণ করুন</button>
+          </div>
+        </form>
+
+        <!-- Search Box -->
+        <div class="relative">
+          <i data-lucide="search" class="w-3.5 h-3.5 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2"></i>
+          <input type="text" id="vaultSearchInput" oninput="renderVaultItems()" placeholder="ব্যাংক, নাম বা নোট খুঁজুন..." class="w-full pl-8 pr-3 py-2 rounded-xl border border-slate-200 dark:border-slate-700 text-xs bg-slate-50 dark:bg-slate-800 dark:text-white focus:outline-none focus:ring-2 focus:ring-indigo-500">
+        </div>
+      </div>
+
+      <!-- Saved Notes & Bank Cards List -->
+      <div id="vaultItemsContainer" class="flex-1 overflow-y-auto py-3 space-y-3"></div>
+    </div>
+  </div>
+
+  <!-- ========================================== -->
+  <!-- SMART CALCULATOR & NOTE COUNTER MODAL      -->
+  <!-- ========================================== -->
+  <div id="smartCalcModal" class="fixed inset-0 z-[70] bg-slate-900/60 backdrop-blur-xs hidden flex items-end sm:items-center justify-center p-0 sm:p-4">
+    <div class="bg-white dark:bg-slate-900 w-full max-w-md rounded-t-3xl sm:rounded-3xl p-4 sm:p-5 shadow-2xl space-y-3 max-h-[94vh] overflow-y-auto border border-slate-200 dark:border-slate-800">
+      <div class="flex items-center justify-between border-b pb-2.5 border-slate-100 dark:border-slate-800">
+        <div class="flex items-center space-x-2">
+          <div class="w-8 h-8 rounded-xl bg-indigo-100 dark:bg-indigo-950 text-indigo-600 dark:text-indigo-400 flex items-center justify-center">
+            <i data-lucide="calculator" class="w-4 h-4"></i>
+          </div>
+          <div>
+            <h3 class="text-sm font-bold text-slate-900 dark:text-white">স্মার্ট ক্যালকুলেটর ও নোট কাউন্টার</h3>
+            <p class="text-[10px] text-slate-500 dark:text-slate-400">সরাসরি কিবোর্ড দিয়েও টাইপ করতে পারবেন</p>
+          </div>
+        </div>
+        <button onclick="closeSmartCalculator()" class="w-8 h-8 rounded-full bg-slate-100 dark:bg-slate-800 text-slate-500 hover:bg-slate-200 flex items-center justify-center">
+          <i data-lucide="x" class="w-4 h-4"></i>
+        </button>
+      </div>
+
+      <!-- Calculator Screen -->
+      <div class="bg-slate-900 dark:bg-slate-950 text-white p-3.5 rounded-2xl space-y-1 border border-slate-800">
+        <input type="text" id="calcDisplay" readonly placeholder="0" class="w-full bg-transparent text-right text-xl font-mono font-bold focus:outline-none text-white tracking-wider">
+        <div class="flex justify-between items-center text-xs">
+          <span class="text-slate-400">লাইভ ফলাফল:</span>
+          <span id="calcLivePreview" class="font-mono font-bold text-emerald-400 text-sm">০</span>
+        </div>
+      </div>
+
+      <!-- Quick Transfer Result to Main Form -->
+      <div class="grid grid-cols-2 gap-2">
+        <button onclick="transferCalcResultToForm('balance')" class="py-1.5 px-2.5 bg-emerald-50 dark:bg-emerald-950/70 hover:bg-emerald-100 text-emerald-700 dark:text-emerald-300 rounded-xl text-[11px] font-bold flex items-center justify-center space-x-1 transition-colors">
+          <i data-lucide="arrow-up-right" class="w-3.5 h-3.5"></i>
+          <span>তহবিলে যোগ করুন</span>
+        </button>
+        <button onclick="transferCalcResultToForm('receivable')" class="py-1.5 px-2.5 bg-amber-50 dark:bg-amber-950/70 hover:bg-amber-100 text-amber-800 dark:text-amber-300 rounded-xl text-[11px] font-bold flex items-center justify-center space-x-1 transition-colors">
+          <i data-lucide="arrow-up-right" class="w-3.5 h-3.5"></i>
+          <span>পাওনায় যোগ করুন</span>
+        </button>
+      </div>
+
+      <!-- Cash Note Counter (All 8 Bangladeshi Notes) -->
+      <div class="bg-indigo-50/70 dark:bg-slate-800/80 border border-indigo-100 dark:border-slate-700 rounded-2xl p-3 space-y-2">
+        <div class="flex items-center justify-between">
+          <span class="text-xs font-bold text-indigo-900 dark:text-indigo-300 flex items-center gap-1">
+            <i data-lucide="banknote" class="w-4 h-4 text-indigo-600 dark:text-indigo-400"></i>
+            <span>টাকার নোট কাউন্টার</span>
+          </span>
+          <span class="text-xs font-extrabold font-mono text-indigo-700 dark:text-indigo-300">মোট: ৳ <span id="noteCounterTotal">০</span></span>
+        </div>
+
+        <div class="grid grid-cols-2 gap-1.5 text-xs">
+          <div class="flex items-center justify-between bg-white dark:bg-slate-900 px-2.5 py-1.5 rounded-xl border border-indigo-100 dark:border-slate-700">
+            <span class="font-bold font-mono text-slate-700 dark:text-slate-200">৳ ১০০০ ×</span>
+            <input type="number" min="0" data-note="1000" oninput="recalcNotes()" placeholder="0" class="note-input w-14 text-right font-mono font-bold text-indigo-700 dark:text-indigo-400 bg-slate-50 dark:bg-slate-800 rounded-lg px-1.5 py-0.5 focus:outline-none focus:ring-1 focus:ring-indigo-500">
+          </div>
+          <div class="flex items-center justify-between bg-white dark:bg-slate-900 px-2.5 py-1.5 rounded-xl border border-indigo-100 dark:border-slate-700">
+            <span class="font-bold font-mono text-slate-700 dark:text-slate-200">৳ ৫০০ ×</span>
+            <input type="number" min="0" data-note="500" oninput="recalcNotes()" placeholder="0" class="note-input w-14 text-right font-mono font-bold text-indigo-700 dark:text-indigo-400 bg-slate-50 dark:bg-slate-800 rounded-lg px-1.5 py-0.5 focus:outline-none focus:ring-1 focus:ring-indigo-500">
+          </div>
+          <div class="flex items-center justify-between bg-white dark:bg-slate-900 px-2.5 py-1.5 rounded-xl border border-indigo-100 dark:border-slate-700">
+            <span class="font-bold font-mono text-slate-700 dark:text-slate-200">৳ ২০০ ×</span>
+            <input type="number" min="0" data-note="200" oninput="recalcNotes()" placeholder="0" class="note-input w-14 text-right font-mono font-bold text-indigo-700 dark:text-indigo-400 bg-slate-50 dark:bg-slate-800 rounded-lg px-1.5 py-0.5 focus:outline-none focus:ring-1 focus:ring-indigo-500">
+          </div>
+          <div class="flex items-center justify-between bg-white dark:bg-slate-900 px-2.5 py-1.5 rounded-xl border border-indigo-100 dark:border-slate-700">
+            <span class="font-bold font-mono text-slate-700 dark:text-slate-200">৳ ১০০ ×</span>
+            <input type="number" min="0" data-note="100" oninput="recalcNotes()" placeholder="0" class="note-input w-14 text-right font-mono font-bold text-indigo-700 dark:text-indigo-400 bg-slate-50 dark:bg-slate-800 rounded-lg px-1.5 py-0.5 focus:outline-none focus:ring-1 focus:ring-indigo-500">
+          </div>
+          <div class="flex items-center justify-between bg-white dark:bg-slate-900 px-2.5 py-1.5 rounded-xl border border-indigo-100 dark:border-slate-700">
+            <span class="font-bold font-mono text-slate-700 dark:text-slate-200">৳ ৫০ ×</span>
+            <input type="number" min="0" data-note="50" oninput="recalcNotes()" placeholder="0" class="note-input w-14 text-right font-mono font-bold text-indigo-700 dark:text-indigo-400 bg-slate-50 dark:bg-slate-800 rounded-lg px-1.5 py-0.5 focus:outline-none focus:ring-1 focus:ring-indigo-500">
+          </div>
+          <div class="flex items-center justify-between bg-white dark:bg-slate-900 px-2.5 py-1.5 rounded-xl border border-indigo-100 dark:border-slate-700">
+            <span class="font-bold font-mono text-slate-700 dark:text-slate-200">৳ ২০ ×</span>
+            <input type="number" min="0" data-note="20" oninput="recalcNotes()" placeholder="0" class="note-input w-14 text-right font-mono font-bold text-indigo-700 dark:text-indigo-400 bg-slate-50 dark:bg-slate-800 rounded-lg px-1.5 py-0.5 focus:outline-none focus:ring-1 focus:ring-indigo-500">
+          </div>
+          <div class="flex items-center justify-between bg-white dark:bg-slate-900 px-2.5 py-1.5 rounded-xl border border-indigo-100 dark:border-slate-700">
+            <span class="font-bold font-mono text-slate-700 dark:text-slate-200">৳ ১০ ×</span>
+            <input type="number" min="0" data-note="10" oninput="recalcNotes()" placeholder="0" class="note-input w-14 text-right font-mono font-bold text-indigo-700 dark:text-indigo-400 bg-slate-50 dark:bg-slate-800 rounded-lg px-1.5 py-0.5 focus:outline-none focus:ring-1 focus:ring-indigo-500">
+          </div>
+          <div class="flex items-center justify-between bg-white dark:bg-slate-900 px-2.5 py-1.5 rounded-xl border border-indigo-100 dark:border-slate-700">
+            <span class="font-bold font-mono text-slate-700 dark:text-slate-200">৳ ৫ ×</span>
+            <input type="number" min="0" data-note="5" oninput="recalcNotes()" placeholder="0" class="note-input w-14 text-right font-mono font-bold text-indigo-700 dark:text-indigo-400 bg-slate-50 dark:bg-slate-800 rounded-lg px-1.5 py-0.5 focus:outline-none focus:ring-1 focus:ring-indigo-500">
+          </div>
+        </div>
+
+        <div class="flex gap-2 pt-1">
+          <button type="button" onclick="resetNoteInputs()" class="px-3 py-1.5 bg-white dark:bg-slate-900 text-slate-600 dark:text-slate-300 border border-slate-200 dark:border-slate-700 rounded-xl text-[11px] font-semibold">রিসেট</button>
+          <button type="button" onclick="addNotesToCalculator()" class="flex-1 py-1.5 bg-indigo-600 hover:bg-indigo-700 text-white rounded-xl text-xs font-bold shadow-xs active:scale-95 transition-transform">
+            + ক্যালকুলেটরে যোগ করুন
+          </button>
+        </div>
+      </div>
+
+      <!-- Calculator Keypad -->
+      <div class="grid grid-cols-4 gap-2 font-mono text-base font-bold">
+        <button onclick="calcClear()" class="py-2.5 rounded-xl bg-rose-100 dark:bg-rose-950 text-rose-700 dark:text-rose-300 hover:bg-rose-200">C</button>
+        <button onclick="calcAppend('(')" class="py-2.5 rounded-xl bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-200 hover:bg-slate-200">(</button>
+        <button onclick="calcAppend(')')" class="py-2.5 rounded-xl bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-200 hover:bg-slate-200">)</button>
+        <button onclick="calcBackspace()" class="py-2.5 rounded-xl bg-amber-100 dark:bg-amber-950 text-amber-800 dark:text-amber-300 hover:bg-amber-200 flex items-center justify-center">
+          <i data-lucide="delete" class="w-4 h-4"></i>
+        </button>
+
+        <button onclick="calcAppend('7')" class="py-2.5 rounded-xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200 dark:border-slate-700 text-slate-800 dark:text-white hover:bg-slate-100">7</button>
+        <button onclick="calcAppend('8')" class="py-2.5 rounded-xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200 dark:border-slate-700 text-slate-800 dark:text-white hover:bg-slate-100">8</button>
+        <button onclick="calcAppend('9')" class="py-2.5 rounded-xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200 dark:border-slate-700 text-slate-800 dark:text-white hover:bg-slate-100">9</button>
+        <button onclick="calcAppend('/')" class="py-2.5 rounded-xl bg-indigo-100 dark:bg-indigo-950 text-indigo-700 dark:text-indigo-300 hover:bg-indigo-200">÷</button>
+
+        <button onclick="calcAppend('4')" class="py-2.5 rounded-xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200 dark:border-slate-700 text-slate-800 dark:text-white hover:bg-slate-100">4</button>
+        <button onclick="calcAppend('5')" class="py-2.5 rounded-xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200 dark:border-slate-700 text-slate-800 dark:text-white hover:bg-slate-100">5</button>
+        <button onclick="calcAppend('6')" class="py-2.5 rounded-xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200 dark:border-slate-700 text-slate-800 dark:text-white hover:bg-slate-100">6</button>
+        <button onclick="calcAppend('*')" class="py-2.5 rounded-xl bg-indigo-100 dark:bg-indigo-950 text-indigo-700 dark:text-indigo-300 hover:bg-indigo-200">×</button>
+
+        <button onclick="calcAppend('1')" class="py-2.5 rounded-xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200 dark:border-slate-700 text-slate-800 dark:text-white hover:bg-slate-100">1</button>
+        <button onclick="calcAppend('2')" class="py-2.5 rounded-xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200 dark:border-slate-700 text-slate-800 dark:text-white hover:bg-slate-100">2</button>
+        <button onclick="calcAppend('3')" class="py-2.5 rounded-xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200 dark:border-slate-700 text-slate-800 dark:text-white hover:bg-slate-100">3</button>
+        <button onclick="calcAppend('-')" class="py-2.5 rounded-xl bg-indigo-100 dark:bg-indigo-950 text-indigo-700 dark:text-indigo-300 hover:bg-indigo-200">−</button>
+
+        <button onclick="calcAppend('0')" class="py-2.5 rounded-xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200 dark:border-slate-700 text-slate-800 dark:text-white hover:bg-slate-100">0</button>
+        <button onclick="calcAppend('.')" class="py-2.5 rounded-xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200 dark:border-slate-700 text-slate-800 dark:text-white hover:bg-slate-100">.</button>
+        <button onclick="calcEvaluate()" class="py-2.5 rounded-xl bg-indigo-600 text-white hover:bg-indigo-700 shadow-md">=</button>
+        <button onclick="calcAppend('+')" class="py-2.5 rounded-xl bg-indigo-100 dark:bg-indigo-950 text-indigo-700 dark:text-indigo-300 hover:bg-indigo-200">+</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ========================================== -->
+  <!-- PASSWORD MODAL (Z-INDEX z-[80])            -->
+  <!-- ========================================== -->
+  <div id="passwordModal" class="fixed inset-0 z-[80] bg-slate-900/65 backdrop-blur-xs hidden flex items-center justify-center p-4">
+    <div class="bg-white dark:bg-slate-900 w-full max-w-xs rounded-3xl p-5 shadow-2xl space-y-3.5 border border-slate-100 dark:border-slate-800">
       <div class="flex items-center justify-between">
         <div class="flex items-center space-x-2">
-          <div class="w-8 h-8 rounded-xl bg-indigo-50 text-indigo-600 flex items-center justify-center">
+          <div class="w-8 h-8 rounded-xl bg-indigo-50 dark:bg-indigo-950 text-indigo-600 dark:text-indigo-400 flex items-center justify-center">
             <i data-lucide="lock" class="w-4 h-4"></i>
           </div>
-          <h3 class="text-sm font-bold text-slate-900">নিরাপত্তা পাসওয়ার্ড</h3>
+          <h3 class="text-sm font-bold text-slate-900 dark:text-white">নিরাপত্তা পাসওয়ার্ড</h3>
         </div>
-        <button onclick="closePasswordModal()" class="w-7 h-7 rounded-full bg-slate-100 text-slate-500 hover:bg-slate-200 flex items-center justify-center">
+        <button onclick="closePasswordModal()" class="w-7 h-7 rounded-full bg-slate-100 dark:bg-slate-800 text-slate-500 hover:bg-slate-200 flex items-center justify-center">
           <i data-lucide="x" class="w-3.5 h-3.5"></i>
         </button>
       </div>
 
       <form id="passwordForm" onsubmit="handlePasswordSubmit(event)" class="space-y-3">
         <div>
-          <label class="block text-xs font-medium text-slate-500 mb-1">পাসওয়ার্ড লিখুন</label>
-          <input type="password" id="passwordInput" placeholder="••••••" required autocomplete="off" class="w-full px-3 py-2.5 rounded-xl border border-slate-200 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500 bg-slate-50 font-sans tracking-widest text-center">
+          <label class="block text-xs font-medium text-slate-500 dark:text-slate-400 mb-1">পাসওয়ার্ড লিখুন</label>
+          <input type="password" id="passwordInput" required autocomplete="off" class="w-full px-3 py-2.5 rounded-xl border border-slate-200 dark:border-slate-700 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500 bg-slate-50 dark:bg-slate-800 dark:text-white font-sans tracking-widest text-center">
         </div>
-        <button type="submit" class="w-full py-2 bg-indigo-600 hover:bg-indigo-700 text-white font-semibold text-xs rounded-xl shadow-md shadow-indigo-100 active:scale-95 transition-all">
+        <button type="submit" class="w-full py-2 bg-indigo-600 hover:bg-indigo-700 text-white font-semibold text-xs rounded-xl shadow-md shadow-indigo-100 dark:shadow-none active:scale-95 transition-all">
           যাচাই করুন
         </button>
       </form>
     </div>
   </div>
 
-  <!-- ADD / EDIT MODAL -->
+  <!-- ========================================== -->
+  <!-- ADD / EDIT MODAL (PERSONAL ITEMS)          -->
+  <!-- ========================================== -->
   <div id="itemModal" class="fixed inset-0 z-50 bg-slate-900/50 backdrop-blur-xs hidden flex items-end sm:items-center justify-center p-0 sm:p-4">
-    <div class="bg-white w-full max-w-xl rounded-t-3xl sm:rounded-3xl p-5 shadow-2xl space-y-4">
-      <div class="flex items-center justify-between border-b pb-3 border-slate-100">
-        <h3 id="modalTitle" class="text-base font-bold text-slate-900">হিসাব যোগ করুন</h3>
-        <button onclick="closeItemModal()" class="w-8 h-8 rounded-full bg-slate-100 text-slate-500 hover:bg-slate-200 flex items-center justify-center">
+    <div class="bg-white dark:bg-slate-900 w-full max-w-xl rounded-t-3xl sm:rounded-3xl p-5 shadow-2xl space-y-4 border border-slate-200 dark:border-slate-800">
+      <div class="flex items-center justify-between border-b pb-3 border-slate-100 dark:border-slate-800">
+        <h3 id="modalTitle" class="text-base font-bold text-slate-900 dark:text-white">হিসাব যোগ করুন</h3>
+        <button onclick="closeItemModal()" class="w-8 h-8 rounded-full bg-slate-100 dark:bg-slate-800 text-slate-500 hover:bg-slate-200 flex items-center justify-center">
           <i data-lucide="x" class="w-4 h-4"></i>
         </button>
       </div>
@@ -244,79 +821,106 @@
       <form id="itemForm" onsubmit="handleItemFormSubmit(event)" class="space-y-3.5">
         <input type="hidden" id="itemId">
         <input type="hidden" id="itemCategory">
+        <input type="hidden" id="baseEditAmount" value="0">
 
         <div>
-          <label class="block text-xs font-semibold text-slate-600 mb-1" id="titleLabel">নাম / মাধ্যমের নাম</label>
-          <input type="text" id="itemTitle" required placeholder="উদা: নগদ ক্যাশ, ব্যাংক বা ব্যক্তির নাম" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500 bg-slate-50">
+          <label class="block text-xs font-semibold text-slate-600 dark:text-slate-300 mb-1" id="titleLabel">নাম / মাধ্যমের নাম</label>
+          <input type="text" id="itemTitle" required placeholder="উদা: নগদ ক্যাশ, ব্যাংক বা ব্যক্তির নাম" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 dark:border-slate-700 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500 bg-slate-50 dark:bg-slate-800 dark:text-white">
         </div>
 
         <div>
-          <label class="block text-xs font-semibold text-slate-600 mb-1">টাকার পরিমাণ (৳)</label>
-          <input type="number" id="itemAmount" step="any" min="0" required placeholder="0.00" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 text-sm font-mono focus:outline-none focus:ring-2 focus:ring-indigo-500 bg-slate-50">
+          <label class="block text-xs font-semibold text-slate-600 dark:text-slate-300 mb-1">টাকার পরিমাণ (৳)</label>
+          <input type="number" id="itemAmount" step="any" min="0" required placeholder="0.00" oninput="syncBaseAmountOnManualType()" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 dark:border-slate-700 text-sm font-mono font-bold focus:outline-none focus:ring-2 focus:ring-indigo-500 bg-slate-50 dark:bg-slate-800 dark:text-white">
+        </div>
+
+        <!-- Smart Auto Add/Subtract Box -->
+        <div id="quickAdjustBox" class="hidden p-3 bg-indigo-50/80 dark:bg-slate-800 border border-indigo-100 dark:border-slate-700 rounded-2xl space-y-2">
+          <div class="flex items-center justify-between">
+            <span class="text-xs font-bold text-indigo-900 dark:text-indigo-300">আগের টাকার সাথে দ্রুত যোগ/বিয়োগ করুন</span>
+            <span class="text-[11px] font-mono text-indigo-600 dark:text-indigo-400" id="adjustPreviewText"></span>
+          </div>
+          <div class="flex items-center space-x-2">
+            <div class="flex rounded-xl overflow-hidden border border-indigo-200 dark:border-slate-600 bg-white dark:bg-slate-900">
+              <button type="button" id="adjOpPlus" onclick="setAdjustOperator('+')" class="px-3 py-1.5 text-xs font-bold bg-indigo-600 text-white">+ যোগ</button>
+              <button type="button" id="adjOpMinus" onclick="setAdjustOperator('-')" class="px-3 py-1.5 text-xs font-bold text-slate-600 dark:text-slate-300 hover:bg-slate-50">− বিয়োগ</button>
+            </div>
+            <input type="number" id="quickAdjustInput" step="any" min="0" placeholder="কত টাকা? (উদা: 100)" oninput="applyQuickAdjust()" class="flex-1 px-3 py-1.5 rounded-xl border border-indigo-200 dark:border-slate-600 text-sm font-mono bg-white dark:bg-slate-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-indigo-500">
+          </div>
         </div>
 
         <div>
-          <label class="block text-xs font-semibold text-slate-600 mb-1">নোট / বিস্তারিত (ঐচ্ছিক)</label>
-          <input type="text" id="itemNote" placeholder="উদা: ব্যাংক একাউন্ট নং, বা কবে টাকা দিবে" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500 bg-slate-50">
+          <label class="block text-xs font-semibold text-slate-600 dark:text-slate-300 mb-1">নোট / বিস্তারিত (ঐচ্ছিক)</label>
+          <input type="text" id="itemNote" placeholder="উদা: ব্যাংক একাউন্ট নং, বা কবে টাকা দিবে" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 dark:border-slate-700 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500 bg-slate-50 dark:bg-slate-800 dark:text-white">
         </div>
 
         <div class="pt-2 flex space-x-2">
-          <button type="button" onclick="closeItemModal()" class="w-1/2 py-2.5 px-4 rounded-xl border border-slate-200 text-slate-600 font-medium text-sm hover:bg-slate-50">বাতিল</button>
-          <button type="submit" class="w-1/2 py-2.5 px-4 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white font-medium text-sm shadow-md shadow-indigo-200">সংরক্ষণ করুন</button>
+          <button type="button" onclick="closeItemModal()" class="w-1/2 py-2.5 px-4 rounded-xl border border-slate-200 dark:border-slate-700 text-slate-600 dark:text-slate-300 font-medium text-sm hover:bg-slate-50">বাতিল</button>
+          <button type="submit" class="w-1/2 py-2.5 px-4 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white font-medium text-sm shadow-md shadow-indigo-200 dark:shadow-none">সংরক্ষণ করুন</button>
         </div>
       </form>
     </div>
   </div>
 
-  <!-- SAVED HISTORY MODAL -->
+  <!-- ========================================== -->
+  <!-- SAVED HISTORY MODAL (WITH 3 CATEGORY TABS) -->
+  <!-- ========================================== -->
   <div id="historyModal" class="fixed inset-0 z-50 bg-slate-900/50 backdrop-blur-xs hidden flex items-end sm:items-center justify-center p-0 sm:p-4">
-    <div class="bg-white w-full max-w-xl h-[82vh] rounded-t-3xl sm:rounded-3xl p-5 shadow-2xl flex flex-col">
-      <div class="flex items-center justify-between border-b pb-3 border-slate-100">
+    <div class="bg-white dark:bg-slate-900 w-full max-w-xl h-[84vh] rounded-t-3xl sm:rounded-3xl p-5 shadow-2xl flex flex-col border border-slate-200 dark:border-slate-800">
+      <div class="flex items-center justify-between border-b pb-3 border-slate-100 dark:border-slate-800">
         <div class="flex items-center space-x-2">
-          <i data-lucide="archive" class="w-5 h-5 text-indigo-600"></i>
-          <h3 class="text-base font-bold text-slate-900">সংরক্ষিত হিস্ট্রি ও স্ন্যাপশট</h3>
+          <i data-lucide="archive" class="w-5 h-5 text-indigo-600 dark:text-indigo-400"></i>
+          <h3 class="text-base font-bold text-slate-900 dark:text-white">সংরক্ষিত হিস্ট্রি ও রেকর্ড</h3>
         </div>
-        <button onclick="closeHistoryModal()" class="w-8 h-8 rounded-full bg-slate-100 text-slate-500 hover:bg-slate-200 flex items-center justify-center">
+        <button onclick="closeHistoryModal()" class="w-8 h-8 rounded-full bg-slate-100 dark:bg-slate-800 text-slate-500 hover:bg-slate-200 flex items-center justify-center">
           <i data-lucide="x" class="w-4 h-4"></i>
         </button>
       </div>
 
+      <!-- History Category Filter -->
+      <div class="grid grid-cols-3 gap-1.5 bg-slate-100 dark:bg-slate-800 p-1 rounded-xl mt-3">
+        <button onclick="switchHistoryFilter('personal')" id="histTab-personal" class="hist-tab-btn py-1.5 rounded-lg text-xs font-bold bg-white dark:bg-slate-900 text-indigo-600 dark:text-indigo-400 shadow-2xs">আমার হিসাব</button>
+        <button onclick="switchHistoryFilter('ledger')" id="histTab-ledger" class="hist-tab-btn py-1.5 rounded-lg text-xs font-semibold text-slate-600 dark:text-slate-400">রাফ খাতা</button>
+        <button onclick="switchHistoryFilter('tour')" id="histTab-tour" class="hist-tab-btn py-1.5 rounded-lg text-xs font-semibold text-slate-600 dark:text-slate-400">ট্যুর ও বিল</button>
+      </div>
+
       <div id="historyListContainer" class="flex-1 overflow-y-auto py-3 space-y-2.5"></div>
 
-      <div class="pt-2 border-t border-slate-100 flex items-center justify-between">
-        <p class="text-xs text-slate-400">তারিখসহ প্রতিটি সেভ করা ফাইল দেখতে পারবেন</p>
-        <button onclick="closeHistoryModal()" class="px-4 py-2 bg-slate-100 text-slate-700 text-xs font-semibold rounded-xl">বন্ধ করুন</button>
+      <div class="pt-2 border-t border-slate-100 dark:border-slate-800 flex items-center justify-between">
+        <p class="text-xs text-slate-400">ক্লিক করে বিস্তারিত দেখুন বা লোড করুন</p>
+        <button onclick="closeHistoryModal()" class="px-4 py-2 bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 text-xs font-semibold rounded-xl">বন্ধ করুন</button>
       </div>
     </div>
   </div>
 
-  <!-- HISTORY DETAIL MODAL -->
-  <div id="snapshotDetailModal" class="fixed inset-0 z-50 bg-slate-900/50 backdrop-blur-xs hidden flex items-end sm:items-center justify-center p-0 sm:p-4">
-    <div class="bg-white w-full max-w-xl max-h-[85vh] rounded-t-3xl sm:rounded-3xl p-5 shadow-2xl flex flex-col">
-      <div class="flex items-center justify-between border-b pb-3 border-slate-100">
+  <!-- ========================================== -->
+  <!-- HISTORY DETAIL MODAL                       -->
+  <!-- ========================================== -->
+  <div id="snapshotDetailModal" class="fixed inset-0 z-[60] bg-slate-900/50 backdrop-blur-xs hidden flex items-end sm:items-center justify-center p-0 sm:p-4">
+    <div class="bg-white dark:bg-slate-900 w-full max-w-xl max-h-[85vh] rounded-t-3xl sm:rounded-3xl p-5 shadow-2xl flex flex-col border border-slate-200 dark:border-slate-800">
+      <div class="flex items-center justify-between border-b pb-3 border-slate-100 dark:border-slate-800">
         <div>
-          <span class="text-xs text-indigo-600 font-semibold" id="detailModalDate">তারিখ</span>
-          <h3 class="text-base font-bold text-slate-900" id="detailModalTitle">হিসাবের বিস্তারিত রেকর্ড</h3>
+          <span class="text-xs text-indigo-600 dark:text-indigo-400 font-semibold" id="detailModalDate">তারিখ</span>
+          <h3 class="text-base font-bold text-slate-900 dark:text-white" id="detailModalTitle">হিসাবের বিস্তারিত রেকর্ড</h3>
         </div>
-        <button onclick="closeSnapshotDetailModal()" class="w-8 h-8 rounded-full bg-slate-100 text-slate-500 hover:bg-slate-200 flex items-center justify-center">
+        <button onclick="closeSnapshotDetailModal()" class="w-8 h-8 rounded-full bg-slate-100 dark:bg-slate-800 text-slate-500 hover:bg-slate-200 flex items-center justify-center">
           <i data-lucide="x" class="w-4 h-4"></i>
         </button>
       </div>
 
       <div id="detailModalContent" class="flex-1 overflow-y-auto py-3 space-y-3"></div>
 
-      <div class="pt-3 border-t border-slate-100 flex space-x-2">
-        <button id="restoreSnapshotBtn" class="flex-1 py-2.5 bg-indigo-50 hover:bg-indigo-100 text-indigo-700 rounded-xl text-xs font-semibold flex items-center justify-center space-x-1.5">
+      <div class="pt-3 border-t border-slate-100 dark:border-slate-800 flex space-x-2">
+        <button id="restoreSnapshotBtn" class="flex-1 py-2.5 bg-indigo-50 dark:bg-indigo-950 hover:bg-indigo-100 text-indigo-700 dark:text-indigo-300 rounded-xl text-xs font-semibold flex items-center justify-center space-x-1.5">
           <i data-lucide="rotate-ccw" class="w-3.5 h-3.5"></i>
           <span>এই হিসেব বর্তমান স্ক্রিনে আনুন</span>
         </button>
-        <button onclick="closeSnapshotDetailModal()" class="px-4 py-2.5 bg-slate-100 text-slate-700 text-xs font-medium rounded-xl">ঠিক আছে</button>
+        <button onclick="closeSnapshotDetailModal()" class="px-4 py-2.5 bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 text-xs font-medium rounded-xl">ঠিক আছে</button>
       </div>
     </div>
   </div>
 
   <!-- Toast (Top Z-Index) -->
-  <div id="toast" class="fixed top-5 left-1/2 -translate-x-1/2 z-[9999] bg-slate-900 text-white text-xs font-medium px-4 py-2.5 rounded-full shadow-2xl opacity-0 pointer-events-none transition-all duration-300 flex items-center space-x-2">
+  <div id="toast" class="fixed top-5 left-1/2 -translate-x-1/2 z-[9999] bg-slate-900 dark:bg-slate-800 text-white text-xs font-medium px-4 py-2.5 rounded-full shadow-2xl border border-slate-700 opacity-0 pointer-events-none transition-all duration-300 flex items-center space-x-2">
     <i data-lucide="check-circle" class="w-4 h-4 text-emerald-400"></i>
     <span id="toastMsg">সফলভাবে সম্পন্ন হয়েছে!</span>
   </div>
@@ -345,47 +949,506 @@
     const db = getFirestore(app);
     const docRef = doc(db, "hisab_data", "user_account_main");
 
-    // Fresh blank start on page reload
+    // State Variables
+    let activeTab = 'personal';
+    let activeHistoryFilter = 'personal';
+
     let appData = { balances: [], receivables: [] };
+    let ledgerEntries = [];
+    let ledgerEntryType = 'plus';
+    let loadedLedgerRecordId = null;
+
+    let tourData = {
+      eventName: '',
+      members: [],
+      expenses: []
+    };
+    let tourPayerMode = 'single';
+    let tourSplitMode = 'equal';
+    let loadedTourRecordId = null;
+
     let historyRecords = [];
+    let ledgerHistory = [];
+    let tourHistory = [];
+    let vaultItems = []; // Notes & Bank Info Vault
+    let vaultFormMode = 'bank';
+
     let pendingCallback = null;
+    let adjustOperator = '+';
 
     // Listen to Firebase Cloud Firestore
     onSnapshot(docRef, (docSnap) => {
       if (docSnap.exists()) {
         const cloud = docSnap.data();
         historyRecords = cloud.history || [];
+        ledgerHistory = cloud.ledgerHistory || [];
+        tourHistory = cloud.tourHistory || [];
+        vaultItems = cloud.vaultItems || [];
       }
       updateHistoryBadge();
+      if (!document.getElementById('notesVaultModal').classList.contains('hidden')) {
+        renderVaultItems();
+      }
     }, (err) => {
       console.warn("Firestore listener fallback:", err);
-      const savedHistory = localStorage.getItem('hisab_backup_history');
-      historyRecords = savedHistory ? JSON.parse(savedHistory) : [];
+      historyRecords = JSON.parse(localStorage.getItem('hisab_backup_history') || '[]');
+      ledgerHistory = JSON.parse(localStorage.getItem('hisab_ledger_history') || '[]');
+      tourHistory = JSON.parse(localStorage.getItem('hisab_tour_history') || '[]');
+      vaultItems = JSON.parse(localStorage.getItem('hisab_vault_items') || '[]');
       updateHistoryBadge();
     });
 
     async function syncCloud() {
       try {
         await setDoc(docRef, {
-          history: historyRecords
+          history: historyRecords,
+          ledgerHistory: ledgerHistory,
+          tourHistory: tourHistory,
+          vaultItems: vaultItems
         }, { merge: true });
       } catch (err) {
         console.error("Cloud sync error:", err);
         localStorage.setItem('hisab_backup_history', JSON.stringify(historyRecords));
+        localStorage.setItem('hisab_ledger_history', JSON.stringify(ledgerHistory));
+        localStorage.setItem('hisab_tour_history', JSON.stringify(tourHistory));
+        localStorage.setItem('hisab_vault_items', JSON.stringify(vaultItems));
       }
       updateHistoryBadge();
     }
 
     function updateHistoryBadge() {
       const historyBadge = document.getElementById('historyBadge');
-      if (historyRecords && historyRecords.length > 0) {
+      const totalSaved = (historyRecords?.length || 0) + (ledgerHistory?.length || 0) + (tourHistory?.length || 0);
+      if (totalSaved > 0) {
         historyBadge.classList.remove('hidden');
       } else {
         historyBadge.classList.add('hidden');
       }
     }
 
-    // Password Protection Logic (Used strictly for Cloud Save & History Delete)
+    // ==========================================
+    // DARK MODE TOGGLE
+    // ==========================================
+    window.toggleDarkMode = function() {
+      const html = document.documentElement;
+      const isDark = html.classList.toggle('dark');
+      localStorage.setItem('hisab_dark_mode', isDark ? '1' : '0');
+      const icon = document.getElementById('darkModeIcon');
+      icon.setAttribute('data-lucide', isDark ? 'sun' : 'moon');
+      if (window.lucide) lucide.createIcons();
+    };
+
+    if (localStorage.getItem('hisab_dark_mode') === '1') {
+      document.documentElement.classList.add('dark');
+    }
+
+    // ==========================================
+    // TAB NAVIGATION
+    // ==========================================
+    window.switchTab = function(tabName) {
+      activeTab = tabName;
+      document.querySelectorAll('.tab-view').forEach(el => el.classList.add('hidden'));
+      document.getElementById(`view-${tabName}`).classList.remove('hidden');
+
+      document.querySelectorAll('.bottom-bar').forEach(el => el.classList.add('hidden'));
+      document.getElementById(`bottomBar-${tabName}`).classList.remove('hidden');
+
+      document.querySelectorAll('.tab-btn').forEach(btn => {
+        btn.classList.remove('bg-white', 'dark:bg-slate-900', 'text-indigo-600', 'dark:text-indigo-400', 'font-bold', 'shadow-xs');
+        btn.classList.add('text-slate-600', 'dark:text-slate-400', 'font-semibold');
+      });
+      const activeBtn = document.getElementById(`tabBtn-${tabName}`);
+      activeBtn.classList.add('bg-white', 'dark:bg-slate-900', 'text-indigo-600', 'dark:text-indigo-400', 'font-bold', 'shadow-xs');
+      activeBtn.classList.remove('text-slate-600', 'dark:text-slate-400', 'font-semibold');
+
+      if (window.lucide) lucide.createIcons();
+    };
+
+    // ==========================================
+    // NOTES & BANK INFO VAULT
+    // ==========================================
+    window.openNotesVaultModal = function() {
+      document.getElementById('notesVaultModal').classList.remove('hidden');
+      renderVaultItems();
+      if (window.lucide) lucide.createIcons();
+    };
+
+    window.closeNotesVaultModal = function() {
+      document.getElementById('notesVaultModal').classList.add('hidden');
+      cancelVaultForm();
+    };
+
+    window.setNoteFormMode = function(mode) {
+      vaultFormMode = mode;
+      const bankBtn = document.getElementById('noteModeBankBtn');
+      const normBtn = document.getElementById('noteModeNormalBtn');
+      if (mode === 'bank') {
+        bankBtn.className = 'py-1.5 px-2 rounded-lg text-xs font-bold bg-white dark:bg-slate-900 text-indigo-600 dark:text-indigo-400 shadow-2xs flex items-center justify-center gap-1';
+        normBtn.className = 'py-1.5 px-2 rounded-lg text-xs font-semibold text-slate-600 dark:text-slate-400 flex items-center justify-center gap-1';
+        document.getElementById('bankFormFields').classList.remove('hidden');
+        document.getElementById('normalNoteFields').classList.add('hidden');
+      } else {
+        normBtn.className = 'py-1.5 px-2 rounded-lg text-xs font-bold bg-white dark:bg-slate-900 text-indigo-600 dark:text-indigo-400 shadow-2xs flex items-center justify-center gap-1';
+        bankBtn.className = 'py-1.5 px-2 rounded-lg text-xs font-semibold text-slate-600 dark:text-slate-400 flex items-center justify-center gap-1';
+        document.getElementById('normalNoteFields').classList.remove('hidden');
+        document.getElementById('bankFormFields').classList.add('hidden');
+      }
+      if (window.lucide) lucide.createIcons();
+    };
+
+    window.toggleNoteAddForm = function() {
+      const form = document.getElementById('vaultEntryForm');
+      if (form.classList.contains('hidden')) {
+        form.classList.remove('hidden');
+      } else {
+        cancelVaultForm();
+      }
+    };
+
+    window.cancelVaultForm = function() {
+      document.getElementById('vaultEntryForm').classList.add('hidden');
+      document.getElementById('editingVaultId').value = '';
+      document.getElementById('bankNameInput').value = '';
+      document.getElementById('bankHolderInput').value = '';
+      document.getElementById('bankAccNoInput').value = '';
+      document.getElementById('bankBranchInput').value = '';
+      document.getElementById('bankBranchIdInput').value = '';
+      document.getElementById('normalNoteTitle').value = '';
+      document.getElementById('normalNoteBody').value = '';
+    };
+
+    window.saveVaultEntry = function(e) {
+      e.preventDefault();
+      const editId = document.getElementById('editingVaultId').value;
+
+      let entryObj = null;
+      if (vaultFormMode === 'bank') {
+        const bankName = document.getElementById('bankNameInput').value.trim();
+        const holderName = document.getElementById('bankHolderInput').value.trim();
+        const accNo = document.getElementById('bankAccNoInput').value.trim();
+        const branchName = document.getElementById('bankBranchInput').value.trim();
+        const branchId = document.getElementById('bankBranchIdInput').value.trim();
+
+        if (!bankName || !accNo) {
+          window.showToast('ব্যাংকের নাম ও অ্যাকাউন্ট নম্বর দিন');
+          return;
+        }
+        entryObj = {
+          id: editId || 'vault_' + Date.now(),
+          type: 'bank',
+          bankName,
+          holderName,
+          accNo,
+          branchName,
+          branchId
+        };
+      } else {
+        const title = document.getElementById('normalNoteTitle').value.trim();
+        const body = document.getElementById('normalNoteBody').value.trim();
+        if (!title && !body) {
+          window.showToast('নোটের শিরোনাম বা বিবরণ লিখুন');
+          return;
+        }
+        entryObj = {
+          id: editId || 'vault_' + Date.now(),
+          type: 'normal',
+          title: title || 'সাধারণ নোট',
+          body
+        };
+      }
+
+      if (editId) {
+        const idx = vaultItems.findIndex(x => x.id === editId);
+        if (idx !== -1) vaultItems[idx] = entryObj;
+        window.showToast('তথ্য আপডেট করা হয়েছে');
+      } else {
+        vaultItems.unshift(entryObj);
+        window.showToast('নোট ভল্টে সেভ হয়েছে');
+      }
+
+      syncCloud();
+      cancelVaultForm();
+      renderVaultItems();
+    };
+
+    window.editVaultItem = function(id) {
+      const target = vaultItems.find(x => x.id === id);
+      if (!target) return;
+
+      document.getElementById('editingVaultId').value = target.id;
+      setNoteFormMode(target.type);
+      document.getElementById('vaultEntryForm').classList.remove('hidden');
+
+      if (target.type === 'bank') {
+        document.getElementById('bankNameInput').value = target.bankName || '';
+        document.getElementById('bankHolderInput').value = target.holderName || '';
+        document.getElementById('bankAccNoInput').value = target.accNo || '';
+        document.getElementById('bankBranchInput').value = target.branchName || '';
+        document.getElementById('bankBranchIdInput').value = target.branchId || '';
+      } else {
+        document.getElementById('normalNoteTitle').value = target.title || '';
+        document.getElementById('normalNoteBody').value = target.body || '';
+      }
+    };
+
+    window.deleteVaultItem = function(id) {
+      vaultItems = vaultItems.filter(x => x.id !== id);
+      syncCloud();
+      renderVaultItems();
+      window.showToast('মুছে ফেলা হয়েছে');
+    };
+
+    window.copyDirectText = function(text, msg) {
+      navigator.clipboard.writeText(text);
+      window.showToast(msg || 'কপি করা হয়েছে!');
+    };
+
+    window.copyFullBankCard = function(id) {
+      const b = vaultItems.find(x => x.id === id);
+      if (!b) return;
+      let lines = [`🏦 Bank: ${b.bankName}`];
+      if (b.holderName) lines.push(`👤 Account Holder: ${b.holderName}`);
+      lines.push(`🔢 Account No: ${b.accNo}`);
+      if (b.branchName) lines.push(`📍 Branch: ${b.branchName}`);
+      if (b.branchId) lines.push(`🆔 Branch ID / Routing: ${b.branchId}`);
+      navigator.clipboard.writeText(lines.join('\n'));
+      window.showToast('সম্পূর্ণ ব্যাংক তথ্য কপি হয়েছে!');
+    };
+
+    window.renderVaultItems = function() {
+      const container = document.getElementById('vaultItemsContainer');
+      const q = (document.getElementById('vaultSearchInput').value || '').toLowerCase().trim();
+
+      const filtered = vaultItems.filter(item => {
+        if (!q) return true;
+        if (item.type === 'bank') {
+          return (item.bankName || '').toLowerCase().includes(q) ||
+                 (item.holderName || '').toLowerCase().includes(q) ||
+                 (item.accNo || '').toLowerCase().includes(q) ||
+                 (item.branchName || '').toLowerCase().includes(q);
+        } else {
+          return (item.title || '').toLowerCase().includes(q) ||
+                 (item.body || '').toLowerCase().includes(q);
+        }
+      });
+
+      if (filtered.length === 0) {
+        container.innerHTML = `<div class="py-12 text-center text-slate-400 text-xs">কোনো ব্যাংক ইনফো বা নোট পাওয়া যায়নি। ওপরে "নতুন যোগ" চাপুন।</div>`;
+        return;
+      }
+
+      container.innerHTML = filtered.map(item => {
+        if (item.type === 'bank') {
+          return `
+            <div class="rounded-3xl p-4 bg-gradient-to-br from-slate-800 via-indigo-950 to-slate-900 text-white shadow-lg border border-indigo-500/30 relative overflow-hidden space-y-3">
+              <div class="flex items-start justify-between">
+                <div class="flex items-center space-x-2">
+                  <div class="w-8 h-8 rounded-xl bg-white/10 backdrop-blur-xs flex items-center justify-center text-amber-300">
+                    <i data-lucide="landmark" class="w-4 h-4"></i>
+                  </div>
+                  <div>
+                    <h4 class="text-sm font-extrabold tracking-wide text-white">${escapeHtml(item.bankName)}</h4>
+                    ${item.holderName ? `<p class="text-[11px] text-indigo-200 font-medium">${escapeHtml(item.holderName)}</p>` : ''}
+                  </div>
+                </div>
+                <div class="flex items-center space-x-1">
+                  <button onclick="editVaultItem('${item.id}')" class="p-1.5 rounded-lg bg-white/10 hover:bg-white/20 text-slate-200" title="এডিট">
+                    <i data-lucide="pencil" class="w-3.5 h-3.5"></i>
+                  </button>
+                  <button onclick="deleteVaultItem('${item.id}')" class="p-1.5 rounded-lg bg-white/10 hover:bg-rose-500/80 text-slate-200" title="ডিলিট">
+                    <i data-lucide="trash-2" class="w-3.5 h-3.5"></i>
+                  </button>
+                </div>
+              </div>
+
+              <!-- Account Number Box with Instant Copy -->
+              <div class="bg-white/10 rounded-2xl px-3 py-2 flex items-center justify-between border border-white/10">
+                <div>
+                  <span class="text-[9px] uppercase tracking-wider text-indigo-300 block">Account Number</span>
+                  <span class="text-sm font-mono font-extrabold tracking-wider text-white select-all">${escapeHtml(item.accNo)}</span>
+                </div>
+                <button onclick="copyDirectText('${escapeHtml(item.accNo)}', 'অ্যাকাউন্ট নম্বর কপি হয়েছে!')" class="px-2.5 py-1.5 rounded-xl bg-indigo-500 hover:bg-indigo-400 text-white text-[11px] font-bold flex items-center gap-1 active:scale-95 transition-transform">
+                  <i data-lucide="copy" class="w-3 h-3"></i>
+                  <span>নম্বর কপি</span>
+                </button>
+              </div>
+
+              <!-- Branch & Branch ID + Copy Full Card -->
+              <div class="flex items-center justify-between text-[11px] text-slate-300 pt-0.5">
+                <div class="space-x-2 truncate pr-2">
+                  ${item.branchName ? `<span>ব্রাঞ্চ: <strong class="text-white">${escapeHtml(item.branchName)}</strong></span>` : ''}
+                  ${item.branchId ? `<span>• ID: <strong class="font-mono text-amber-300">${escapeHtml(item.branchId)}</strong></span>` : ''}
+                </div>
+                <button onclick="copyFullBankCard('${item.id}')" class="px-2.5 py-1 rounded-lg bg-white/15 hover:bg-white/25 text-white text-[10px] font-bold shrink-0">
+                  সব কপি করুন
+                </button>
+              </div>
+            </div>
+          `;
+        } else {
+          return `
+            <div class="p-3.5 rounded-2xl bg-amber-50/70 dark:bg-slate-800/90 border border-amber-200/70 dark:border-slate-700 space-y-2">
+              <div class="flex items-center justify-between">
+                <h4 class="text-xs font-extrabold text-slate-900 dark:text-white flex items-center gap-1.5">
+                  <i data-lucide="file-text" class="w-3.5 h-3.5 text-amber-600"></i>
+                  <span>${escapeHtml(item.title)}</span>
+                </h4>
+                <div class="flex items-center space-x-1">
+                  <button onclick="copyDirectText(\`${escapeHtml(item.title)}\\n${escapeHtml(item.body)}\`, 'নোট কপি হয়েছে!')" class="px-2 py-1 rounded-lg bg-amber-100 dark:bg-amber-950 text-amber-800 dark:text-amber-300 text-[10px] font-bold flex items-center gap-1">
+                    <i data-lucide="copy" class="w-3 h-3"></i>
+                    <span>কপি</span>
+                  </button>
+                  <button onclick="editVaultItem('${item.id}')" class="p-1 text-slate-400 hover:text-indigo-600">
+                    <i data-lucide="pencil" class="w-3.5 h-3.5"></i>
+                  </button>
+                  <button onclick="deleteVaultItem('${item.id}')" class="p-1 text-slate-400 hover:text-rose-600">
+                    <i data-lucide="trash-2" class="w-3.5 h-3.5"></i>
+                  </button>
+                </div>
+              </div>
+              ${item.body ? `<p class="text-xs text-slate-700 dark:text-slate-300 whitespace-pre-line leading-relaxed select-all">${escapeHtml(item.body)}</p>` : ''}
+            </div>
+          `;
+        }
+      }).join('');
+
+      if (window.lucide) lucide.createIcons();
+    };
+
+    // ==========================================
+    // SMART CALCULATOR & PHYSICAL KEYBOARD SUPPORT
+    // ==========================================
+    let calcExpression = '';
+
+    window.openSmartCalculator = function() {
+      document.getElementById('smartCalcModal').classList.remove('hidden');
+      if (document.activeElement) document.activeElement.blur();
+      if (window.lucide) lucide.createIcons();
+    };
+
+    window.closeSmartCalculator = function() {
+      document.getElementById('smartCalcModal').classList.add('hidden');
+    };
+
+    window.addEventListener('keydown', (e) => {
+      const calcModal = document.getElementById('smartCalcModal');
+      if (calcModal.classList.contains('hidden')) return;
+
+      if (document.activeElement && document.activeElement.classList.contains('note-input')) {
+        if (e.key === 'Escape') closeSmartCalculator();
+        return;
+      }
+
+      const validKeys = ['0','1','2','3','4','5','6','7','8','9','+','-','*','/','(',')','.'];
+      if (validKeys.includes(e.key)) {
+        e.preventDefault();
+        calcAppend(e.key);
+      } else if (e.key === 'Enter' || e.key === '=') {
+        e.preventDefault();
+        calcEvaluate();
+      } else if (e.key === 'Backspace') {
+        e.preventDefault();
+        calcBackspace();
+      } else if (e.key === 'Delete' || e.key.toLowerCase() === 'c') {
+        e.preventDefault();
+        calcClear();
+      } else if (e.key === 'Escape') {
+        e.preventDefault();
+        closeSmartCalculator();
+      }
+    });
+
+    function safeEvalMath(expr) {
+      if (!expr) return 0;
+      const sanitized = expr.replace(/[^0-9+\-*/().]/g, '');
+      if (!sanitized) return 0;
+      try {
+        const res = Function('"use strict";return (' + sanitized + ')')();
+        return isFinite(res) ? Math.round(res * 100) / 100 : 0;
+      } catch {
+        return null;
+      }
+    }
+
+    function updateCalcScreen() {
+      document.getElementById('calcDisplay').value = calcExpression || '0';
+      const preview = safeEvalMath(calcExpression);
+      document.getElementById('calcLivePreview').innerText = preview !== null ? formatMoney(preview) : '...';
+    }
+
+    window.calcAppend = function(val) {
+      calcExpression += val;
+      updateCalcScreen();
+    };
+
+    window.calcBackspace = function() {
+      calcExpression = calcExpression.slice(0, -1);
+      updateCalcScreen();
+    };
+
+    window.calcClear = function() {
+      calcExpression = '';
+      updateCalcScreen();
+    };
+
+    window.calcEvaluate = function() {
+      const res = safeEvalMath(calcExpression);
+      if (res !== null) {
+        calcExpression = String(res);
+        updateCalcScreen();
+      } else {
+        window.showToast('সঠিক গাণিতিক চিহ্ন দিন');
+      }
+    };
+
+    window.recalcNotes = function() {
+      let total = 0;
+      document.querySelectorAll('.note-input').forEach(inp => {
+        const denom = Number(inp.dataset.note || 0);
+        const count = Number(inp.value || 0);
+        if (count > 0) total += denom * count;
+      });
+      document.getElementById('noteCounterTotal').innerText = formatMoney(total);
+      return total;
+    };
+
+    window.resetNoteInputs = function() {
+      document.querySelectorAll('.note-input').forEach(inp => inp.value = '');
+      recalcNotes();
+    };
+
+    window.addNotesToCalculator = function() {
+      const noteTotal = recalcNotes();
+      if (noteTotal <= 0) {
+        window.showToast('নোটের সংখ্যা লিখুন');
+        return;
+      }
+      if (calcExpression && !/[+\-*/(]$/.test(calcExpression)) {
+        calcExpression += '+' + noteTotal;
+      } else {
+        calcExpression += String(noteTotal);
+      }
+      updateCalcScreen();
+      resetNoteInputs();
+      window.showToast(`৳${formatMoney(noteTotal)} ক্যালকুলেটরে যোগ হয়েছে`);
+    };
+
+    window.transferCalcResultToForm = function(category) {
+      const val = safeEvalMath(calcExpression);
+      if (!val || val <= 0) {
+        window.showToast('ট্রান্সফার করার মতো সঠিক মান নেই');
+        return;
+      }
+      closeSmartCalculator();
+      switchTab('personal');
+      openAddItemModal(category);
+      document.getElementById('itemAmount').value = val;
+      window.showToast(`৳${formatMoney(val)} ফর্মে বসানো হয়েছে`);
+    };
+
+    // ==========================================
+    // PASSWORD PROTECTION (Z-INDEX 80)
+    // ==========================================
     window.requestPasswordAndExecute = function(callback) {
       pendingCallback = callback;
       document.getElementById('passwordInput').value = '';
@@ -435,6 +1498,9 @@
       return div.innerHTML;
     }
 
+    // ==========================================
+    // TAB 1: PERSONAL NET WORTH RENDER & CRUD
+    // ==========================================
     function render() {
       const balanceListEl = document.getElementById('balanceList');
       const receivableListEl = document.getElementById('receivableList');
@@ -442,20 +1508,19 @@
       let totalBalance = 0;
       let totalReceivable = 0;
 
-      // Render Balances (Normal edit/delete without password)
       if (!appData.balances || appData.balances.length === 0) {
         balanceListEl.innerHTML = `<div class="py-6 text-center text-slate-400 text-xs">কোনো ব্যালেন্স সক্রিয় নেই। হিস্ট্রি থেকে আনুন বা "যোগ করুন" চাপুন।</div>`;
       } else {
         balanceListEl.innerHTML = appData.balances.map(item => {
           totalBalance += Number(item.amount || 0);
           return `
-            <div class="balance-item flex items-center justify-between p-3 rounded-2xl bg-slate-50 hover:bg-slate-100/80 transition-colors border border-slate-100">
+            <div class="balance-item flex items-center justify-between p-3 rounded-2xl bg-slate-50 dark:bg-slate-900/70 hover:bg-slate-100/80 transition-colors border border-slate-100 dark:border-slate-700/60">
               <div class="flex-1 min-w-0 pr-2 flex flex-col justify-center">
-                <p class="text-sm font-semibold text-slate-800 truncate leading-snug">${escapeHtml(item.title)}</p>
-                ${item.note ? `<p class="text-xs text-slate-500 truncate leading-snug mt-0.5">${escapeHtml(item.note)}</p>` : ''}
+                <p class="text-sm font-semibold text-slate-800 dark:text-slate-100 truncate leading-snug">${escapeHtml(item.title)}</p>
+                ${item.note ? `<p class="text-xs text-slate-500 dark:text-slate-400 truncate leading-snug mt-0.5">${escapeHtml(item.note)}</p>` : ''}
               </div>
               <div class="flex items-center space-x-2 self-center shrink-0">
-                <span class="text-sm font-bold font-mono text-emerald-600 whitespace-nowrap">৳ ${formatMoney(item.amount)}</span>
+                <span class="text-sm font-bold font-mono text-emerald-600 dark:text-emerald-400 whitespace-nowrap">৳ ${formatMoney(item.amount)}</span>
                 <div class="action-buttons-group flex items-center space-x-1">
                   <button onclick="window.editItem('balance', '${item.id}')" class="p-1.5 text-slate-400 hover:text-indigo-600 rounded-lg transition-colors">
                     <i data-lucide="pencil" class="w-3.5 h-3.5"></i>
@@ -469,20 +1534,19 @@
         }).join('');
       }
 
-      // Render Receivables (Normal edit/delete without password)
       if (!appData.receivables || appData.receivables.length === 0) {
         receivableListEl.innerHTML = `<div class="py-6 text-center text-slate-400 text-xs">কোনো পাওনা সক্রিয় নেই। হিস্ট্রি থেকে আনুন বা "যোগ করুন" চাপুন।</div>`;
       } else {
         receivableListEl.innerHTML = appData.receivables.map(item => {
           totalReceivable += Number(item.amount || 0);
           return `
-            <div class="receivable-item flex items-center justify-between p-3 rounded-2xl bg-slate-50 hover:bg-slate-100/80 transition-colors border border-slate-100">
+            <div class="receivable-item flex items-center justify-between p-3 rounded-2xl bg-slate-50 dark:bg-slate-900/70 hover:bg-slate-100/80 transition-colors border border-slate-100 dark:border-slate-700/60">
               <div class="flex-1 min-w-0 pr-2 flex flex-col justify-center">
-                <p class="text-sm font-semibold text-slate-800 truncate leading-snug">${escapeHtml(item.title)}</p>
-                ${item.note ? `<p class="text-xs text-slate-500 truncate leading-snug mt-0.5">${escapeHtml(item.note)}</p>` : ''}
+                <p class="text-sm font-semibold text-slate-800 dark:text-slate-100 truncate leading-snug">${escapeHtml(item.title)}</p>
+                ${item.note ? `<p class="text-xs text-slate-500 dark:text-slate-400 truncate leading-snug mt-0.5">${escapeHtml(item.note)}</p>` : ''}
               </div>
               <div class="flex items-center space-x-2 self-center shrink-0">
-                <span class="text-sm font-bold font-mono text-amber-700 whitespace-nowrap">৳ ${formatMoney(item.amount)}</span>
+                <span class="text-sm font-bold font-mono text-amber-700 dark:text-amber-400 whitespace-nowrap">৳ ${formatMoney(item.amount)}</span>
                 <div class="action-buttons-group flex items-center space-x-1">
                   <button onclick="window.editItem('receivable', '${item.id}')" class="p-1.5 text-slate-400 hover:text-indigo-600 rounded-lg transition-colors">
                     <i data-lucide="pencil" class="w-3.5 h-3.5"></i>
@@ -505,13 +1569,14 @@
       if (window.lucide) lucide.createIcons();
     }
 
-    // Modal controls for Adding / Editing (No Password)
     window.openAddItemModal = function(category) {
       document.getElementById('itemId').value = '';
       document.getElementById('itemCategory').value = category;
       document.getElementById('itemTitle').value = '';
       document.getElementById('itemAmount').value = '';
       document.getElementById('itemNote').value = '';
+      document.getElementById('baseEditAmount').value = '0';
+      document.getElementById('quickAdjustBox').classList.add('hidden');
 
       const modalTitle = document.getElementById('modalTitle');
       const titleLabel = document.getElementById('titleLabel');
@@ -537,10 +1602,46 @@
       document.getElementById('itemCategory').value = category;
       document.getElementById('itemTitle').value = target.title;
       document.getElementById('itemAmount').value = target.amount;
+      document.getElementById('baseEditAmount').value = target.amount;
       document.getElementById('itemNote').value = target.note || '';
+
+      document.getElementById('quickAdjustBox').classList.remove('hidden');
+      document.getElementById('quickAdjustInput').value = '';
+      setAdjustOperator('+');
+      document.getElementById('adjustPreviewText').innerText = `মূল: ৳${formatMoney(target.amount)}`;
 
       document.getElementById('modalTitle').innerText = 'তথ্য সংশোধন করুন';
       document.getElementById('itemModal').classList.remove('hidden');
+    };
+
+    window.setAdjustOperator = function(op) {
+      adjustOperator = op;
+      const plusBtn = document.getElementById('adjOpPlus');
+      const minusBtn = document.getElementById('adjOpMinus');
+      if (op === '+') {
+        plusBtn.className = 'px-3 py-1.5 text-xs font-bold bg-indigo-600 text-white';
+        minusBtn.className = 'px-3 py-1.5 text-xs font-bold text-slate-600 dark:text-slate-300 hover:bg-slate-50';
+      } else {
+        minusBtn.className = 'px-3 py-1.5 text-xs font-bold bg-rose-600 text-white';
+        plusBtn.className = 'px-3 py-1.5 text-xs font-bold text-slate-600 dark:text-slate-300 hover:bg-slate-50';
+      }
+      applyQuickAdjust();
+    };
+
+    window.syncBaseAmountOnManualType = function() {
+      if (!document.getElementById('quickAdjustInput').value) {
+        const val = parseFloat(document.getElementById('itemAmount').value) || 0;
+        document.getElementById('baseEditAmount').value = val;
+        document.getElementById('adjustPreviewText').innerText = `মূল: ৳${formatMoney(val)}`;
+      }
+    };
+
+    window.applyQuickAdjust = function() {
+      const base = parseFloat(document.getElementById('baseEditAmount').value) || 0;
+      const delta = parseFloat(document.getElementById('quickAdjustInput').value) || 0;
+      const updated = adjustOperator === '+' ? base + delta : Math.max(0, base - delta);
+      document.getElementById('itemAmount').value = updated;
+      document.getElementById('adjustPreviewText').innerText = `${formatMoney(base)} ${adjustOperator} ${formatMoney(delta)} = ৳${formatMoney(updated)}`;
     };
 
     window.closeItemModal = function() {
@@ -589,7 +1690,6 @@
       window.showToast('হিসাব মুছে ফেলা হয়েছে');
     };
 
-    // Save Snapshot to History (Called after password verification)
     window.saveSnapshotToHistory = function() {
       const now = new Date();
       const dateStr = now.toLocaleDateString('bn-BD', { year: 'numeric', month: 'long', day: 'numeric' });
@@ -616,69 +1716,925 @@
       window.showToast('তারিখসহ ক্লাউডে হিস্ট্রি সংরক্ষিত হয়েছে!');
     };
 
-    window.openHistoryModal = function() {
-      const container = document.getElementById('historyListContainer');
+    // ==========================================
+    // TAB 2: QUICK LEDGER (EDITABLE ITEMS + UPDATE HISTORY)
+    // ==========================================
+    window.setLedgerEntryType = function(type) {
+      ledgerEntryType = type;
+      const plusBtn = document.getElementById('ledTypePlus');
+      const minusBtn = document.getElementById('ledTypeMinus');
+      if (type === 'plus') {
+        plusBtn.className = 'px-2.5 py-1 bg-teal-600 text-white';
+        minusBtn.className = 'px-2.5 py-1 bg-slate-50 dark:bg-slate-800 text-slate-600 dark:text-slate-300';
+      } else {
+        minusBtn.className = 'px-2.5 py-1 bg-rose-600 text-white';
+        plusBtn.className = 'px-2.5 py-1 bg-slate-50 dark:bg-slate-800 text-slate-600 dark:text-slate-300';
+      }
+    };
 
-      if (historyRecords.length === 0) {
-        container.innerHTML = `
-          <div class="h-full flex flex-col items-center justify-center text-slate-400 py-12 text-center">
-            <i data-lucide="cloud-off" class="w-10 h-10 mb-2 stroke-1"></i>
-            <p class="text-sm font-semibold">কোনো সংরক্ষিত হিস্ট্রি নেই</p>
-            <p class="text-xs">হিসাব তৈরি করে "তারিখসহ হিস্ট্রি সেভ করুন" চাপুন।</p>
+    function getLedgerTotals() {
+      let income = 0;
+      let expense = 0;
+      ledgerEntries.forEach(item => {
+        const amt = Number(item.amount || 0);
+        if ((item.type || 'plus') === 'plus') income += amt;
+        else expense += amt;
+      });
+      return { income, expense, net: income - expense };
+    }
+
+    function renderLedger() {
+      const container = document.getElementById('ledgerEntriesList');
+      const { income, expense, net } = getLedgerTotals();
+
+      // Update loaded history badge & button
+      if (loadedLedgerRecordId) {
+        document.getElementById('ledgerEditingBadge').classList.remove('hidden');
+        document.getElementById('updateExistingLedgerBtn').classList.remove('hidden');
+      } else {
+        document.getElementById('ledgerEditingBadge').classList.add('hidden');
+        document.getElementById('updateExistingLedgerBtn').classList.add('hidden');
+      }
+
+      if (ledgerEntries.length === 0) {
+        container.innerHTML = `<div class="py-6 text-center text-slate-400 text-xs">খাতায় এখনো কোনো হিসাব লেখা হয়নি।</div>`;
+      } else {
+        container.innerHTML = ledgerEntries.map((item, idx) => {
+          const isPlus = (item.type || 'plus') === 'plus';
+          return `
+            <div class="flex items-center justify-between p-2.5 rounded-xl bg-slate-50 dark:bg-slate-900/70 border border-slate-100 dark:border-slate-700/60 text-xs">
+              <div class="flex items-center space-x-2 min-w-0 pr-2">
+                <span class="w-5 h-5 rounded-full shrink-0 ${isPlus ? 'bg-teal-100 text-teal-700' : 'bg-rose-100 text-rose-700'} font-bold text-[10px] flex items-center justify-center">${idx + 1}</span>
+                <span class="font-semibold text-slate-800 dark:text-slate-100 truncate">${escapeHtml(item.desc)}</span>
+              </div>
+              <div class="flex items-center space-x-1.5 shrink-0">
+                <span class="font-mono font-bold ${isPlus ? 'text-teal-700 dark:text-teal-400' : 'text-rose-600 dark:text-rose-400'} mr-1">${isPlus ? '+' : '−'} ৳ ${formatMoney(item.amount)}</span>
+                <button onclick="editLedgerEntry('${item.id}')" class="text-slate-400 hover:text-indigo-600 p-1" title="এডিট করুন">
+                  <i data-lucide="pencil" class="w-3.5 h-3.5"></i>
+                </button>
+                <button onclick="removeLedgerEntry('${item.id}')" class="text-slate-400 hover:text-rose-600 p-1" title="মুছুন">
+                  <i data-lucide="trash-2" class="w-3.5 h-3.5"></i>
+                </button>
+              </div>
+            </div>
+          `;
+        }).join('');
+      }
+      document.getElementById('ledgerIncomeTotal').innerText = formatMoney(income);
+      document.getElementById('ledgerExpenseTotal').innerText = formatMoney(expense);
+      document.getElementById('ledgerTotalDisplay').innerText = formatMoney(net);
+      if (window.lucide) lucide.createIcons();
+    }
+
+    window.saveLedgerEntryForm = function(e) {
+      e.preventDefault();
+      const editId = document.getElementById('editingLedgerEntryId').value;
+      const desc = document.getElementById('ledgerItemDesc').value.trim();
+      const amount = parseFloat(document.getElementById('ledgerItemAmt').value) || 0;
+      if (!desc || amount <= 0) return;
+
+      if (editId) {
+        const idx = ledgerEntries.findIndex(x => x.id === editId);
+        if (idx !== -1) {
+          ledgerEntries[idx] = { ...ledgerEntries[idx], desc, amount, type: ledgerEntryType };
+          window.showToast('এন্ট্রি আপডেট হয়েছে');
+        }
+        cancelLedgerEntryEdit();
+      } else {
+        ledgerEntries.push({ id: 'led_' + Date.now(), desc, amount, type: ledgerEntryType });
+        document.getElementById('ledgerItemDesc').value = '';
+        document.getElementById('ledgerItemAmt').value = '';
+        document.getElementById('ledgerItemDesc').focus();
+      }
+      renderLedger();
+    };
+
+    window.editLedgerEntry = function(id) {
+      const target = ledgerEntries.find(x => x.id === id);
+      if (!target) return;
+      document.getElementById('editingLedgerEntryId').value = target.id;
+      document.getElementById('ledgerItemDesc').value = target.desc;
+      document.getElementById('ledgerItemAmt').value = target.amount;
+      setLedgerEntryType(target.type || 'plus');
+
+      document.getElementById('ledgerFormHeading').innerHTML = `<i data-lucide="pencil" class="w-4 h-4 text-amber-500"></i><span>এন্ট্রি সংশোধন করুন</span>`;
+      document.getElementById('ledgerEntrySubmitBtn').innerHTML = `<i data-lucide="check" class="w-4 h-4"></i>`;
+      document.getElementById('ledgerCancelEditRow').classList.remove('hidden');
+      document.getElementById('ledgerItemDesc').focus();
+      if (window.lucide) lucide.createIcons();
+    };
+
+    window.cancelLedgerEntryEdit = function() {
+      document.getElementById('editingLedgerEntryId').value = '';
+      document.getElementById('ledgerItemDesc').value = '';
+      document.getElementById('ledgerItemAmt').value = '';
+      document.getElementById('ledgerFormHeading').innerHTML = `<i data-lucide="plus-circle" class="w-4 h-4 text-teal-600"></i><span>নতুন এন্ট্রি লিখুন</span>`;
+      document.getElementById('ledgerEntrySubmitBtn').innerHTML = `<i data-lucide="plus" class="w-4 h-4"></i>`;
+      document.getElementById('ledgerCancelEditRow').classList.add('hidden');
+      if (window.lucide) lucide.createIcons();
+    };
+
+    window.removeLedgerEntry = function(id) {
+      if (document.getElementById('editingLedgerEntryId').value === id) cancelLedgerEntryEdit();
+      ledgerEntries = ledgerEntries.filter(i => i.id !== id);
+      renderLedger();
+    };
+
+    window.clearCurrentLedger = function() {
+      ledgerEntries = [];
+      loadedLedgerRecordId = null;
+      document.getElementById('ledgerTitleInput').value = '';
+      cancelLedgerEntryEdit();
+      renderLedger();
+      window.showToast('নতুন খাতা খোলা হয়েছে');
+    };
+
+    window.saveLedgerToCloud = function(overwrite = false) {
+      if (ledgerEntries.length === 0) {
+        window.showToast('খাতায় অন্তত একটি হিসাব যোগ করুন');
+        return;
+      }
+      const title = document.getElementById('ledgerTitleInput').value.trim() || 'সাধারণ রাফ খাতা';
+      const now = new Date();
+      const { net } = getLedgerTotals();
+
+      const payload = {
+        id: overwrite && loadedLedgerRecordId ? loadedLedgerRecordId : 'lh_' + Date.now(),
+        title,
+        dateFormatted: now.toLocaleDateString('bn-BD', { year: 'numeric', month: 'long', day: 'numeric' }),
+        timeFormatted: now.toLocaleTimeString('bn-BD', { hour: '2-digit', minute: '2-digit' }),
+        total: net,
+        entries: JSON.parse(JSON.stringify(ledgerEntries))
+      };
+
+      if (overwrite && loadedLedgerRecordId) {
+        const idx = ledgerHistory.findIndex(x => x.id === loadedLedgerRecordId);
+        if (idx !== -1) ledgerHistory[idx] = payload;
+        else ledgerHistory.unshift(payload);
+        window.showToast('আগের খাতার রেকর্ড আপডেট হয়েছে!');
+      } else {
+        ledgerHistory.unshift(payload);
+        loadedLedgerRecordId = payload.id;
+        window.showToast('রাফ খাতা ক্লাউডে সেভ হয়েছে!');
+      }
+
+      syncCloud();
+      renderLedger();
+    };
+
+    window.copyLedgerSummaryText = function() {
+      if (ledgerEntries.length === 0) {
+        window.showToast('কপি করার মতো কোনো এন্ট্রি নেই');
+        return;
+      }
+      const title = document.getElementById('ledgerTitleInput').value.trim() || 'রাফ খাতার হিসাব';
+      const { income, expense, net } = getLedgerTotals();
+      let text = `📒 *${title}*\n`;
+      text += `📅 ${new Date().toLocaleDateString('bn-BD')}\n------------------\n`;
+      ledgerEntries.forEach((e, i) => {
+        const sign = (e.type || 'plus') === 'plus' ? '+' : '−';
+        text += `${i + 1}. ${e.desc}: ${sign}৳${formatMoney(e.amount)}\n`;
+      });
+      text += `------------------\nমোট জমা: ৳${formatMoney(income)} | খরচ: ৳${formatMoney(expense)}\n*নিট ব্যালেন্স: ৳${formatMoney(net)}*`;
+      navigator.clipboard.writeText(text);
+      window.showToast('খাতার হিসাব টেক্সট কপি হয়েছে!');
+    };
+
+    window.exportLedgerVoucherPNG = async function() {
+      if (ledgerEntries.length === 0) {
+        window.showToast('আগে খাতায় কিছু হিসাব লিখুন');
+        return;
+      }
+      window.showToast('রাফ খাতার ছবি তৈরি হচ্ছে...');
+      const now = new Date();
+      const title = document.getElementById('ledgerTitleInput').value.trim() || 'রাফ খাতার হিসাব';
+      const { income, expense, net } = getLedgerTotals();
+
+      document.getElementById('ledgerVoucherDate').innerText = now.toLocaleDateString('bn-BD', { year: 'numeric', month: 'long', day: 'numeric' });
+      document.getElementById('ledgerVoucherTitle').innerText = title;
+      document.getElementById('ledgerVoucherNet').innerText = `৳ ${formatMoney(net)}`;
+      document.getElementById('ledgerVoucherInc').innerText = `৳ ${formatMoney(income)}`;
+      document.getElementById('ledgerVoucherExp').innerText = `৳ ${formatMoney(expense)}`;
+      document.getElementById('ledgerVoucherFinal').innerText = `৳ ${formatMoney(net)}`;
+
+      document.getElementById('ledgerVoucherItems').innerHTML = ledgerEntries.map((item, idx) => {
+        const isPlus = (item.type || 'plus') === 'plus';
+        return `
+          <div class="flex justify-between py-1 border-b border-slate-200/60 last:border-0 text-xs">
+            <span>${idx + 1}. ${escapeHtml(item.desc)}</span>
+            <span class="font-mono font-bold ${isPlus ? 'text-teal-700' : 'text-rose-600'}">${isPlus ? '+' : '−'} ৳${formatMoney(item.amount)}</span>
           </div>
         `;
-      } else {
-        container.innerHTML = historyRecords.map(snap => {
-          return `
-            <div class="p-3.5 rounded-2xl bg-slate-50 border border-slate-200/80 hover:border-indigo-200 transition-all">
-              <div class="flex items-center justify-between mb-2">
-                <div>
-                  <span class="text-xs font-bold text-slate-900">${snap.dateFormatted}</span>
-                  <span class="text-[10px] text-slate-400 ml-1.5 font-mono">(${snap.timeFormatted})</span>
-                </div>
-                <div class="flex items-center space-x-1">
-                  <button onclick="window.viewSnapshotDetail('${snap.id}')" class="px-2.5 py-1 text-xs font-semibold bg-indigo-50 hover:bg-indigo-100 text-indigo-700 rounded-lg transition-colors">
-                    বিস্তারিত
-                  </button>
-                  <!-- Password requested only on deleting saved cloud history -->
-                  <button onclick="window.requestPasswordAndExecute(() => window.deleteSnapshot('${snap.id}'))" class="p-1 text-slate-400 hover:text-rose-600 rounded-lg transition-colors">
-                    <i data-lucide="trash-2" class="w-3.5 h-3.5"></i>
-                  </button>
-                </div>
-              </div>
+      }).join('');
 
-              <div class="grid grid-cols-3 gap-1 pt-2 border-t border-slate-200/60 text-center">
-                <div>
-                  <div class="text-[10px] text-slate-500">জমা</div>
-                  <div class="text-xs font-bold font-mono text-emerald-600">৳${formatMoney(snap.totalBalance)}</div>
-                </div>
-                <div>
-                  <div class="text-[10px] text-slate-500">পাওনা</div>
-                  <div class="text-xs font-bold font-mono text-amber-600">৳${formatMoney(snap.totalReceivable)}</div>
-                </div>
-                <div>
-                  <div class="text-[10px] text-slate-500">সর্বমোট</div>
-                  <div class="text-xs font-bold font-mono text-indigo-600">৳${formatMoney(snap.netWorth)}</div>
-                </div>
+      const target = document.getElementById('cleanLedgerVoucher');
+      await (document.fonts ? document.fonts.ready : Promise.resolve());
+      html2canvas(target, { scale: 2.5, backgroundColor: '#ffffff' }).then(canvas => {
+        const link = document.createElement('a');
+        link.download = `Khata_Slip_${Date.now()}.png`;
+        link.href = canvas.toDataURL('image/png', 1.0);
+        link.click();
+        window.showToast('রাফ খাতার ছবি ডাউনলোড হয়েছে!');
+      });
+    };
+
+    // ==========================================
+    // TAB 3: TOUR & GROUP SPLIT BILL (EDITABLE + MEMBER SYNC)
+    // ==========================================
+    window.setTourPayerMode = function(mode) {
+      tourPayerMode = mode;
+      const singleBtn = document.getElementById('payerModeSingleBtn');
+      const multiBtn = document.getElementById('payerModeMultiBtn');
+      if (mode === 'single') {
+        singleBtn.className = 'px-2.5 py-1 bg-violet-600 text-white';
+        multiBtn.className = 'px-2.5 py-1 bg-white dark:bg-slate-800 text-slate-600 dark:text-slate-300';
+        document.getElementById('singlePayerContainer').classList.remove('hidden');
+        document.getElementById('multiPayerContainer').classList.add('hidden');
+      } else {
+        multiBtn.className = 'px-2.5 py-1 bg-violet-600 text-white';
+        singleBtn.className = 'px-2.5 py-1 bg-white dark:bg-slate-800 text-slate-600 dark:text-slate-300';
+        document.getElementById('multiPayerContainer').classList.remove('hidden');
+        document.getElementById('singlePayerContainer').classList.add('hidden');
+      }
+      updateTourFormLiveIndicators();
+    };
+
+    window.setTourSplitMode = function(mode) {
+      tourSplitMode = mode;
+      const eqBtn = document.getElementById('splitModeEqualBtn');
+      const custBtn = document.getElementById('splitModeCustomBtn');
+      if (mode === 'equal') {
+        eqBtn.className = 'px-2.5 py-1 bg-violet-600 text-white';
+        custBtn.className = 'px-2.5 py-1 bg-white dark:bg-slate-800 text-slate-600 dark:text-slate-300';
+        document.getElementById('equalSplitContainer').classList.remove('hidden');
+        document.getElementById('customSplitContainer').classList.add('hidden');
+      } else {
+        custBtn.className = 'px-2.5 py-1 bg-violet-600 text-white';
+        eqBtn.className = 'px-2.5 py-1 bg-white dark:bg-slate-800 text-slate-600 dark:text-slate-300';
+        document.getElementById('customSplitContainer').classList.remove('hidden');
+        document.getElementById('equalSplitContainer').classList.add('hidden');
+      }
+      updateTourFormLiveIndicators();
+    };
+
+    window.updateTourFormLiveIndicators = function() {
+      const targetAmt = parseFloat(document.getElementById('tourExpAmount').value) || 0;
+
+      if (tourPayerMode === 'multiple') {
+        let sumPaid = 0;
+        document.querySelectorAll('.multi-payer-input').forEach(inp => sumPaid += parseFloat(inp.value) || 0);
+        const statusEl = document.getElementById('multiPayerSumStatus');
+        const diff = targetAmt - sumPaid;
+        statusEl.innerText = `৳${formatMoney(sumPaid)} / ৳${formatMoney(targetAmt)} ${diff === 0 && targetAmt > 0 ? '✓' : `(বাকি: ৳${formatMoney(diff)})`}`;
+      }
+
+      if (tourSplitMode === 'custom') {
+        let sumSplit = 0;
+        document.querySelectorAll('.custom-split-input').forEach(inp => sumSplit += parseFloat(inp.value) || 0);
+        const statusEl = document.getElementById('customSplitSumStatus');
+        const diff = targetAmt - sumSplit;
+        statusEl.innerText = `৳${formatMoney(sumSplit)} / ৳${formatMoney(targetAmt)} ${diff === 0 && targetAmt > 0 ? '✓' : `(বাকি: ৳${formatMoney(diff)})`}`;
+      }
+    };
+
+    function calculateTourSettlement() {
+      const stats = {};
+      tourData.members.forEach(m => {
+        stats[m] = { name: m, share: 0, paid: 0, net: 0, breakdown: [] };
+      });
+
+      let totalExpense = 0;
+      tourData.expenses.forEach(exp => {
+        const amt = Number(exp.amount || 0);
+        totalExpense += amt;
+
+        if (exp.payers && typeof exp.payers === 'object') {
+          Object.entries(exp.payers).forEach(([person, pAmt]) => {
+            if (stats[person]) stats[person].paid += Number(pAmt || 0);
+          });
+        } else if (exp.paidBy && stats[exp.paidBy]) {
+          stats[exp.paidBy].paid += amt;
+        }
+
+        if (exp.shares && typeof exp.shares === 'object') {
+          const validEntries = Object.entries(exp.shares).filter(([p, v]) => stats[p] && Number(v) > 0);
+          if (exp.splitType === 'equal' && validEntries.length > 0) {
+            const perHead = amt / validEntries.length;
+            validEntries.forEach(([person]) => {
+              stats[person].share += perHead;
+              stats[person].breakdown.push({ title: exp.title, amount: Math.round(perHead * 100) / 100 });
+            });
+          } else {
+            validEntries.forEach(([person, sAmt]) => {
+              const val = Number(sAmt || 0);
+              stats[person].share += val;
+              stats[person].breakdown.push({ title: exp.title, amount: Math.round(val * 100) / 100 });
+            });
+          }
+        } else {
+          const splitters = (exp.splitBetween && exp.splitBetween.length > 0 ? exp.splitBetween : tourData.members).filter(p => stats[p]);
+          const perHead = splitters.length > 0 ? amt / splitters.length : 0;
+          splitters.forEach(person => {
+            if (stats[person] && perHead > 0) {
+              stats[person].share += perHead;
+              stats[person].breakdown.push({ title: exp.title, amount: Math.round(perHead * 100) / 100 });
+            }
+          });
+        }
+      });
+
+      const debtors = [];
+      const creditors = [];
+
+      Object.values(stats).forEach(s => {
+        s.share = Math.round(s.share * 100) / 100;
+        s.paid = Math.round(s.paid * 100) / 100;
+        s.net = Math.round((s.paid - s.share) * 100) / 100;
+
+        if (s.net < -0.5) debtors.push({ name: s.name, amount: Math.abs(s.net) });
+        if (s.net > 0.5) creditors.push({ name: s.name, amount: s.net });
+      });
+
+      const transactions = [];
+      let i = 0, j = 0;
+      while (i < debtors.length && j < creditors.length) {
+        const payAmt = Math.min(debtors[i].amount, creditors[j].amount);
+        if (payAmt > 0.5) {
+          transactions.push({
+            from: debtors[i].name,
+            to: creditors[j].name,
+            amount: Math.round(payAmt * 100) / 100
+          });
+        }
+        debtors[i].amount -= payAmt;
+        creditors[j].amount -= payAmt;
+        if (debtors[i].amount < 0.5) i++;
+        if (creditors[j].amount < 0.5) j++;
+      }
+
+      return { totalExpense, stats: Object.values(stats), transactions };
+    }
+
+    function formatPayersLabel(exp) {
+      if (exp.payers && typeof exp.payers === 'object') {
+        const entries = Object.entries(exp.payers).filter(([, v]) => v > 0);
+        if (entries.length === 1) return `${entries[0][0]} দিছে`;
+        return entries.map(([k, v]) => `${k} (৳${formatMoney(v)})`).join(', ');
+      }
+      return `${exp.paidBy || ''} দিছে`;
+    }
+
+    function renderTour() {
+      const { totalExpense, stats, transactions } = calculateTourSettlement();
+      document.getElementById('tourTotalExpense').innerText = formatMoney(totalExpense);
+      document.getElementById('tourMemberCount').innerText = tourData.members.length;
+
+      if (loadedTourRecordId) {
+        document.getElementById('tourEditingBadge').classList.remove('hidden');
+        document.getElementById('updateExistingTourBtn').classList.remove('hidden');
+      } else {
+        document.getElementById('tourEditingBadge').classList.add('hidden');
+        document.getElementById('updateExistingTourBtn').classList.add('hidden');
+      }
+
+      // Render Member Chips
+      const chipsEl = document.getElementById('tourMembersChips');
+      chipsEl.innerHTML = tourData.members.map(m => `
+        <span class="inline-flex items-center space-x-1 px-2.5 py-1 rounded-full bg-violet-50 dark:bg-violet-950/70 border border-violet-200 dark:border-violet-800 text-violet-800 dark:text-violet-300 text-xs font-semibold">
+          <span>${escapeHtml(m)}</span>
+          <button type="button" onclick="removeTourMember('${escapeHtml(m)}')" class="text-violet-400 hover:text-rose-600 ml-1">×</button>
+        </span>
+      `).join('');
+
+      // Populate Single Payer Dropdown & Multi-Payer Inputs
+      const paidBySelect = document.getElementById('tourExpPaidBy');
+      const currentVal = paidBySelect.value;
+      paidBySelect.innerHTML = `<option value="">সদস্য নির্বাচন করুন</option>` + 
+        tourData.members.map(m => `<option value="${escapeHtml(m)}" ${m === currentVal ? 'selected' : ''}>${escapeHtml(m)}</option>`).join('');
+
+      document.getElementById('multiPayerInputsList').innerHTML = tourData.members.map(m => `
+        <div class="flex items-center justify-between bg-white dark:bg-slate-800 px-2.5 py-1.5 rounded-xl border border-slate-200 dark:border-slate-700 text-xs">
+          <span class="font-semibold truncate pr-1 dark:text-slate-200">${escapeHtml(m)}</span>
+          <input type="number" step="any" min="0" data-member="${escapeHtml(m)}" oninput="updateTourFormLiveIndicators()" placeholder="0" class="multi-payer-input w-16 text-right font-mono font-bold text-violet-700 dark:text-violet-400 bg-slate-50 dark:bg-slate-900 rounded-lg px-1.5 py-0.5 focus:outline-none">
+        </div>
+      `).join('');
+
+      // Populate Equal Split Checkboxes & Custom Split Inputs
+      document.getElementById('tourSplitCheckboxes').innerHTML = tourData.members.map(m => `
+        <label class="inline-flex items-center space-x-1.5 px-2.5 py-1 rounded-xl bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-xs font-medium text-slate-700 dark:text-slate-200 cursor-pointer select-none">
+          <input type="checkbox" value="${escapeHtml(m)}" checked class="tour-split-cb accent-violet-600 rounded">
+          <span>${escapeHtml(m)}</span>
+        </label>
+      `).join('');
+
+      document.getElementById('customSplitInputsList').innerHTML = tourData.members.map(m => `
+        <div class="flex items-center justify-between bg-white dark:bg-slate-800 px-2.5 py-1.5 rounded-xl border border-slate-200 dark:border-slate-700 text-xs">
+          <span class="font-semibold truncate pr-1 dark:text-slate-200">${escapeHtml(m)}</span>
+          <input type="number" step="any" min="0" data-member="${escapeHtml(m)}" oninput="updateTourFormLiveIndicators()" placeholder="0" class="custom-split-input w-16 text-right font-mono font-bold text-violet-700 dark:text-violet-400 bg-slate-50 dark:bg-slate-900 rounded-lg px-1.5 py-0.5 focus:outline-none">
+        </div>
+      `).join('');
+
+      // Render Expense List WITH EDIT BUTTON
+      const expListEl = document.getElementById('tourExpenseList');
+      if (tourData.expenses.length === 0) {
+        expListEl.innerHTML = `<div class="py-3 text-center text-slate-400 text-xs">কোনো খরচ যোগ করা হয়নি।</div>`;
+      } else {
+        expListEl.innerHTML = tourData.expenses.map(exp => {
+          const activeMembers = exp.shares 
+            ? Object.entries(exp.shares).filter(([p, v]) => tourData.members.includes(p) && v > 0).length 
+            : (exp.splitBetween?.filter(p => tourData.members.includes(p)).length || 0);
+          return `
+            <div class="flex items-center justify-between p-2.5 rounded-xl bg-slate-50 dark:bg-slate-900/70 border border-slate-100 dark:border-slate-700/60 text-xs">
+              <div class="pr-2 min-w-0">
+                <p class="font-bold text-slate-800 dark:text-slate-100 truncate">${escapeHtml(exp.title)}</p>
+                <p class="text-[11px] text-slate-500 dark:text-slate-400 truncate">দিছে: <span class="font-semibold text-violet-700 dark:text-violet-400">${escapeHtml(formatPayersLabel(exp))}</span> • ভাগ: ${activeMembers} জন</p>
+              </div>
+              <div class="flex items-center space-x-1.5 shrink-0">
+                <span class="font-mono font-bold text-slate-900 dark:text-white mr-1">৳ ${formatMoney(exp.amount)}</span>
+                <button onclick="editTourExpense('${exp.id}')" class="text-slate-400 hover:text-indigo-600 p-1" title="খরচ এডিট করুন">
+                  <i data-lucide="pencil" class="w-3.5 h-3.5"></i>
+                </button>
+                <button onclick="removeTourExpense('${exp.id}')" class="text-slate-400 hover:text-rose-600 p-1" title="মুছুন">
+                  <i data-lucide="trash-2" class="w-3.5 h-3.5"></i>
+                </button>
               </div>
             </div>
           `;
         }).join('');
       }
 
+      // Render Settlement Table WITH Itemized Share Breakdown
+      const tbody = document.getElementById('tourSettlementTableBody');
+      if (stats.length === 0) {
+        tbody.innerHTML = `<tr><td colspan="4" class="py-4 text-center text-slate-400">সদস্য ও খরচ যোগ করলে হিসাব দেখাবে</td></tr>`;
+      } else {
+        tbody.innerHTML = stats.map(s => {
+          let statusBadge = `<span class="text-slate-400 font-mono">০ (সমান)</span>`;
+          if (s.net > 0.5) statusBadge = `<span class="text-emerald-600 dark:text-emerald-400 font-bold font-mono">+৳${formatMoney(s.net)} পাবে</span>`;
+          if (s.net < -0.5) statusBadge = `<span class="text-rose-600 dark:text-rose-400 font-bold font-mono">-৳${formatMoney(Math.abs(s.net))} দিবে</span>`;
+
+          const breakdownHtml = s.breakdown.length > 0
+            ? `<div class="text-[10px] text-slate-500 dark:text-slate-400 font-normal leading-tight mt-0.5">${s.breakdown.map(b => `${escapeHtml(b.title)}: ৳${formatMoney(b.amount)}`).join(' + ')}</div>`
+            : '';
+
+          return `
+            <tr class="align-top">
+              <td class="py-2.5 pr-2">
+                <div class="font-bold text-slate-800 dark:text-slate-100">${escapeHtml(s.name)}</div>
+                ${breakdownHtml}
+              </td>
+              <td class="py-2.5 text-right font-mono text-slate-600 dark:text-slate-300 whitespace-nowrap">৳${formatMoney(s.share)}</td>
+              <td class="py-2.5 text-right font-mono text-slate-800 dark:text-slate-200 font-semibold whitespace-nowrap">৳${formatMoney(s.paid)}</td>
+              <td class="py-2.5 text-right whitespace-nowrap">${statusBadge}</td>
+            </tr>
+          `;
+        }).join('');
+      }
+
+      // Render Transactions Guide
+      const txListEl = document.getElementById('tourTransactionsList');
+      if (transactions.length === 0) {
+        txListEl.innerHTML = `<span class="text-slate-400 italic">কোনো লেনদেন বাকি নেই।</span>`;
+      } else {
+        txListEl.innerHTML = transactions.map(t => `
+          <div class="flex items-center justify-between py-1 border-b border-slate-200/50 dark:border-slate-700/50 last:border-0">
+            <span><strong class="text-rose-600 dark:text-rose-400">${escapeHtml(t.from)}</strong> → <strong class="text-emerald-700 dark:text-emerald-400">${escapeHtml(t.to)}</strong>-কে দিবে</span>
+            <span class="font-mono font-bold text-slate-900 dark:text-white">৳ ${formatMoney(t.amount)}</span>
+          </div>
+        `).join('');
+      }
+
       if (window.lucide) lucide.createIcons();
+    }
+
+    window.addTourMember = function(e) {
+      e.preventDefault();
+      const raw = document.getElementById('tourNewMemberInput').value.trim();
+      if (!raw) return;
+      raw.split(',').map(s => s.trim()).filter(Boolean).forEach(name => {
+        if (!tourData.members.includes(name)) {
+          tourData.members.push(name);
+        }
+      });
+      document.getElementById('tourNewMemberInput').value = '';
+      renderTour();
+    };
+
+    window.removeTourMember = function(name) {
+      tourData.members = tourData.members.filter(m => m !== name);
+      renderTour();
+      window.showToast(`${name}-কে বাদ দিয়ে হিসাব রিক্যালকুলেট করা হয়েছে`);
+    };
+
+    window.saveTourExpenseForm = function(e) {
+      e.preventDefault();
+      if (tourData.members.length === 0) {
+        window.showToast('আগে সদস্যদের নাম যোগ করুন');
+        return;
+      }
+      const editId = document.getElementById('editingTourExpenseId').value;
+      const title = document.getElementById('tourExpTitle').value.trim();
+      const amount = parseFloat(document.getElementById('tourExpAmount').value) || 0;
+
+      if (!title || amount <= 0) {
+        window.showToast('খরচের খাত ও সঠিক টাকা দিন');
+        return;
+      }
+
+      const payers = {};
+      if (tourPayerMode === 'single') {
+        const paidBy = document.getElementById('tourExpPaidBy').value;
+        if (!paidBy) {
+          window.showToast('কে পেমেন্ট করেছে তা নির্বাচন করুন');
+          return;
+        }
+        payers[paidBy] = amount;
+      } else {
+        let sumPaid = 0;
+        document.querySelectorAll('.multi-payer-input').forEach(inp => {
+          const val = parseFloat(inp.value) || 0;
+          if (val > 0) {
+            payers[inp.dataset.member] = val;
+            sumPaid += val;
+          }
+        });
+        if (Math.abs(sumPaid - amount) > 0.5) {
+          window.showToast(`জমা দেওয়া টাকা (৳${formatMoney(sumPaid)}) মোট খরচের (৳${formatMoney(amount)}) সমান হতে হবে`);
+          return;
+        }
+      }
+
+      const shares = {};
+      if (tourSplitMode === 'equal') {
+        const splitBetween = Array.from(document.querySelectorAll('.tour-split-cb:checked')).map(cb => cb.value);
+        if (splitBetween.length === 0) {
+          window.showToast('কমপক্ষে ১ জন সদস্য সিলেক্ট করুন');
+          return;
+        }
+        const perHead = amount / splitBetween.length;
+        splitBetween.forEach(m => shares[m] = perHead);
+      } else {
+        let sumSplit = 0;
+        document.querySelectorAll('.custom-split-input').forEach(inp => {
+          const val = parseFloat(inp.value) || 0;
+          if (val > 0) {
+            shares[inp.dataset.member] = val;
+            sumSplit += val;
+          }
+        });
+        if (Math.abs(sumSplit - amount) > 0.5) {
+          window.showToast(`ভাগের যোগফল (৳${formatMoney(sumSplit)}) মোট খরচের (৳${formatMoney(amount)}) সমান হতে হবে`);
+          return;
+        }
+      }
+
+      const expObj = {
+        id: editId || 'texp_' + Date.now(),
+        title,
+        amount,
+        payers,
+        shares,
+        splitType: tourSplitMode
+      };
+
+      if (editId) {
+        const idx = tourData.expenses.findIndex(x => x.id === editId);
+        if (idx !== -1) tourData.expenses[idx] = expObj;
+        cancelTourExpenseEdit();
+        window.showToast('খরচের তথ্য আপডেট হয়েছে');
+      } else {
+        tourData.expenses.push(expObj);
+        document.getElementById('tourExpTitle').value = '';
+        document.getElementById('tourExpAmount').value = '';
+        window.showToast('খরচ যোগ হয়েছে');
+      }
+
+      renderTour();
+    };
+
+    window.editTourExpense = function(id) {
+      const exp = tourData.expenses.find(x => x.id === id);
+      if (!exp) return;
+
+      document.getElementById('editingTourExpenseId').value = exp.id;
+      document.getElementById('tourExpTitle').value = exp.title;
+      document.getElementById('tourExpAmount').value = exp.amount;
+
+      // Populate Payer Mode
+      const payerEntries = exp.payers ? Object.entries(exp.payers).filter(([, v]) => v > 0) : (exp.paidBy ? [[exp.paidBy, exp.amount]] : []);
+      if (payerEntries.length <= 1) {
+        setTourPayerMode('single');
+        if (payerEntries[0]) document.getElementById('tourExpPaidBy').value = payerEntries[0][0];
+      } else {
+        setTourPayerMode('multiple');
+        document.querySelectorAll('.multi-payer-input').forEach(inp => {
+          inp.value = exp.payers[inp.dataset.member] || '';
+        });
+      }
+
+      // Populate Split Mode
+      const isCustom = exp.splitType === 'custom';
+      if (isCustom && exp.shares) {
+        setTourSplitMode('custom');
+        document.querySelectorAll('.custom-split-input').forEach(inp => {
+          inp.value = exp.shares[inp.dataset.member] || '';
+        });
+      } else {
+        setTourSplitMode('equal');
+        const activeSet = new Set(exp.shares ? Object.keys(exp.shares) : (exp.splitBetween || []));
+        document.querySelectorAll('.tour-split-cb').forEach(cb => {
+          cb.checked = activeSet.has(cb.value);
+        });
+      }
+
+      updateTourFormLiveIndicators();
+      document.getElementById('tourExpFormHeading').innerHTML = `<i data-lucide="pencil" class="w-4 h-4 text-amber-500"></i><span>খরচের তথ্য সংশোধন করুন</span>`;
+      document.getElementById('tourExpSubmitBtn').innerText = 'আপডেট সংরক্ষণ করুন';
+      document.getElementById('tourCancelEditBtn').classList.remove('hidden');
+      document.getElementById('tourExpenseFormCard').scrollIntoView({ behavior: 'smooth', block: 'center' });
+      if (window.lucide) lucide.createIcons();
+    };
+
+    window.cancelTourExpenseEdit = function() {
+      document.getElementById('editingTourExpenseId').value = '';
+      document.getElementById('tourExpTitle').value = '';
+      document.getElementById('tourExpAmount').value = '';
+      document.getElementById('tourExpFormHeading').innerHTML = `<i data-lucide="receipt" class="w-4 h-4 text-violet-600"></i><span>২. খরচের খাত, কে দিছে ও ভাগ নির্ধারণ</span>`;
+      document.getElementById('tourExpSubmitBtn').innerText = 'খরচ তালিকাভুক্ত করুন';
+      document.getElementById('tourCancelEditBtn').classList.add('hidden');
+      if (window.lucide) lucide.createIcons();
+    };
+
+    window.removeTourExpense = function(id) {
+      if (document.getElementById('editingTourExpenseId').value === id) cancelTourExpenseEdit();
+      tourData.expenses = tourData.expenses.filter(x => x.id !== id);
+      renderTour();
+    };
+
+    window.resetCurrentTour = function() {
+      tourData = { eventName: '', members: [], expenses: [] };
+      loadedTourRecordId = null;
+      document.getElementById('tourEventName').value = '';
+      cancelTourExpenseEdit();
+      renderTour();
+      window.showToast('নতুন ট্যুর ফর্ম প্রস্তুত');
+    };
+
+    window.saveTourToCloud = function(overwrite = false) {
+      if (tourData.expenses.length === 0) {
+        window.showToast('সেভ করার মতো কোনো খরচ নেই');
+        return;
+      }
+      const eventName = document.getElementById('tourEventName').value.trim() || 'গ্রুপ ট্যুর হিসাব';
+      const now = new Date();
+      const { totalExpense } = calculateTourSettlement();
+
+      const payload = {
+        id: overwrite && loadedTourRecordId ? loadedTourRecordId : 'th_' + Date.now(),
+        eventName,
+        dateFormatted: now.toLocaleDateString('bn-BD', { year: 'numeric', month: 'long', day: 'numeric' }),
+        timeFormatted: now.toLocaleTimeString('bn-BD', { hour: '2-digit', minute: '2-digit' }),
+        totalExpense,
+        tourData: JSON.parse(JSON.stringify({ ...tourData, eventName }))
+      };
+
+      if (overwrite && loadedTourRecordId) {
+        const idx = tourHistory.findIndex(x => x.id === loadedTourRecordId);
+        if (idx !== -1) tourHistory[idx] = payload;
+        else tourHistory.unshift(payload);
+        window.showToast('আগের ট্যুর রেকর্ড আপডেট হয়েছে!');
+      } else {
+        tourHistory.unshift(payload);
+        loadedTourRecordId = payload.id;
+        window.showToast('ট্যুরের হিসাব ক্লাউডে সেভ হয়েছে!');
+      }
+
+      syncCloud();
+      renderTour();
+    };
+
+    window.copyTourSummaryText = function() {
+      if (tourData.expenses.length === 0) {
+        window.showToast('কপি করার মতো কোনো খরচ নেই');
+        return;
+      }
+      const eventName = document.getElementById('tourEventName').value.trim() || 'ট্যুর ও গ্রুপ বিল';
+      const { totalExpense, stats, transactions } = calculateTourSettlement();
+
+      let txt = `🏕️ *${eventName}*\nমোট খরচ: ৳${formatMoney(totalExpense)}\n------------------\n`;
+      txt += `*খরচের তালিকা:*\n`;
+      tourData.expenses.forEach((e, idx) => {
+        txt += `${idx + 1}. ${e.title}: ৳${formatMoney(e.amount)} (${formatPayersLabel(e)})\n`;
+      });
+      txt += `\n*সদস্যদের হিসাব:*\n`;
+      stats.forEach(s => {
+        const res = s.net > 0.5 ? `+৳${formatMoney(s.net)} পাবে` : (s.net < -0.5 ? `-৳${formatMoney(Math.abs(s.net))} দিবে` : 'সমান');
+        const bText = s.breakdown.map(b => `${b.title} ৳${formatMoney(b.amount)}`).join(', ');
+        txt += `• *${s.name}*: ভাগ ৳${formatMoney(s.share)} [${bText}] | দিছে ৳${formatMoney(s.paid)} => *${res}*\n`;
+      });
+      if (transactions.length > 0) {
+        txt += `\n*কে কাকে দিবে:*\n`;
+        transactions.forEach(t => {
+          txt += `👉 ${t.from} → ${t.to}-কে ৳${formatMoney(t.amount)} দিবে\n`;
+        });
+      }
+      navigator.clipboard.writeText(txt);
+      window.showToast('ট্যুরের সম্পূর্ণ হিসাব কপি হয়েছে!');
+    };
+
+    window.exportTourVoucherPNG = async function() {
+      if (tourData.expenses.length === 0) {
+        window.showToast('আগে ট্যুরের খরচ যোগ করুন');
+        return;
+      }
+      window.showToast('ট্যুর রসিদ তৈরি হচ্ছে, অপেক্ষা করুন...');
+      const now = new Date();
+      const eventName = document.getElementById('tourEventName').value.trim() || 'ট্যুর ও গ্রুপ খরচ বিবরণী';
+      const { totalExpense, stats, transactions } = calculateTourSettlement();
+
+      document.getElementById('tourVoucherDate').innerText = now.toLocaleDateString('bn-BD', { year: 'numeric', month: 'long', day: 'numeric' });
+      document.getElementById('tourVoucherTitle').innerText = eventName;
+      document.getElementById('tourVoucherTotal').innerText = `৳ ${formatMoney(totalExpense)}`;
+
+      document.getElementById('tourVoucherExpenses').innerHTML = tourData.expenses.map(e => `
+        <div class="flex justify-between py-1 border-b border-slate-200/60">
+          <span>${escapeHtml(e.title)} <span class="text-[10px] text-slate-500">(${escapeHtml(formatPayersLabel(e))})</span></span>
+          <span class="font-mono font-bold">৳${formatMoney(e.amount)}</span>
+        </div>
+      `).join('');
+
+      document.getElementById('tourVoucherSettlementBody').innerHTML = stats.map(s => {
+        let res = '০';
+        if (s.net > 0.5) res = `+৳${formatMoney(s.net)} পাবে`;
+        if (s.net < -0.5) res = `-৳${formatMoney(Math.abs(s.net))} দিবে`;
+        const bHtml = s.breakdown.length > 0
+          ? `<div class="text-[9px] text-slate-500 font-normal leading-tight">${s.breakdown.map(b => `${escapeHtml(b.title)}: ৳${formatMoney(b.amount)}`).join(' + ')}</div>`
+          : '';
+        return `
+          <tr class="align-top">
+            <td class="py-1.5 pr-1">
+              <div class="font-bold text-slate-800">${escapeHtml(s.name)}</div>
+              ${bHtml}
+            </td>
+            <td class="py-1.5 text-right font-mono whitespace-nowrap">৳${formatMoney(s.share)}</td>
+            <td class="py-1.5 text-right font-mono whitespace-nowrap">৳${formatMoney(s.paid)}</td>
+            <td class="py-1.5 text-right font-bold font-mono whitespace-nowrap">${res}</td>
+          </tr>
+        `;
+      }).join('');
+
+      document.getElementById('tourVoucherTransactions').innerHTML = transactions.length > 0 
+        ? transactions.map(t => `<div>• ${escapeHtml(t.from)} → ${escapeHtml(t.to)}-কে <strong>৳${formatMoney(t.amount)}</strong> দিবে</div>`).join('')
+        : '<div>সবাই সমান পরিশোধ করেছে।</div>';
+
+      const target = document.getElementById('cleanTourVoucher');
+      await (document.fonts ? document.fonts.ready : Promise.resolve());
+      html2canvas(target, { scale: 2.5, backgroundColor: '#ffffff' }).then(canvas => {
+        const link = document.createElement('a');
+        link.download = `Tour_Bill_${Date.now()}.png`;
+        link.href = canvas.toDataURL('image/png', 1.0);
+        link.click();
+        window.showToast('ট্যুর বিল রসিদ ডাউনলোড হয়েছে!');
+      });
+    };
+
+    // ==========================================
+    // UNIFIED HISTORY MODAL (3 CATEGORIES)
+    // ==========================================
+    window.switchHistoryFilter = function(filter) {
+      activeHistoryFilter = filter;
+      document.querySelectorAll('.hist-tab-btn').forEach(b => {
+        b.classList.remove('bg-white', 'dark:bg-slate-900', 'text-indigo-600', 'dark:text-indigo-400', 'font-bold', 'shadow-2xs');
+        b.classList.add('text-slate-600', 'dark:text-slate-400', 'font-semibold');
+      });
+      const activeBtn = document.getElementById(`histTab-${filter}`);
+      activeBtn.classList.add('bg-white', 'dark:bg-slate-900', 'text-indigo-600', 'dark:text-indigo-400', 'font-bold', 'shadow-2xs');
+      activeBtn.classList.remove('text-slate-600', 'dark:text-slate-400', 'font-semibold');
+      renderHistoryList();
+    };
+
+    window.openHistoryModal = function() {
+      switchHistoryFilter(activeTab);
       document.getElementById('historyModal').classList.remove('hidden');
     };
+
+    function renderHistoryList() {
+      const container = document.getElementById('historyListContainer');
+
+      if (activeHistoryFilter === 'personal') {
+        if (historyRecords.length === 0) {
+          container.innerHTML = `<div class="py-12 text-center text-slate-400 text-xs">কোনো সংরক্ষিত মাসিক হিসাব নেই।</div>`;
+        } else {
+          container.innerHTML = historyRecords.map(snap => `
+            <div class="p-3.5 rounded-2xl bg-slate-50 dark:bg-slate-800/80 border border-slate-200/80 dark:border-slate-700">
+              <div class="flex items-center justify-between mb-2">
+                <div>
+                  <span class="text-xs font-bold text-slate-900 dark:text-white">${snap.dateFormatted}</span>
+                  <span class="text-[10px] text-slate-400 ml-1 font-mono">(${snap.timeFormatted})</span>
+                </div>
+                <div class="flex items-center space-x-1">
+                  <button onclick="window.viewSnapshotDetail('${snap.id}')" class="px-2.5 py-1 text-xs font-semibold bg-indigo-50 dark:bg-indigo-950 text-indigo-700 dark:text-indigo-300 rounded-lg">বিস্তারিত</button>
+                  <button onclick="window.requestPasswordAndExecute(() => window.deleteHistoryItem('personal', '${snap.id}'))" class="p-1 text-slate-400 hover:text-rose-600 rounded-lg">
+                    <i data-lucide="trash-2" class="w-3.5 h-3.5"></i>
+                  </button>
+                </div>
+              </div>
+              <div class="grid grid-cols-3 gap-1 pt-2 border-t border-slate-200/60 dark:border-slate-700 text-center">
+                <div><div class="text-[10px] text-slate-500">জমা</div><div class="text-xs font-bold font-mono text-emerald-600">৳${formatMoney(snap.totalBalance)}</div></div>
+                <div><div class="text-[10px] text-slate-500">পাওনা</div><div class="text-xs font-bold font-mono text-amber-600">৳${formatMoney(snap.totalReceivable)}</div></div>
+                <div><div class="text-[10px] text-slate-500">সর্বমোট</div><div class="text-xs font-bold font-mono text-indigo-600">৳${formatMoney(snap.netWorth)}</div></div>
+              </div>
+            </div>
+          `).join('');
+        }
+      } else if (activeHistoryFilter === 'ledger') {
+        if (ledgerHistory.length === 0) {
+          container.innerHTML = `<div class="py-12 text-center text-slate-400 text-xs">রাফ খাতার কোনো সংরক্ষিত হিসাব নেই।</div>`;
+        } else {
+          container.innerHTML = ledgerHistory.map(item => `
+            <div class="p-3.5 rounded-2xl bg-slate-50 dark:bg-slate-800/80 border border-slate-200/80 dark:border-slate-700 flex items-center justify-between">
+              <div>
+                <h4 class="text-xs font-bold text-slate-900 dark:text-white">${escapeHtml(item.title)}</h4>
+                <p class="text-[10px] text-slate-500">${item.dateFormatted} • নিট: <strong class="font-mono text-teal-700 dark:text-teal-400">৳${formatMoney(item.total)}</strong></p>
+              </div>
+              <div class="flex items-center space-x-1.5">
+                <button onclick="loadLedgerFromHistory('${item.id}')" class="px-2.5 py-1 text-xs font-semibold bg-teal-50 dark:bg-teal-950 text-teal-700 dark:text-teal-300 rounded-lg">লোড করুন</button>
+                <button onclick="window.requestPasswordAndExecute(() => window.deleteHistoryItem('ledger', '${item.id}'))" class="p-1 text-slate-400 hover:text-rose-600">
+                  <i data-lucide="trash-2" class="w-3.5 h-3.5"></i>
+                </button>
+              </div>
+            </div>
+          `).join('');
+        }
+      } else if (activeHistoryFilter === 'tour') {
+        if (tourHistory.length === 0) {
+          container.innerHTML = `<div class="py-12 text-center text-slate-400 text-xs">কোনো সংরক্ষিত ট্যুর হিসাব নেই।</div>`;
+        } else {
+          container.innerHTML = tourHistory.map(item => `
+            <div class="p-3.5 rounded-2xl bg-slate-50 dark:bg-slate-800/80 border border-slate-200/80 dark:border-slate-700 flex items-center justify-between">
+              <div>
+                <h4 class="text-xs font-bold text-slate-900 dark:text-white">${escapeHtml(item.eventName)}</h4>
+                <p class="text-[10px] text-slate-500">${item.dateFormatted} • মোট খরচ: <strong class="font-mono text-violet-700 dark:text-violet-400">৳${formatMoney(item.totalExpense)}</strong></p>
+              </div>
+              <div class="flex items-center space-x-1.5">
+                <button onclick="loadTourFromHistory('${item.id}')" class="px-2.5 py-1 text-xs font-semibold bg-violet-50 dark:bg-violet-950 text-violet-700 dark:text-violet-300 rounded-lg">লোড করুন</button>
+                <button onclick="window.requestPasswordAndExecute(() => window.deleteHistoryItem('tour', '${item.id}'))" class="p-1 text-slate-400 hover:text-rose-600">
+                  <i data-lucide="trash-2" class="w-3.5 h-3.5"></i>
+                </button>
+              </div>
+            </div>
+          `).join('');
+        }
+      }
+
+      if (window.lucide) lucide.createIcons();
+    }
 
     window.closeHistoryModal = function() {
       document.getElementById('historyModal').classList.add('hidden');
     };
 
-    window.deleteSnapshot = function(snapId) {
-      historyRecords = historyRecords.filter(s => s.id !== snapId);
+    window.deleteHistoryItem = function(type, id) {
+      if (type === 'personal') historyRecords = historyRecords.filter(s => s.id !== id);
+      if (type === 'ledger') {
+        ledgerHistory = ledgerHistory.filter(s => s.id !== id);
+        if (loadedLedgerRecordId === id) loadedLedgerRecordId = null;
+        renderLedger();
+      }
+      if (type === 'tour') {
+        tourHistory = tourHistory.filter(s => s.id !== id);
+        if (loadedTourRecordId === id) loadedTourRecordId = null;
+        renderTour();
+      }
       syncCloud();
-      window.openHistoryModal();
+      renderHistoryList();
       window.showToast('সংরক্ষিত রেকর্ডটি মুছে ফেলা হয়েছে');
+    };
+
+    window.loadLedgerFromHistory = function(id) {
+      const found = ledgerHistory.find(x => x.id === id);
+      if (!found) return;
+      loadedLedgerRecordId = found.id;
+      document.getElementById('ledgerTitleInput').value = found.title;
+      ledgerEntries = JSON.parse(JSON.stringify(found.entries));
+      cancelLedgerEntryEdit();
+      renderLedger();
+      closeHistoryModal();
+      switchTab('ledger');
+      window.showToast('রাফ খাতা লোড করা হয়েছে');
+    };
+
+    window.loadTourFromHistory = function(id) {
+      const found = tourHistory.find(x => x.id === id);
+      if (!found) return;
+      loadedTourRecordId = found.id;
+      tourData = JSON.parse(JSON.stringify(found.tourData));
+      document.getElementById('tourEventName').value = tourData.eventName || '';
+      cancelTourExpenseEdit();
+      renderTour();
+      closeHistoryModal();
+      switchTab('tour');
+      window.showToast('ট্যুরের হিসাব লোড করা হয়েছে');
     };
 
     window.viewSnapshotDetail = function(snapId) {
@@ -723,6 +2679,7 @@
         render();
         window.closeSnapshotDetailModal();
         window.closeHistoryModal();
+        switchTab('personal');
         window.showToast('এই সংরক্ষিত হিসাবটি স্ক্রিনে সক্রিয় করা হয়েছে');
       };
 
@@ -733,8 +2690,11 @@
       document.getElementById('snapshotDetailModal').classList.add('hidden');
     };
 
-    // Full Dashboard PNG Export
+    // ==========================================
+    // PNG EXPORTS (PERSONAL DASHBOARD & SLIP)
+    // ==========================================
     window.exportFullDashboardPNG = async function() {
+      switchTab('personal');
       window.showToast('সম্পূর্ণ শিট প্রস্তুত হচ্ছে, অপেক্ষা করুন...');
       const exportElement = document.getElementById('exportableArea');
       const timeStampWatermark = document.getElementById('exportTimestamp');
@@ -750,7 +2710,7 @@
         return html2canvas(exportElement, {
           scale: 2.5,
           useCORS: true,
-          backgroundColor: '#f8fafc',
+          backgroundColor: document.documentElement.classList.contains('dark') ? '#0f172a' : '#f8fafc',
           logging: false,
           scrollY: -window.scrollY,
           onclone: (clonedDoc) => {
@@ -787,7 +2747,6 @@
       });
     };
 
-    // Clean Summary Slip Voucher PNG Export
     window.exportSlipVoucherPNG = async function() {
       window.showToast('রসিদ স্লিপ তৈরি হচ্ছে, অপেক্ষা করুন...');
 
@@ -876,7 +2835,12 @@
       const now = new Date();
       const options = { day: 'numeric', month: 'long', year: 'numeric' };
       document.getElementById('headerDate').innerText = now.toLocaleDateString('bn-BD', options);
+      if (document.documentElement.classList.contains('dark')) {
+        document.getElementById('darkModeIcon').setAttribute('data-lucide', 'sun');
+      }
       render();
+      renderLedger();
+      renderTour();
     });
   </script>
 </body>
