@@ -33,7 +33,8 @@
 </head>
 <body class="h-full font-sans text-slate-800 dark:text-slate-100 flex flex-col antialiased bg-slate-100 dark:bg-slate-950 transition-colors duration-200">
 
-  <div class="w-full max-w-xl mx-auto min-h-screen flex flex-col bg-slate-50 dark:bg-slate-900 relative pb-28 shadow-sm transition-colors duration-200">
+  <!-- Added pb-40 so bottom items never get hidden behind the fixed action bar -->
+  <div class="w-full max-w-xl mx-auto min-h-screen flex flex-col bg-slate-50 dark:bg-slate-900 relative pb-40 shadow-sm transition-colors duration-200">
 
     <!-- Header -->
     <header class="sticky top-0 z-30 bg-white/95 dark:bg-slate-900/95 backdrop-blur-md border-b border-slate-200/80 dark:border-slate-800 px-4 py-3">
@@ -167,7 +168,7 @@
       </div>
 
       <!-- ========================================== -->
-      <!-- TAB 2: QUICK LEDGER (PURPOSE CATEGORIES + NO INNER SCROLL) -->
+      <!-- TAB 2: QUICK LEDGER                        -->
       <!-- ========================================== -->
       <div id="view-ledger" class="tab-view hidden space-y-4">
         <div class="bg-gradient-to-br from-teal-600 to-emerald-700 rounded-3xl p-5 text-white shadow-lg space-y-3">
@@ -208,7 +209,6 @@
           </div>
         </div>
 
-        <!-- Add / Edit Ledger Item Form (No max-h scroll restriction) -->
         <div class="bg-white dark:bg-slate-800/90 rounded-3xl p-4 shadow-sm border border-slate-200/80 dark:border-slate-700/70 space-y-3">
           <div class="flex items-center justify-between gap-2">
             <h3 id="ledgerFormHeading" class="text-xs font-bold text-slate-700 dark:text-slate-200 flex items-center gap-1.5">
@@ -270,7 +270,7 @@
           </div>
         </div>
 
-        <!-- Step 1: Members Management (NO password to add member) -->
+        <!-- Step 1: Members Management -->
         <div class="bg-white dark:bg-slate-800/90 rounded-3xl p-4 shadow-sm border border-slate-200/80 dark:border-slate-700/70 space-y-3">
           <h3 class="text-xs font-bold text-slate-800 dark:text-slate-100 flex items-center gap-1.5">
             <i data-lucide="user-plus" class="w-4 h-4 text-violet-600"></i>
@@ -283,7 +283,7 @@
           <div id="tourMembersChips" class="flex flex-wrap gap-1.5"></div>
         </div>
 
-        <!-- Step 2: Add / Edit Tour Expense (Regular System Keyboard Enabled!) -->
+        <!-- Step 2: Add / Edit Tour Expense -->
         <div id="tourExpenseFormCard" class="bg-white dark:bg-slate-800/90 rounded-3xl p-4 shadow-sm border border-slate-200/80 dark:border-slate-700/70 space-y-3">
           <div class="flex items-center justify-between">
             <h3 id="tourExpFormHeading" class="text-xs font-bold text-slate-800 dark:text-slate-100 flex items-center gap-1.5">
@@ -300,7 +300,6 @@
               <input type="number" id="tourExpAmount" step="any" min="1" required oninput="updateTourFormLiveIndicators()" placeholder="মোট টাকা (৳)" class="col-span-5 px-3 py-2 rounded-xl border border-slate-200 dark:border-slate-700 text-xs font-mono font-bold bg-slate-50 dark:bg-slate-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-violet-500">
             </div>
 
-            <!-- Payer Mode Switcher -->
             <div class="p-3 rounded-2xl bg-slate-50 dark:bg-slate-900/80 border border-slate-200/70 dark:border-slate-700 space-y-2">
               <div class="flex items-center justify-between">
                 <span class="text-xs font-bold text-slate-700 dark:text-slate-200">কে পেমেন্ট করেছে?</span>
@@ -325,7 +324,6 @@
               </div>
             </div>
 
-            <!-- Split Mode Switcher -->
             <div class="p-3 rounded-2xl bg-slate-50 dark:bg-slate-900/80 border border-slate-200/70 dark:border-slate-700 space-y-2">
               <div class="flex items-center justify-between">
                 <span class="text-xs font-bold text-slate-700 dark:text-slate-200">কাদের মাঝে ও কীভাবে ভাগ হবে?</span>
@@ -385,14 +383,17 @@
 
           <div id="tourTransactionsGuide" class="p-3 bg-slate-50 dark:bg-slate-900/80 rounded-2xl border border-slate-200/70 dark:border-slate-700 space-y-1.5">
             <span class="text-[11px] font-bold text-slate-600 dark:text-slate-300 block">সহজ লেনদেন সমাধান (কে কাকে দিবে):</span>
-            <div id="tourTransactionsList" class="text-xs space-y-1 text-slate-700 dark:text-slate-200"></div>
+            <div id="tourTransactionsList" class="text-xs space-y-1.5 text-slate-700 dark:text-slate-200"></div>
           </div>
         </div>
       </div>
 
+      <!-- Extra bottom spacer to guarantee full scroll clearance above fixed bottom bar -->
+      <div class="h-12 w-full"></div>
+
     </main>
 
-    <!-- Bottom Action Controls (Update Button Appears ONLY When Loaded Data is Modified) -->
+    <!-- Bottom Action Controls -->
     <div class="fixed bottom-0 left-0 right-0 w-full max-w-xl mx-auto p-3.5 sm:p-4 bg-gradient-to-t from-slate-50 dark:from-slate-900 via-slate-50/95 dark:via-slate-900/95 to-transparent z-20 pointer-events-none">
       <!-- Personal Tab Bottom Bar -->
       <div id="bottomBar-personal" class="bottom-bar pointer-events-auto bg-white/95 dark:bg-slate-800/95 backdrop-blur-md border border-slate-200 dark:border-slate-700 shadow-xl rounded-2xl p-2 flex items-center space-x-2">
@@ -443,113 +444,110 @@
   <!-- HIDDEN SLIP VOUCHER (PERSONAL)             -->
   <!-- ========================================== -->
   <div id="hiddenSlipWrapper" style="position: fixed; left: -9999px; top: -9999px; width: 460px;">
-    <div id="cleanSlipVoucher" class="bg-white p-6 rounded-3xl border border-slate-200 space-y-3.5 font-sans text-slate-800">
-      <div class="border-b border-slate-100 pb-3">
-        <span class="text-xs text-indigo-600 font-semibold block leading-normal" id="voucherDateTime">--</span>
-        <h3 class="text-lg font-bold text-slate-900 mt-0.5 tracking-tight leading-normal" id="voucherGrandTotal">মোট সম্পদ: ৳ ০</h3>
+    <div id="cleanSlipVoucher" class="bg-white p-6 rounded-3xl border border-slate-200 space-y-4 font-sans text-slate-800">
+      <div class="pb-2">
+        <span class="text-xs text-indigo-600 font-semibold block" id="voucherDateTime">--</span>
+        <h3 class="text-lg font-bold text-slate-900 mt-1" id="voucherGrandTotal">মোট সম্পদ: ৳ ০</h3>
       </div>
       
-      <div class="p-3.5 bg-emerald-50 rounded-2xl border border-emerald-100">
-        <h4 class="text-xs font-bold text-emerald-800 mb-2 leading-normal" id="voucherBalanceHeader">বর্তমান তহবিল (মোট: ৳ ০)</h4>
-        <div id="voucherBalanceItems" class="space-y-1 text-xs text-slate-700"></div>
+      <div class="p-3.5 bg-emerald-50 rounded-2xl border border-emerald-200 space-y-1.5">
+        <h4 class="text-xs font-bold text-emerald-800 pb-1" id="voucherBalanceHeader">বর্তমান তহবিল (মোট: ৳ ০)</h4>
+        <div id="voucherBalanceItems" class="space-y-1.5 text-xs text-slate-700"></div>
       </div>
 
-      <div class="p-3.5 bg-amber-50 rounded-2xl border border-amber-100">
-        <h4 class="text-xs font-bold text-amber-900 mb-2 leading-normal" id="voucherReceivableHeader">পাওনা টাকা (মোট: ৳ ০)</h4>
-        <div id="voucherReceivableItems" class="space-y-1 text-xs text-slate-700"></div>
+      <div class="p-3.5 bg-amber-50 rounded-2xl border border-amber-200 space-y-1.5">
+        <h4 class="text-xs font-bold text-amber-900 pb-1" id="voucherReceivableHeader">পাওনা টাকা (মোট: ৳ ০)</h4>
+        <div id="voucherReceivableItems" class="space-y-1.5 text-xs text-slate-700"></div>
       </div>
     </div>
   </div>
 
   <!-- ========================================== -->
-  <!-- HIDDEN LEDGER VOUCHER (ALIGNED BENGALI PNG)-->
+  <!-- HIDDEN LEDGER VOUCHER (CLEAN BOXED ROWS, NO OVERLAPPING LINES) -->
   <!-- ========================================== -->
   <div id="hiddenLedgerVoucherWrapper" style="position: fixed; left: -9999px; top: -9999px; width: 460px;">
     <div id="cleanLedgerVoucher" class="bg-white p-6 rounded-3xl border border-slate-200 space-y-4 font-sans text-slate-800">
-      <div class="border-b border-slate-200 pb-3 flex justify-between items-center">
+      <div class="pb-2 flex justify-between items-center">
         <div>
-          <span class="text-xs text-teal-600 font-bold block leading-normal" id="ledgerVoucherDate">--</span>
-          <h3 class="text-lg font-extrabold text-slate-900 mt-0.5 leading-normal" id="ledgerVoucherTitle">রাফ খাতার হিসাব</h3>
+          <span class="text-xs text-teal-600 font-bold block" id="ledgerVoucherDate">--</span>
+          <h3 class="text-lg font-extrabold text-slate-900 mt-1" id="ledgerVoucherTitle">রাফ খাতার হিসাব</h3>
         </div>
         <div class="text-right">
-          <span class="text-[11px] text-slate-500 block leading-normal" id="ledVouchTopLabel">নিট যোগফল</span>
-          <span class="text-lg font-extrabold font-mono text-teal-700 leading-normal" id="ledgerVoucherNet">৳ ০</span>
+          <span class="text-[11px] text-slate-500 block" id="ledVouchTopLabel">নিট যোগফল</span>
+          <span class="text-lg font-extrabold font-mono text-teal-700" id="ledgerVoucherNet">৳ ০</span>
         </div>
       </div>
 
-      <div class="px-4 py-2.5 bg-slate-50 rounded-2xl border border-slate-200/90 divide-y divide-slate-200/70" id="ledgerVoucherItems"></div>
+      <!-- Individual clean cards per row so html2canvas never clips Bengali characters -->
+      <div class="p-3 bg-slate-100/80 rounded-2xl border border-slate-200 space-y-2" id="ledgerVoucherItems"></div>
 
       <div class="grid grid-cols-3 gap-2.5 pt-1 text-center text-xs">
-        <div class="px-2 py-3 bg-emerald-50 border border-emerald-100 rounded-2xl flex flex-col items-center justify-center">
-          <span class="text-[11px] text-emerald-700 font-semibold leading-snug mb-0.5" id="ledVouchLabel1">মোট জমা (+)</span>
-          <span class="font-mono font-extrabold text-sm text-emerald-800 leading-snug" id="ledgerVoucherInc">৳ ০</span>
+        <div class="px-2 py-3.5 bg-emerald-50 border border-emerald-200 rounded-2xl">
+          <div class="text-[11px] text-emerald-700 font-semibold mb-1" id="ledVouchLabel1">মোট জমা (+)</div>
+          <div class="font-mono font-extrabold text-sm text-emerald-800" id="ledgerVoucherInc">৳ ০</div>
         </div>
-        <div class="px-2 py-3 bg-rose-50 border border-rose-100 rounded-2xl flex flex-col items-center justify-center">
-          <span class="text-[11px] text-rose-700 font-semibold leading-snug mb-0.5" id="ledVouchLabel2">মোট খরচ (−)</span>
-          <span class="font-mono font-extrabold text-sm text-rose-800 leading-snug" id="ledgerVoucherExp">৳ ০</span>
+        <div class="px-2 py-3.5 bg-rose-50 border border-rose-200 rounded-2xl">
+          <div class="text-[11px] text-rose-700 font-semibold mb-1" id="ledVouchLabel2">মোট খরচ (−)</div>
+          <div class="font-mono font-extrabold text-sm text-rose-800" id="ledgerVoucherExp">৳ ০</div>
         </div>
-        <div class="px-2 py-3 bg-teal-50 border border-teal-100 rounded-2xl flex flex-col items-center justify-center">
-          <span class="text-[11px] text-teal-700 font-semibold leading-snug mb-0.5" id="ledVouchLabel3">নিট হিসাব</span>
-          <span class="font-mono font-extrabold text-sm text-teal-900 leading-snug" id="ledgerVoucherFinal">৳ ০</span>
+        <div class="px-2 py-3.5 bg-teal-50 border border-teal-200 rounded-2xl">
+          <div class="text-[11px] text-teal-700 font-semibold mb-1" id="ledVouchLabel3">নিট হিসাব</div>
+          <div class="font-mono font-extrabold text-sm text-teal-900" id="ledgerVoucherFinal">৳ ০</div>
         </div>
       </div>
     </div>
   </div>
 
   <!-- ========================================== -->
-  <!-- HIDDEN TOUR VOUCHER (CLEAN TABLE FORMAT)   -->
+  <!-- HIDDEN TOUR VOUCHER (GENEROUS CELL PADDING)-->
   <!-- ========================================== -->
-  <div id="hiddenTourVoucherWrapper" style="position: fixed; left: -9999px; top: -9999px; width: 640px;">
-    <div id="cleanTourVoucher" class="bg-white p-6 rounded-3xl border border-slate-300 space-y-4 font-sans text-slate-800">
-      <!-- Header -->
-      <div class="border-b-2 border-slate-200 pb-3 flex justify-between items-center">
+  <div id="hiddenTourVoucherWrapper" style="position: fixed; left: -9999px; top: -9999px; width: 650px;">
+    <div id="cleanTourVoucher" class="bg-white p-6 rounded-3xl border border-slate-300 space-y-5 font-sans text-slate-800">
+      <div class="pb-2 flex justify-between items-center">
         <div>
-          <span class="text-xs text-violet-600 font-bold block leading-normal" id="tourVoucherDate">--</span>
-          <h3 class="text-xl font-extrabold text-slate-900 mt-0.5 leading-normal" id="tourVoucherTitle">ট্যুরের হিসাব</h3>
+          <span class="text-xs text-violet-600 font-bold block" id="tourVoucherDate">--</span>
+          <h3 class="text-xl font-extrabold text-slate-900 mt-1" id="tourVoucherTitle">ট্যুরের হিসাব</h3>
         </div>
-        <div class="text-right bg-violet-50 px-4 py-2 rounded-2xl border border-violet-200">
-          <span class="text-[11px] text-violet-700 font-semibold block leading-normal">সর্বমোট গ্রুপ খরচ</span>
-          <span class="text-lg font-extrabold font-mono text-violet-900 leading-normal" id="tourVoucherTotal">৳ ০</span>
+        <div class="text-right bg-violet-50 px-4 py-2.5 rounded-2xl border border-violet-200">
+          <span class="text-[11px] text-violet-700 font-semibold block">সর্বমোট গ্রুপ খরচ</span>
+          <span class="text-lg font-extrabold font-mono text-violet-900" id="tourVoucherTotal">৳ ০</span>
         </div>
       </div>
 
-      <!-- Table 1: Expense Breakdown -->
       <div>
-        <h4 class="text-xs font-extrabold text-slate-800 mb-2 uppercase tracking-wide">১. খাতভিত্তিক খরচের তালিকা</h4>
+        <h4 class="text-xs font-extrabold text-slate-800 mb-2">১. খাতভিত্তিক খরচের তালিকা</h4>
         <table class="w-full text-xs border-collapse border border-slate-300">
           <thead>
             <tr class="bg-slate-100 text-slate-700">
-              <th class="border border-slate-300 px-2.5 py-2 text-left w-10">#</th>
-              <th class="border border-slate-300 px-2.5 py-2 text-left">খরচের খাত</th>
-              <th class="border border-slate-300 px-2.5 py-2 text-left">কে কত দিয়েছে</th>
-              <th class="border border-slate-300 px-2.5 py-2 text-right w-24">মোট টাকা</th>
+              <th class="border border-slate-300 px-3 py-2.5 text-left w-10">#</th>
+              <th class="border border-slate-300 px-3 py-2.5 text-left">খরচের খাত</th>
+              <th class="border border-slate-300 px-3 py-2.5 text-left">কে কত দিয়েছে</th>
+              <th class="border border-slate-300 px-3 py-2.5 text-right w-24">মোট টাকা</th>
             </tr>
           </thead>
           <tbody id="tourVoucherExpensesTable"></tbody>
         </table>
       </div>
 
-      <!-- Table 2: Member Audit Matrix -->
       <div>
-        <h4 class="text-xs font-extrabold text-slate-800 mb-2 uppercase tracking-wide">২. সদস্যদের খাতভিত্তিক ভাগ ও দেনা-পাওনা</h4>
+        <h4 class="text-xs font-extrabold text-slate-800 mb-2">২. সদস্যদের খাতভিত্তিক ভাগ ও দেনা-পাওনা</h4>
         <table class="w-full text-xs border-collapse border border-slate-300">
           <thead>
             <tr class="bg-violet-100/80 text-violet-950">
-              <th class="border border-slate-300 px-2.5 py-2 text-left">সদস্যের নাম</th>
-              <th class="border border-slate-300 px-2.5 py-2 text-left">খাতভিত্তিক খরচের বিবরণ</th>
-              <th class="border border-slate-300 px-2.5 py-2 text-right w-20">মোট ভাগ</th>
-              <th class="border border-slate-300 px-2.5 py-2 text-right w-20">দিছে</th>
-              <th class="border border-slate-300 px-2.5 py-2 text-right w-28">পাবে / দিবে</th>
+              <th class="border border-slate-300 px-3 py-2.5 text-left">সদস্যের নাম</th>
+              <th class="border border-slate-300 px-3 py-2.5 text-left">খাতভিত্তিক খরচের বিবরণ</th>
+              <th class="border border-slate-300 px-3 py-2.5 text-right w-20">মোট ভাগ</th>
+              <th class="border border-slate-300 px-3 py-2.5 text-right w-20">দিছে</th>
+              <th class="border border-slate-300 px-3 py-2.5 text-right w-28">পাবে / দিবে</th>
             </tr>
           </thead>
           <tbody id="tourVoucherSettlementBody"></tbody>
         </table>
       </div>
 
-      <!-- Box 3: Final Settlement Transactions -->
-      <div class="p-3.5 bg-emerald-50 rounded-2xl border border-emerald-200">
-        <h4 class="text-xs font-extrabold text-emerald-900 mb-1.5">৩. চূড়ান্ত লেনদেন সমাধান (কে কাকে কত দিবে)</h4>
-        <div id="tourVoucherTransactions" class="space-y-1 text-xs text-slate-800 font-semibold leading-relaxed"></div>
+      <div class="p-4 bg-emerald-50 rounded-2xl border border-emerald-200 space-y-1.5">
+        <h4 class="text-xs font-extrabold text-emerald-900 pb-1">৩. চূড়ান্ত লেনদেন সমাধান (কে কাকে কত দিবে)</h4>
+        <div id="tourVoucherTransactions" class="space-y-1.5 text-xs text-slate-800 font-semibold"></div>
       </div>
     </div>
   </div>
@@ -587,7 +585,7 @@
           </button>
         </div>
 
-        <!-- Highlight Toggle (Bank Name vs Person Name) -->
+        <!-- Persistent Highlight Toggle -->
         <div class="flex items-center justify-between px-2.5 py-1.5 rounded-xl bg-slate-50 dark:bg-slate-800/70 border border-slate-200/70 dark:border-slate-700 text-[11px]">
           <span class="text-slate-500 dark:text-slate-400 font-medium">কার্ডে হাইলাইট থাকবে:</span>
           <div class="flex rounded-lg overflow-hidden border border-slate-200 dark:border-slate-700 font-bold">
@@ -621,7 +619,6 @@
               <input type="text" id="bankBranchInput" placeholder="ব্রাঞ্চের নাম (Branch Name)" class="px-3 py-2 rounded-xl border border-slate-200 dark:border-slate-700 text-xs bg-white dark:bg-slate-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-indigo-500">
               <input type="text" id="bankBranchIdInput" placeholder="ব্রাঞ্চ আইডি / রাউটিং নং" class="px-3 py-2 rounded-xl border border-slate-200 dark:border-slate-700 text-xs font-mono bg-white dark:bg-slate-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-indigo-500">
             </div>
-            <!-- Card Color Theme Selector -->
             <div class="flex items-center justify-between pt-1">
               <span class="text-[11px] font-semibold text-slate-600 dark:text-slate-300">কার্ডের রঙ বাছাই করুন:</span>
               <div class="flex items-center gap-1.5" id="cardColorSwatches">
@@ -668,9 +665,12 @@
   </div>
 
   <!-- ========================================== -->
-  <!-- SMART CALCULATOR (CUSTOM KEYPAD FOR NOTES + AVRO SUPPORT) -->
+  <!-- SMART CALCULATOR (AVRO F12 KEYBOARD BRIDGE)-->
   <!-- ========================================== -->
   <div id="smartCalcModal" class="fixed inset-0 z-[70] bg-slate-900/65 backdrop-blur-xs hidden flex items-center justify-center p-2.5 sm:p-4">
+    <!-- Hidden text input that captures Avro / IME physical keystrokes cleanly on PC -->
+    <input type="text" id="calcKeyboardBridge" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" style="position: fixed; left: -9999px; top: 0; opacity: 0;">
+
     <div class="bg-white dark:bg-slate-900 w-full max-w-md rounded-3xl p-4 sm:p-5 shadow-2xl space-y-2.5 max-h-[94vh] overflow-y-auto border border-slate-200 dark:border-slate-800">
       <div class="flex items-center justify-between border-b pb-2 border-slate-100 dark:border-slate-800">
         <div class="flex items-center space-x-2">
@@ -679,7 +679,7 @@
           </div>
           <div>
             <h3 class="text-sm font-bold text-slate-900 dark:text-white">স্মার্ট ক্যালকুলেটর ও নোট কাউন্টার</h3>
-            <p class="text-[10px] text-slate-500 dark:text-slate-400">নোটের ঘরে ট্যাপ করে নিচের বাটন দিয়ে সংখ্যা বসান</p>
+            <p class="text-[10px] text-slate-500 dark:text-slate-400">নোটের ঘরে ট্যাপ করে নিচের বাটন বা কিবোর্ড দিয়ে সংখ্যা বসান</p>
           </div>
         </div>
         <button onclick="closeSmartCalculator()" class="w-8 h-8 rounded-full bg-slate-100 dark:bg-slate-800 text-slate-500 hover:bg-slate-200 flex items-center justify-center">
@@ -687,7 +687,6 @@
         </button>
       </div>
 
-      <!-- Calculator Screen (Click to switch focus back from note box) -->
       <div onclick="setActiveCalcTarget(null)" class="bg-slate-900 dark:bg-slate-950 text-white p-3 rounded-2xl space-y-0.5 border border-slate-800 cursor-pointer">
         <input type="text" id="calcDisplay" readonly placeholder="0" class="w-full bg-transparent text-right text-xl font-mono font-bold focus:outline-none text-white tracking-wider pointer-events-none">
         <div class="flex justify-between items-center text-xs">
@@ -696,7 +695,6 @@
         </div>
       </div>
 
-      <!-- Quick Transfer Result to Main Form -->
       <div class="grid grid-cols-2 gap-2">
         <button onclick="transferCalcResultToForm('balance')" class="py-1.5 px-2.5 bg-emerald-50 dark:bg-emerald-950/70 hover:bg-emerald-100 text-emerald-700 dark:text-emerald-300 rounded-xl text-[11px] font-bold flex items-center justify-center space-x-1 transition-colors">
           <i data-lucide="arrow-up-right" class="w-3.5 h-3.5"></i>
@@ -708,7 +706,7 @@
         </button>
       </div>
 
-      <!-- Cash Note Counter (Readonly boxes so phone system keyboard NEVER pops up) -->
+      <!-- Cash Note Counter -->
       <div class="bg-indigo-50/70 dark:bg-slate-800/80 border border-indigo-100 dark:border-slate-700 rounded-2xl p-2.5 space-y-2">
         <div class="flex items-center justify-between cursor-pointer" onclick="toggleNoteCounterCollapse()">
           <span class="text-xs font-bold text-indigo-900 dark:text-indigo-300 flex items-center gap-1">
@@ -723,35 +721,35 @@
           <div class="grid grid-cols-2 gap-1.5 text-xs">
             <div onclick="setActiveCalcTarget('1000')" id="noteBox-1000" class="note-box-wrapper flex items-center justify-between bg-white dark:bg-slate-900 px-2.5 py-1.5 rounded-xl border border-indigo-100 dark:border-slate-700 cursor-pointer transition-all">
               <span class="font-bold font-mono text-slate-700 dark:text-slate-200">৳ ১০০০ ×</span>
-              <span id="noteVal-1000" data-note="1000" class="note-val-display w-14 text-right font-mono font-bold text-indigo-700 dark:text-indigo-400 bg-slate-50 dark:bg-slate-800 rounded-lg px-2 py-0.5">0</span>
+              <span id="noteVal-1000" class="w-14 text-right font-mono font-bold text-indigo-700 dark:text-indigo-400 bg-slate-50 dark:bg-slate-800 rounded-lg px-2 py-0.5">0</span>
             </div>
             <div onclick="setActiveCalcTarget('500')" id="noteBox-500" class="note-box-wrapper flex items-center justify-between bg-white dark:bg-slate-900 px-2.5 py-1.5 rounded-xl border border-indigo-100 dark:border-slate-700 cursor-pointer transition-all">
               <span class="font-bold font-mono text-slate-700 dark:text-slate-200">৳ ৫০০ ×</span>
-              <span id="noteVal-500" data-note="500" class="note-val-display w-14 text-right font-mono font-bold text-indigo-700 dark:text-indigo-400 bg-slate-50 dark:bg-slate-800 rounded-lg px-2 py-0.5">0</span>
+              <span id="noteVal-500" class="w-14 text-right font-mono font-bold text-indigo-700 dark:text-indigo-400 bg-slate-50 dark:bg-slate-800 rounded-lg px-2 py-0.5">0</span>
             </div>
             <div onclick="setActiveCalcTarget('200')" id="noteBox-200" class="note-box-wrapper flex items-center justify-between bg-white dark:bg-slate-900 px-2.5 py-1.5 rounded-xl border border-indigo-100 dark:border-slate-700 cursor-pointer transition-all">
               <span class="font-bold font-mono text-slate-700 dark:text-slate-200">৳ ২০০ ×</span>
-              <span id="noteVal-200" data-note="200" class="note-val-display w-14 text-right font-mono font-bold text-indigo-700 dark:text-indigo-400 bg-slate-50 dark:bg-slate-800 rounded-lg px-2 py-0.5">0</span>
+              <span id="noteVal-200" class="w-14 text-right font-mono font-bold text-indigo-700 dark:text-indigo-400 bg-slate-50 dark:bg-slate-800 rounded-lg px-2 py-0.5">0</span>
             </div>
             <div onclick="setActiveCalcTarget('100')" id="noteBox-100" class="note-box-wrapper flex items-center justify-between bg-white dark:bg-slate-900 px-2.5 py-1.5 rounded-xl border border-indigo-100 dark:border-slate-700 cursor-pointer transition-all">
               <span class="font-bold font-mono text-slate-700 dark:text-slate-200">৳ ১০০ ×</span>
-              <span id="noteVal-100" data-note="100" class="note-val-display w-14 text-right font-mono font-bold text-indigo-700 dark:text-indigo-400 bg-slate-50 dark:bg-slate-800 rounded-lg px-2 py-0.5">0</span>
+              <span id="noteVal-100" class="w-14 text-right font-mono font-bold text-indigo-700 dark:text-indigo-400 bg-slate-50 dark:bg-slate-800 rounded-lg px-2 py-0.5">0</span>
             </div>
             <div onclick="setActiveCalcTarget('50')" id="noteBox-50" class="note-box-wrapper flex items-center justify-between bg-white dark:bg-slate-900 px-2.5 py-1.5 rounded-xl border border-indigo-100 dark:border-slate-700 cursor-pointer transition-all">
               <span class="font-bold font-mono text-slate-700 dark:text-slate-200">৳ ৫০ ×</span>
-              <span id="noteVal-50" data-note="50" class="note-val-display w-14 text-right font-mono font-bold text-indigo-700 dark:text-indigo-400 bg-slate-50 dark:bg-slate-800 rounded-lg px-2 py-0.5">0</span>
+              <span id="noteVal-50" class="w-14 text-right font-mono font-bold text-indigo-700 dark:text-indigo-400 bg-slate-50 dark:bg-slate-800 rounded-lg px-2 py-0.5">0</span>
             </div>
             <div onclick="setActiveCalcTarget('20')" id="noteBox-20" class="note-box-wrapper flex items-center justify-between bg-white dark:bg-slate-900 px-2.5 py-1.5 rounded-xl border border-indigo-100 dark:border-slate-700 cursor-pointer transition-all">
               <span class="font-bold font-mono text-slate-700 dark:text-slate-200">৳ ২০ ×</span>
-              <span id="noteVal-20" data-note="20" class="note-val-display w-14 text-right font-mono font-bold text-indigo-700 dark:text-indigo-400 bg-slate-50 dark:bg-slate-800 rounded-lg px-2 py-0.5">0</span>
+              <span id="noteVal-20" class="w-14 text-right font-mono font-bold text-indigo-700 dark:text-indigo-400 bg-slate-50 dark:bg-slate-800 rounded-lg px-2 py-0.5">0</span>
             </div>
             <div onclick="setActiveCalcTarget('10')" id="noteBox-10" class="note-box-wrapper flex items-center justify-between bg-white dark:bg-slate-900 px-2.5 py-1.5 rounded-xl border border-indigo-100 dark:border-slate-700 cursor-pointer transition-all">
               <span class="font-bold font-mono text-slate-700 dark:text-slate-200">৳ ১০ ×</span>
-              <span id="noteVal-10" data-note="10" class="note-val-display w-14 text-right font-mono font-bold text-indigo-700 dark:text-indigo-400 bg-slate-50 dark:bg-slate-800 rounded-lg px-2 py-0.5">0</span>
+              <span id="noteVal-10" class="w-14 text-right font-mono font-bold text-indigo-700 dark:text-indigo-400 bg-slate-50 dark:bg-slate-800 rounded-lg px-2 py-0.5">0</span>
             </div>
             <div onclick="setActiveCalcTarget('5')" id="noteBox-5" class="note-box-wrapper flex items-center justify-between bg-white dark:bg-slate-900 px-2.5 py-1.5 rounded-xl border border-indigo-100 dark:border-slate-700 cursor-pointer transition-all">
               <span class="font-bold font-mono text-slate-700 dark:text-slate-200">৳ ৫ ×</span>
-              <span id="noteVal-5" data-note="5" class="note-val-display w-14 text-right font-mono font-bold text-indigo-700 dark:text-indigo-400 bg-slate-50 dark:bg-slate-800 rounded-lg px-2 py-0.5">0</span>
+              <span id="noteVal-5" class="w-14 text-right font-mono font-bold text-indigo-700 dark:text-indigo-400 bg-slate-50 dark:bg-slate-800 rounded-lg px-2 py-0.5">0</span>
             </div>
           </div>
 
@@ -764,7 +762,7 @@
         </div>
       </div>
 
-      <!-- Calculator Keypad (Controls Both Calculator & Selected Note Box) -->
+      <!-- Calculator Keypad -->
       <div class="grid grid-cols-4 gap-1.5 font-mono text-base font-bold">
         <button onclick="calcClear()" class="py-2 rounded-xl bg-rose-100 dark:bg-rose-950 text-rose-700 dark:text-rose-300 hover:bg-rose-200">C</button>
         <button onclick="calcAppend('(')" class="py-2 rounded-xl bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-200 hover:bg-slate-200">(</button>
@@ -852,7 +850,6 @@
           <input type="number" id="itemAmount" step="any" min="0" required placeholder="0.00" oninput="syncBaseAmountOnManualType()" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 dark:border-slate-700 text-sm font-mono font-bold focus:outline-none focus:ring-2 focus:ring-indigo-500 bg-slate-50 dark:bg-slate-800 dark:text-white">
         </div>
 
-        <!-- Smart Auto Add/Subtract Box -->
         <div id="quickAdjustBox" class="hidden p-3 bg-indigo-50/80 dark:bg-slate-800 border border-indigo-100 dark:border-slate-700 rounded-2xl space-y-2">
           <div class="flex items-center justify-between">
             <span class="text-xs font-bold text-indigo-900 dark:text-indigo-300">আগের টাকার সাথে দ্রুত যোগ/বিয়োগ করুন</span>
@@ -966,12 +963,10 @@
     let activeTab = 'personal';
     let activeHistoryFilter = 'personal';
 
-    // Personal Net Worth State + Dirty Tracking
     let appData = { balances: [], receivables: [] };
     let loadedPersonalRecordId = null;
     let originalPersonalSnapshotStr = '';
 
-    // Quick Ledger State + Purpose + Dirty Tracking
     let ledgerEntries = [];
     let ledgerEntryType = 'plus';
     let ledgerPurpose = 'general';
@@ -985,23 +980,21 @@
       budget: { label1: 'মোট বাজেট', label2: 'খরচ হয়েছে', label3: 'অবশিষ্ট টাকা', btnPlus: '+ বাজেট যোগ', btnMinus: '− খরচ' }
     };
 
-    // Tour / Group State + Dirty Tracking
     let tourData = { eventName: '', members: [], expenses: [] };
     let tourPayerMode = 'single';
     let tourSplitMode = 'equal';
     let loadedTourRecordId = null;
     let originalTourSnapshotStr = '';
 
-    // Cloud Collections
     let historyRecords = [];
     let ledgerHistory = [];
     let tourHistory = [];
     let vaultItems = [];
 
-    // Vault UI State
+    // Persistent Highlight Mode from localStorage
     let vaultFormMode = 'bank';
     let vaultOrgMode = 'all';
-    let vaultHighlightMode = 'bank'; // 'bank' or 'person'
+    let vaultHighlightMode = localStorage.getItem('hisab_vault_highlight') || 'bank';
     let selectedVaultColorTheme = 'auto';
     let selectedVaultGroupKey = null;
     let revealedSensitiveIds = new Set();
@@ -1085,7 +1078,7 @@
     };
 
     // ==========================================
-    // NOTES & BANK INFO VAULT (MULTI-COLOR, NORMALIZED GROUPING, HIGHLIGHT TOGGLE)
+    // NOTES & BANK INFO VAULT
     // ==========================================
     const CARD_GRADIENTS = {
       emerald: 'from-emerald-700 via-teal-900 to-slate-950 border-emerald-400/30',
@@ -1108,7 +1101,28 @@
       return (str || '').trim().replace(/\s+/g, ' ').toUpperCase();
     }
 
+    function applyHighlightButtonStyles() {
+      const bBtn = document.getElementById('hlBankBtn');
+      const pBtn = document.getElementById('hlPersonBtn');
+      if (!bBtn || !pBtn) return;
+      if (vaultHighlightMode === 'bank') {
+        bBtn.className = 'px-2.5 py-0.5 bg-indigo-600 text-white';
+        pBtn.className = 'px-2.5 py-0.5 bg-white dark:bg-slate-900 text-slate-600 dark:text-slate-300';
+      } else {
+        pBtn.className = 'px-2.5 py-0.5 bg-indigo-600 text-white';
+        bBtn.className = 'px-2.5 py-0.5 bg-white dark:bg-slate-900 text-slate-600 dark:text-slate-300';
+      }
+    }
+
+    window.setVaultHighlightMode = function(mode) {
+      vaultHighlightMode = mode;
+      localStorage.setItem('hisab_vault_highlight', mode);
+      applyHighlightButtonStyles();
+      renderVaultItems();
+    };
+
     window.openNotesVaultModal = function() {
+      applyHighlightButtonStyles();
       document.getElementById('notesVaultModal').classList.remove('hidden');
       renderVaultItems();
       if (window.lucide) lucide.createIcons();
@@ -1117,20 +1131,6 @@
     window.closeNotesVaultModal = function() {
       document.getElementById('notesVaultModal').classList.add('hidden');
       cancelVaultForm();
-    };
-
-    window.setVaultHighlightMode = function(mode) {
-      vaultHighlightMode = mode;
-      const bBtn = document.getElementById('hlBankBtn');
-      const pBtn = document.getElementById('hlPersonBtn');
-      if (mode === 'bank') {
-        bBtn.className = 'px-2.5 py-0.5 bg-indigo-600 text-white';
-        pBtn.className = 'px-2.5 py-0.5 bg-white dark:bg-slate-900 text-slate-600 dark:text-slate-300';
-      } else {
-        pBtn.className = 'px-2.5 py-0.5 bg-indigo-600 text-white';
-        bBtn.className = 'px-2.5 py-0.5 bg-white dark:bg-slate-900 text-slate-600 dark:text-slate-300';
-      }
-      renderVaultItems();
     };
 
     window.selectCardColorTheme = function(theme) {
@@ -1296,7 +1296,6 @@
 
       document.getElementById('editingVaultId').value = target.id;
       setNoteFormMode(target.type);
-      // Lock type switcher during edit so data schema cannot be accidentally corrupted
       document.getElementById('vaultTypeSwitcherRow').classList.add('hidden');
       document.getElementById('vaultEntryForm').classList.remove('hidden');
 
@@ -1324,6 +1323,14 @@
     window.copyDirectText = function(text, msg) {
       navigator.clipboard.writeText(text);
       window.showToast(msg || 'কপি করা হয়েছে!');
+    };
+
+    window.copyNormalNoteById = function(id) {
+      const n = vaultItems.find(x => x.id === id);
+      if (!n) return;
+      const text = n.body ? `${n.title}\n${n.body}` : n.title;
+      navigator.clipboard.writeText(text);
+      window.showToast('নোট কপি হয়েছে!');
     };
 
     window.copyFullBankCard = function(id) {
@@ -1422,7 +1429,7 @@
                 <button onclick="toggleVaultPin('${item.id}')" class="p-1 rounded-lg ${isPinned ? 'bg-amber-400 text-slate-900' : 'text-slate-400 hover:text-amber-600'}" title="${isPinned ? 'আনপিন' : 'পিন করুন'}">
                   <i data-lucide="pin" class="w-3.5 h-3.5"></i>
                 </button>
-                <button onclick="copyDirectText(\`${escapeHtml(item.title)}\\n${escapeHtml(item.body)}\`, 'নোট কপি হয়েছে!')" class="px-2 py-1 rounded-lg bg-amber-100 dark:bg-amber-950 text-amber-800 dark:text-amber-300 text-[10px] font-bold flex items-center gap-1">
+                <button onclick="copyNormalNoteById('${item.id}')" class="px-2 py-1 rounded-lg bg-amber-100 dark:bg-amber-950 text-amber-800 dark:text-amber-300 text-[10px] font-bold flex items-center gap-1">
                   <i data-lucide="copy" class="w-3 h-3"></i>
                   <span>কপি</span>
                 </button>
@@ -1497,14 +1504,13 @@
         return;
       }
 
-      // Normalized Person-wise or Bank-wise Grouped Grid (Fixes duplicate name bug!)
       if ((vaultOrgMode === 'person' || vaultOrgMode === 'bank') && !selectedVaultGroupKey && !q) {
         const bankOnly = filtered.filter(x => x.type === 'bank');
         if (bankOnly.length === 0) {
           container.innerHTML = `<div class="py-12 text-center text-slate-400 text-xs">গ্রিড দেখার জন্য অন্তত একটি ব্যাংক অ্যাকাউন্ট যোগ করুন।</div>`;
           return;
         }
-        const groups = {}; // normKey -> { displayName, items }
+        const groups = {};
         bankOnly.forEach(item => {
           const rawLabel = vaultOrgMode === 'person'
             ? (item.holderName || 'নামবিহীন হোল্ডার')
@@ -1578,12 +1584,20 @@
     };
 
     // ==========================================
-    // SMART CALCULATOR (CUSTOM KEYPAD FOR NOTES + AVRO/BANGLA KEYBOARD SUPPORT)
+    // SMART CALCULATOR WITH AVRO F12 BRIDGE
     // ==========================================
     let calcExpression = '';
-    let activeCalcTargetNote = null; // null = main calculator, '1000'/'500'/etc = note box
+    let activeCalcTargetNote = null;
     let noteCounts = { '1000': '', '500': '', '200': '', '100': '', '50': '', '20': '', '10': '', '5': '' };
     let isNoteCounterCollapsed = false;
+
+    function focusCalcBridge() {
+      const bridge = document.getElementById('calcKeyboardBridge');
+      if (bridge && !document.getElementById('smartCalcModal').classList.contains('hidden')) {
+        bridge.value = '';
+        bridge.focus({ preventScroll: true });
+      }
+    }
 
     window.setActiveCalcTarget = function(denom) {
       activeCalcTargetNote = denom;
@@ -1598,12 +1612,18 @@
       } else {
         indicator.innerText = 'মোড: ক্যালকুলেটর';
       }
+      // Keep focus on desktop bridge so Avro F12 physical digits work even after clicking a note box
+      if (window.innerWidth >= 640) focusCalcBridge();
     };
 
     window.openSmartCalculator = function() {
       setActiveCalcTarget(null);
       document.getElementById('smartCalcModal').classList.remove('hidden');
-      if (document.activeElement) document.activeElement.blur();
+      if (window.innerWidth >= 640) {
+        setTimeout(focusCalcBridge, 50);
+      } else if (document.activeElement) {
+        document.activeElement.blur();
+      }
       if (window.lucide) lucide.createIcons();
     };
 
@@ -1626,45 +1646,83 @@
       if (window.lucide) lucide.createIcons();
     };
 
-    // Avro / Bengali Digit & Key Normalization
-    const BN_TO_EN_DIGITS = { '০':'0', '১':'1', '২':'2', '৩':'3', '৪':'4', '৫':'5', '৬':'6', '৭':'7', '৮':'8', '৯':'9' };
-    function normalizeKeyboardKey(e) {
-      if (BN_TO_EN_DIGITS[e.key]) return BN_TO_EN_DIGITS[e.key];
-      if (e.code && e.code.startsWith('Digit') && !e.shiftKey) return e.code.replace('Digit', '');
-      if (e.code && e.code.startsWith('Numpad')) {
-        const sub = e.code.replace('Numpad', '');
-        if (/^[0-9]$/.test(sub)) return sub;
-        if (sub === 'Add') return '+';
-        if (sub === 'Subtract') return '-';
-        if (sub === 'Multiply') return '*';
-        if (sub === 'Divide') return '/';
-        if (sub === 'Decimal') return '.';
-      }
-      return e.key;
-    }
+    // Avro / Bengali IME Character Mapper (Handles both e.key, e.code, and IME input events)
+    const BN_CHAR_MAP = {
+      '০':'0', '১':'1', '২':'2', '৩':'3', '৪':'4', '৫':'5', '৬':'6', '৭':'7', '৮':'8', '৯':'9',
+      '।':'.', '×':'*', '÷':'/'
+    };
 
+    // Listen to actual characters committed by Avro F12 into the hidden bridge input
+    document.getElementById('calcKeyboardBridge').addEventListener('input', (e) => {
+      const bridge = e.target;
+      const raw = bridge.value;
+      bridge.value = '';
+      if (!raw) return;
+      for (const ch of raw) {
+        const mapped = BN_CHAR_MAP[ch] || ch;
+        if (/^[0-9+\-*/().]$/.test(mapped)) {
+          calcAppend(mapped);
+        }
+      }
+    });
+
+    // Listen to physical keydown for non-character keys (Enter, Backspace, Escape) and direct hardware codes
     window.addEventListener('keydown', (e) => {
       const calcModal = document.getElementById('smartCalcModal');
       if (calcModal.classList.contains('hidden')) return;
 
-      const mappedKey = normalizeKeyboardKey(e);
-      const validKeys = ['0','1','2','3','4','5','6','7','8','9','+','-','*','/','(',')','.'];
-
-      if (validKeys.includes(mappedKey)) {
-        e.preventDefault();
-        calcAppend(mappedKey);
-      } else if (e.key === 'Enter' || mappedKey === '=') {
+      // If Avro IME is composing ("Process" or keyCode 229), let the bridge 'input' event handle the character,
+      // EXCEPT check e.code for digits/operators if needed
+      if (e.key === 'Enter') {
         e.preventDefault();
         calcEvaluate();
-      } else if (e.key === 'Backspace') {
+        return;
+      }
+      if (e.key === 'Backspace') {
         e.preventDefault();
         calcBackspace();
-      } else if (e.key === 'Delete' || mappedKey.toLowerCase() === 'c') {
+        return;
+      }
+      if (e.key === 'Delete') {
         e.preventDefault();
         calcClear();
-      } else if (e.key === 'Escape') {
+        return;
+      }
+      if (e.key === 'Escape') {
         e.preventDefault();
         closeSmartCalculator();
+        return;
+      }
+
+      // Direct hardware key detection when Avro F12 swallows e.key as "Process"
+      if (e.isComposing || e.key === 'Process' || e.keyCode === 229) {
+        if (e.code && e.code.startsWith('Digit') && !e.shiftKey) {
+          e.preventDefault();
+          document.getElementById('calcKeyboardBridge').value = '';
+          calcAppend(e.code.replace('Digit', ''));
+        } else if (e.code && e.code.startsWith('Numpad')) {
+          const sub = e.code.replace('Numpad', '');
+          const numpadMap = { 'Add':'+', 'Subtract':'-', 'Multiply':'*', 'Divide':'/', 'Decimal':'.' };
+          const ch = /^[0-9]$/.test(sub) ? sub : numpadMap[sub];
+          if (ch) {
+            e.preventDefault();
+            document.getElementById('calcKeyboardBridge').value = '';
+            calcAppend(ch);
+          }
+        }
+        return;
+      }
+
+      const mapped = BN_CHAR_MAP[e.key] || e.key;
+      if (/^[0-9+\-*/().]$/.test(mapped)) {
+        e.preventDefault();
+        calcAppend(mapped);
+      } else if (mapped === '=') {
+        e.preventDefault();
+        calcEvaluate();
+      } else if (mapped.toLowerCase() === 'c') {
+        e.preventDefault();
+        calcClear();
       }
     });
 
@@ -1828,7 +1886,7 @@
     }
 
     // ==========================================
-    // TAB 1: PERSONAL NET WORTH + DIRTY UPDATE CHECK
+    // TAB 1: PERSONAL NET WORTH
     // ==========================================
     function checkPersonalDirty() {
       const updateBtn = document.getElementById('updateExistingPersonalBtn');
@@ -1839,8 +1897,7 @@
         return;
       }
       badge.classList.remove('hidden');
-      const currentStr = JSON.stringify(appData);
-      if (currentStr !== originalPersonalSnapshotStr) {
+      if (JSON.stringify(appData) !== originalPersonalSnapshotStr) {
         updateBtn.classList.remove('hidden');
       } else {
         updateBtn.classList.add('hidden');
@@ -2065,7 +2122,7 @@
     };
 
     // ==========================================
-    // TAB 2: QUICK LEDGER (PURPOSE CATEGORIES + DIRTY CHECK + ALIGNED PNG)
+    // TAB 2: QUICK LEDGER
     // ==========================================
     window.changeLedgerPurpose = function(val) {
       ledgerPurpose = val;
@@ -2264,7 +2321,6 @@
       renderLedger();
     };
 
-    // Clean Copy Format Without Unnecessary Date, Matching Selected Purpose Category
     window.copyLedgerSummaryText = function() {
       if (ledgerEntries.length === 0) {
         window.showToast('কপি করার মতো কোনো এন্ট্রি নেই');
@@ -2284,6 +2340,7 @@
       window.showToast('খাতার হিসাব কপি হয়েছে!');
     };
 
+    // Clean Boxed Row Design so html2canvas NEVER collides border lines with Bengali text
     window.exportLedgerVoucherPNG = async function() {
       if (ledgerEntries.length === 0) {
         window.showToast('আগে খাতায় কিছু হিসাব লিখুন');
@@ -2307,12 +2364,11 @@
       document.getElementById('ledgerVoucherExp').innerText = `৳ ${formatMoney(expense)}`;
       document.getElementById('ledgerVoucherFinal').innerText = `৳ ${formatMoney(net)}`;
 
-      // Added generous vertical padding (pt-1.5 pb-2.5) so Bengali ascenders/descenders sit cleanly above the divider line
       document.getElementById('ledgerVoucherItems').innerHTML = ledgerEntries.map((item, idx) => {
         const isPlus = (item.type || 'plus') === 'plus';
         return `
-          <div class="flex items-center justify-between pt-1.5 pb-2.5 text-xs leading-normal">
-            <span class="font-medium text-slate-800">${idx + 1}. ${escapeHtml(item.desc)}</span>
+          <div class="flex items-center justify-between bg-white px-3.5 py-2.5 rounded-xl border border-slate-200/80 text-xs">
+            <span class="font-semibold text-slate-800">${idx + 1}. ${escapeHtml(item.desc)}</span>
             <span class="font-mono font-bold ${isPlus ? 'text-teal-700' : 'text-rose-600'}">${isPlus ? '+' : '−'} ৳${formatMoney(item.amount)}</span>
           </div>
         `;
@@ -2330,7 +2386,7 @@
     };
 
     // ==========================================
-    // TAB 3: TOUR & GROUP SPLIT BILL (NO PASSWORD ON ADD, DIRTY CHECK, PRECISION ROUNDING, CLEAN TABLE PNG)
+    // TAB 3: TOUR & GROUP SPLIT BILL
     // ==========================================
     window.handleTourEventNameInput = function(val) {
       tourData.eventName = val;
@@ -2507,7 +2563,6 @@
       document.getElementById('tourTotalExpense').innerText = formatMoney(totalExpense);
       document.getElementById('tourMemberCount').innerText = tourData.members.length;
 
-      // Render Member Chips (Password Required to Remove Member)
       const chipsEl = document.getElementById('tourMembersChips');
       chipsEl.innerHTML = tourData.members.map(m => `
         <span class="inline-flex items-center space-x-1 px-2.5 py-1 rounded-full bg-violet-50 dark:bg-violet-950/70 border border-violet-200 dark:border-violet-800 text-violet-800 dark:text-violet-300 text-xs font-semibold">
@@ -2630,7 +2685,6 @@
       window.showToast(`${personName}-এর ৳${formatMoney(amount)} পাওনা টাকায় যোগ হয়েছে!`);
     };
 
-    // Direct Add Member (No Password Required)
     window.handleAddTourMemberSubmit = function(e) {
       e.preventDefault();
       const raw = document.getElementById('tourNewMemberInput').value.trim();
@@ -2651,7 +2705,6 @@
       window.showToast(`${name}-কে বাদ দিয়ে হিসাব রিক্যালকুলেট করা হয়েছে`);
     };
 
-    // Direct Add/Edit Expense (No Password Required to Add; Password Only on Save/Update/Delete)
     window.handleSaveTourExpenseSubmit = function(e) {
       e.preventDefault();
       if (tourData.members.length === 0) {
@@ -2870,7 +2923,7 @@
       window.showToast('ট্যুরের সম্পূর্ণ হিসাব কপি হয়েছে!');
     };
 
-    // Export Clean Table-Structured Tour Voucher PNG
+    // Export Clean Table-Structured Tour Voucher PNG with Generous Vertical Spacing
     window.exportTourVoucherPNG = async function() {
       if (tourData.expenses.length === 0) {
         window.showToast('আগে ট্যুরের খরচ যোগ করুন');
@@ -2887,10 +2940,10 @@
 
       document.getElementById('tourVoucherExpensesTable').innerHTML = tourData.expenses.map((e, idx) => `
         <tr class="${idx % 2 === 1 ? 'bg-slate-50/70' : 'bg-white'}">
-          <td class="border border-slate-300 px-2.5 py-2 font-mono text-slate-500">${idx + 1}</td>
-          <td class="border border-slate-300 px-2.5 py-2 font-bold text-slate-800">${escapeHtml(e.title)}</td>
-          <td class="border border-slate-300 px-2.5 py-2 text-slate-600">${escapeHtml(formatPayersLabel(e))}</td>
-          <td class="border border-slate-300 px-2.5 py-2 text-right font-mono font-bold text-slate-900">৳${formatMoney(e.amount)}</td>
+          <td class="border border-slate-300 px-3 py-3 font-mono text-slate-500">${idx + 1}</td>
+          <td class="border border-slate-300 px-3 py-3 font-bold text-slate-800">${escapeHtml(e.title)}</td>
+          <td class="border border-slate-300 px-3 py-3 text-slate-600">${escapeHtml(formatPayersLabel(e))}</td>
+          <td class="border border-slate-300 px-3 py-3 text-right font-mono font-bold text-slate-900">৳${formatMoney(e.amount)}</td>
         </tr>
       `).join('');
 
@@ -2905,17 +2958,17 @@
 
         return `
           <tr class="${idx % 2 === 1 ? 'bg-slate-50/70' : 'bg-white'} align-top">
-            <td class="border border-slate-300 px-2.5 py-2 font-extrabold text-slate-900 whitespace-nowrap">${escapeHtml(s.name)}</td>
-            <td class="border border-slate-300 px-2.5 py-2 text-[11px] text-slate-600 leading-snug">${breakdownText}</td>
-            <td class="border border-slate-300 px-2.5 py-2 text-right font-mono font-semibold text-slate-700 whitespace-nowrap">৳${formatMoney(s.share)}</td>
-            <td class="border border-slate-300 px-2.5 py-2 text-right font-mono font-semibold text-slate-800 whitespace-nowrap">৳${formatMoney(s.paid)}</td>
-            <td class="border border-slate-300 px-2.5 py-2 text-right font-mono whitespace-nowrap">${resHtml}</td>
+            <td class="border border-slate-300 px-3 py-3.5 font-extrabold text-slate-900 whitespace-nowrap">${escapeHtml(s.name)}</td>
+            <td class="border border-slate-300 px-3 py-3.5 text-[11px] text-slate-600 leading-relaxed">${breakdownText}</td>
+            <td class="border border-slate-300 px-3 py-3.5 text-right font-mono font-semibold text-slate-700 whitespace-nowrap">৳${formatMoney(s.share)}</td>
+            <td class="border border-slate-300 px-3 py-3.5 text-right font-mono font-semibold text-slate-800 whitespace-nowrap">৳${formatMoney(s.paid)}</td>
+            <td class="border border-slate-300 px-3 py-3.5 text-right font-mono whitespace-nowrap">${resHtml}</td>
           </tr>
         `;
       }).join('');
 
       document.getElementById('tourVoucherTransactions').innerHTML = transactions.length > 0 
-        ? transactions.map(t => `<div class="py-0.5">👉 <span class="text-rose-700">${escapeHtml(t.from)}</span> → <span class="text-emerald-800">${escapeHtml(t.to)}</span>-কে <strong>৳${formatMoney(t.amount)}</strong> দিবে</div>`).join('')
+        ? transactions.map(t => `<div class="py-1">👉 <span class="text-rose-700">${escapeHtml(t.from)}</span> → <span class="text-emerald-800">${escapeHtml(t.to)}</span>-কে <strong>৳${formatMoney(t.amount)}</strong> দিবে</div>`).join('')
         : '<div>সবাই সমান পরিশোধ করেছে।</div>';
 
       const target = document.getElementById('cleanTourVoucher');
@@ -3207,7 +3260,7 @@
         balContainer.innerHTML = `<div class="italic text-slate-400 py-1">কোনো তহবিল নেই</div>`;
       } else {
         balContainer.innerHTML = appData.balances.map(b => `
-          <div class="flex justify-between pt-1 pb-2 border-b border-emerald-100/70">
+          <div class="flex justify-between bg-white px-3 py-2 rounded-xl border border-emerald-200/70">
             <span class="font-medium text-slate-800">${escapeHtml(b.title)} ${b.note ? `<span class="text-[10px] text-slate-400">(${escapeHtml(b.note)})</span>` : ''}</span>
             <span class="font-bold font-mono text-slate-800 whitespace-nowrap">৳${formatMoney(b.amount)}</span>
           </div>
@@ -3219,7 +3272,7 @@
         recContainer.innerHTML = `<div class="italic text-slate-400 py-1">কোনো পাওনা নেই</div>`;
       } else {
         recContainer.innerHTML = appData.receivables.map(r => `
-          <div class="flex justify-between pt-1 pb-2 border-b border-amber-100/70">
+          <div class="flex justify-between bg-white px-3 py-2 rounded-xl border border-amber-200/70">
             <span class="font-medium text-slate-800">${escapeHtml(r.title)} ${r.note ? `<span class="text-[10px] text-slate-400">(${escapeHtml(r.note)})</span>` : ''}</span>
             <span class="font-bold font-mono text-slate-800 whitespace-nowrap">৳${formatMoney(r.amount)}</span>
           </div>
@@ -3234,15 +3287,7 @@
           scale: 2.6,
           useCORS: true,
           backgroundColor: '#ffffff',
-          logging: false,
-          onclone: (clonedDoc) => {
-            const slipTexts = clonedDoc.querySelectorAll('#cleanSlipVoucher *');
-            slipTexts.forEach(el => {
-              el.style.fontFamily = '"Hind Siliguri", "Inter", sans-serif';
-              el.style.lineHeight = '1.4';
-              el.style.overflow = 'visible';
-            });
-          }
+          logging: false
         });
       }).then(canvas => {
         const dateStr = `${now.getFullYear()}-${now.getMonth()+1}-${now.getDate()}`;
